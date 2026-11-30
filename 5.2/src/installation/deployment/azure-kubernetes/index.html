@@ -482,6 +482,10 @@ db_max_size_gb    = 2
 terraform apply
 </code></pre>
 <p>This creates the site's own resource group (<code>rg-aks-yourco-site1</code>, separate from the cluster resource group) containing the site's Key Vault, DNS subzone (with wildcard A record at the gateway IP), and SQL Server with the SM, AD, and DS databases. <strong>Takes about 5 minutes.</strong></p>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p>The site databases are protected with <code>prevent_destroy</code>. A later change that would replace them, such as a new <code>company_name</code> or <code>name_suffix</code> (the database names are built from them) or a move to a different SQL server, fails at plan with <code>Instance cannot be destroyed</code> instead of dropping their data. Choose these values before the first apply.</p>
+</div>
 <p>Note the layer-2 outputs the application layer needs:</p>
 <p><strong>All platforms:</strong></p>
 <pre><code class="lang-powershell">terraform output
@@ -764,6 +768,13 @@ Re-apply. The AI database-migration Job runs the SQL, TimescaleDB, and Neo4j mig
 <h5>Note</h5>
 <p>Enabling AI without RAG is simpler: skip step 1, leave <code>enable_ai_rag = false</code>, and no connection strings are needed: steps 2 and 3 with <code>enable_ai = true</code> are enough.</p>
 </div>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p><strong>Turning AI off again.</strong> Setting <code>enable_ai = false</code> in the site's <code>infra</code> layer would delete the site's AI database, which is protected with <code>prevent_destroy</code>, so the plan fails with <code>Instance cannot be destroyed</code>. To switch AI off and keep the database, first set <code>enable_ai = false</code> in the site's <code>app</code> layer <code>terraform.tfvars</code> and re-apply that layer, which removes the AI product from the cluster. Then set <code>enable_ai = false</code> in the <code>infra</code> layer, remove the database from its state, and re-apply <code>infra</code>:</p>
+<pre><code class="lang-powershell">terraform state rm 'module.infrastructure.module.database.azurerm_mssql_database.ai[0]'
+</code></pre>
+<p>The database stays on the SQL server, and keeps billing, until you delete it yourself (for example with <code>az sql db delete</code>).</p>
+</div>
 <h2 id="thats-it">That's It!</h2>
 <p>XMPro is now running on Azure Kubernetes Service.</p>
 <p>Your deployment includes:</p>
@@ -813,21 +824,139 @@ Re-apply. The AI database-migration Job runs the SQL, TimescaleDB, and Neo4j mig
 <li><a href="../../complete-installation/index.html">Post Deployment Guide</a> - First-tenant setup, agents, stream hosts</li>
 </ul>
 <h2 id="cleanup">Cleanup</h2>
-<p><strong>Tearing down one site (keeping the cluster):</strong></p>
-<pre><code class="lang-powershell"># Destroy layer 3 then layer 2 for that site only
-cd examples/layered/app   &amp;&amp; terraform destroy
-cd ../infra               &amp;&amp; terraform destroy
-</code></pre>
-<p>The cluster and its controllers stay available for the remaining sites.</p>
+<div class="CAUTION">
+<h5>Caution</h5>
+<p>The site databases, and the <code>infra-ai</code> namespace and storage account, are protected with <code>prevent_destroy</code>. <code>terraform destroy</code> on the <code>infra</code> and <code>infra-ai</code> layers fails with <code>Instance cannot be destroyed</code> and deletes nothing, so a plan that would replace or delete customer data cannot run by accident. The cluster layer has a guard too, but only when <code>csi_storage_account_name</code> is set. The full teardown below does not run <code>terraform destroy</code> on any layer, so it is not affected. Tearing down deletes that data permanently, so export anything you need first.</p>
+</div>
 <p><strong>Tearing down everything:</strong></p>
-<pre><code class="lang-powershell"># Reverse order of apply: app → infra (per site) → infra-k8s (cluster)
-cd examples/layered/app      &amp;&amp; terraform destroy
-cd ../infra                  &amp;&amp; terraform destroy
-cd ../infra-k8s              &amp;&amp; terraform destroy
+<p>Every command in this section runs from the <code>terraform-xmpro-aks</code> folder of your <code>terraform-k8s</code> clone, the folder that holds <code>examples</code>. If you are still in a layer folder such as <code>examples/layered/app</code>, go there first with <code>cd ../../..</code> (Windows: <code>cd ..\..\..</code>). Each Terraform command names its layer with <code>-chdir</code>, and each state removal names its file by path, so no command changes folder and any block can be run on its own from there.</p>
+<p>A full teardown does not go through Terraform deleting the protected resources. You delete the Azure resource groups that hold them, then discard the Terraform state. Each <code>az group delete</code> can take several minutes and must finish before you purge the Key Vaults.</p>
+<ol>
+<li><p>Record the resource group names and Key Vault names while the state still exists. Run it for each layer you applied (<code>app</code> does not need it). Repeat the <code>infra</code> commands for each site you deployed, in whichever folder holds that site's state. The commands are the same on all platforms:</p>
+<p><strong>All platforms:</strong></p>
+<pre><code class="lang-powershell">terraform -chdir=examples/layered/infra-k8s output -raw resource_group_name
+terraform -chdir=examples/layered/infra-ai output -raw resource_group_name
+terraform -chdir=examples/layered/infra-ai output -raw key_vault_name
+terraform -chdir=examples/layered/infra output -raw resource_group_name
+terraform -chdir=examples/layered/infra output -raw key_vault_name
 </code></pre>
+<p>Skip the <code>infra-ai</code> commands if you did not apply that layer.</p>
+</li>
+<li><p>Optional: if you want to reuse the cluster's Log Analytics workspace name straight away, delete the workspace permanently before you delete the cluster resource group. The cluster layer creates the workspace in the cluster resource group unless you set <code>existing_log_analytics_workspace_id</code>. Its default name is <code>log-aks-&lt;company_name&gt;-&lt;name_suffix&gt;</code>, but a <code>log_analytics_workspace</code> entry in <code>resource_names</code> overrides it, so list the name first:</p>
+<p><strong>All platforms:</strong></p>
+<pre><code class="lang-powershell">az monitor log-analytics workspace list --resource-group &lt;cluster resource group&gt; --query &quot;[].name&quot; -o tsv
+az monitor log-analytics workspace delete --resource-group &lt;cluster resource group&gt; --workspace-name &lt;workspace name&gt; --force true --yes
+</code></pre>
+<p>Without this, deleting the resource group soft-deletes the workspace, and Azure holds its name for 14 days.</p>
+</li>
+<li><p>Delete the resource groups, sites first, then the AI backing services, then the cluster. Wait for each command to finish before running the next:</p>
+<p><strong>All platforms:</strong></p>
+<pre><code class="lang-powershell">az group delete --name &lt;site resource group&gt; --yes
+az group delete --name &lt;ai resource group&gt; --yes
+az group delete --name &lt;cluster resource group&gt; --yes
+</code></pre>
+<p>Deleting a resource group removes everything inside it, including the databases. Deleting the cluster resource group removes the AKS cluster, and with it the <code>infra-ai</code> namespace and everything running in the cluster, so you do not need to destroy the <code>app</code> layer first.</p>
+</li>
+<li><p>Purge the Key Vaults. Deleted vaults are held in soft-delete, and the name stays reserved until you purge it (or the retention period ends). Purge only the vault names you recorded in step 1 above. <code>az keyvault list-deleted</code> lists every deleted vault in the subscription, so use it only to confirm the vaults are there:</p>
+<p><strong>All platforms:</strong></p>
+<pre><code class="lang-powershell">az keyvault list-deleted --query &quot;[].name&quot; -o tsv
+az keyvault purge --name &lt;vault name&gt;
+</code></pre>
+<p>Run the purge once for each recorded vault. Purge fails if purge protection is on. It is off by default (<code>purge_protection_enabled = false</code>).</p>
+</li>
+<li><p>Discard the Terraform state of every layer, only after the groups are deleted. The examples use a local backend, so the state is a <code>terraform.tfstate</code> file in each example folder. Run these from the same <code>terraform-xmpro-aks</code> folder:</p>
+<p><strong>Windows (PowerShell):</strong></p>
+<pre><code class="lang-powershell">Remove-Item examples/layered/app/terraform.tfstate*
+Remove-Item examples/layered/infra/terraform.tfstate*
+Remove-Item examples/layered/infra-ai/terraform.tfstate*
+Remove-Item examples/layered/infra-k8s/terraform.tfstate*
+</code></pre>
+<p><strong>Mac/Linux:</strong></p>
+<pre><code class="lang-bash">rm examples/layered/app/terraform.tfstate*
+rm examples/layered/infra/terraform.tfstate*
+rm examples/layered/infra-ai/terraform.tfstate*
+rm examples/layered/infra-k8s/terraform.tfstate*
+</code></pre>
+<p>This removes only the state. The local <code>.terraform/</code> folder and the tfvars file stay in place. If you configured a remote backend, delete each layer's state from it instead. Do not run <code>terraform destroy</code> afterwards: the state no longer describes anything that exists.</p>
+</li>
+</ol>
 <div class="IMPORTANT">
 <h5>Important</h5>
-<p>Destroy in the reverse of apply order. Destroying the cluster layer while site layers still reference it strands their Terraform state with unreachable resources.</p>
+<p>Deleting a resource group does not remove:</p>
+<ul>
+<li>Anything in a cluster you keep. If you delete only the site and AI resource groups, the site's namespace and the <code>infra-ai</code> namespace stay in the cluster; destroy the <code>app</code> layer first (see the one-site teardown below), and see the partial teardown below for <code>infra-ai</code>.</li>
+<li>Databases or a Key Vault that live in a different resource group, which happens when you set <code>create_sql_server = false</code> or <code>create_key_vault = false</code> (or point the layer at an existing resource group with <code>create_resource_group = false</code>). Delete those yourself.</li>
+<li>The NS delegation record in the parent DNS zone. Terraform creates it when <code>manage_parent_dns_delegation = true</code>, in <code>parent_dns_zone_resource_group</code>; you create it yourself if you delegated the subzone by hand (step 7 of the deployment, Option B). Either way, remove it: <code>az network dns record-set ns delete --resource-group &lt;parent zone resource group&gt; --zone-name &lt;parent zone name&gt; --name &lt;site subdomain label&gt; --yes</code>.</li>
+<li>The <code>infra-ai</code> host records (<code>milvus</code>, <code>neo4j</code>, <code>mqtt</code>, and so on), unless the DNS zone they are in belongs to a group you deleted. They are created in <code>dns_zone_resource_group</code>.</li>
+<li>The <code>infra-ai</code> network security group rules. They are created in <code>nsg_name</code> and <code>nsg_resource_group_name</code>, which default to the cluster's NSG (<code>nsg-&lt;cluster_name&gt;</code>) and the cluster resource group. If you pointed them at a shared NSG elsewhere, the rules stay and you remove them yourself.</li>
+<li>The cluster's Log Analytics workspace, which Azure keeps in soft-delete for 14 days after its resource group is deleted and which holds its name until then (step 2 of the full teardown).</li>
+<li>A Key Vault that is still in soft-delete (step 4 of the full teardown).</li>
+<li>DNS records you created at your own DNS provider (step 7 of the deployment).</li>
+</ul>
+</div>
+<p><strong>Tearing down one site (keeping the cluster):</strong></p>
+<p>When the site has its own resource group, which is the default, tear it down the same way: destroy the <code>app</code> layer so the site's namespace leaves the cluster, delete the site's resource group, purge its Key Vault, then discard that site's <code>infra</code> and <code>app</code> state.</p>
+<p>Run these from the same <code>terraform-xmpro-aks</code> folder.</p>
+<p>Record the site's resource group and Key Vault names first, while the state still exists:</p>
+<p><strong>All platforms:</strong></p>
+<pre><code class="lang-powershell">terraform -chdir=examples/layered/infra output -raw resource_group_name
+terraform -chdir=examples/layered/infra output -raw key_vault_name
+</code></pre>
+<p>Destroy the <code>app</code> layer first:</p>
+<p><strong>All platforms:</strong></p>
+<pre><code class="lang-powershell">terraform -chdir=examples/layered/app destroy
+</code></pre>
+<p>Terraform asks you to confirm; type <code>yes</code> when asked.</p>
+<p>Continue only if the destroy succeeded. Then delete the site's resource group and wait for it to finish, purge its Key Vault (the vault name you recorded), and discard the state:</p>
+<p><strong>All platforms:</strong></p>
+<pre><code class="lang-powershell">az group delete --name &lt;site resource group&gt; --yes
+az keyvault purge --name &lt;vault name&gt;
+</code></pre>
+<p><strong>Windows (PowerShell):</strong></p>
+<pre><code class="lang-powershell">Remove-Item examples/layered/infra/terraform.tfstate*
+Remove-Item examples/layered/app/terraform.tfstate*
+</code></pre>
+<p><strong>Mac/Linux:</strong></p>
+<pre><code class="lang-bash">rm examples/layered/infra/terraform.tfstate*
+rm examples/layered/app/terraform.tfstate*
+</code></pre>
+<p>This removes only the state. The local <code>.terraform/</code> folders and the tfvars files stay in place.</p>
+<p>The <code>IMPORTANT</code> list above also applies to this site: remove its NS delegation record in the parent zone and any DNS records you created yourself.</p>
+<p>The cluster and its controllers stay available for the remaining sites.</p>
+<p><strong>Partial teardown through Terraform:</strong></p>
+<p>Use this only when you cannot delete the resource group, for example when several sites share one resource group (<code>create_resource_group = false</code>), or when you keep the cluster and remove only the AI backing services. <code>prevent_destroy</code> must be a literal, so there is no variable to switch it off; you edit it in a copy of the module, and Terraform then destroys the protected resources itself.</p>
+<p>Run these from the same <code>terraform-xmpro-aks</code> folder.</p>
+<ol>
+<li><p>Work from a local copy of the module. If your root module sources it from a remote git ref, clone the repository and point <code>source</code> at the local path first. If you change <code>source</code>, run <code>terraform -chdir=examples/layered/&lt;layer&gt; init</code> for that layer. Editing files inside a local module needs no further init.</p>
+</li>
+<li><p>In <code>modules/_infra/database/main.tf</code> change <code>prevent_destroy = true</code> to <code>prevent_destroy = false</code> on the databases you are removing; skip this file if you are removing only the AI backing services. If you are destroying the AI backing services, do the same in <code>_infra-ai/main.tf</code> for <code>azurerm_storage_account.rag</code> and <code>kubernetes_namespace.rag</code>.</p>
+</li>
+<li><p>Destroy the layers, running each destroy only if the previous one succeeded. Pick the case that matches what you are removing.</p>
+<p>To remove only the AI backing services, destroy the <code>infra-ai</code> layer and stop there. Do not destroy <code>app</code> or <code>infra</code>: that removes the site itself.</p>
+<p><strong>All platforms:</strong></p>
+<pre><code class="lang-powershell">terraform -chdir=examples/layered/infra-ai destroy
+</code></pre>
+<p>To remove a site that shares a resource group, destroy <code>app</code>, then <code>infra</code>. The <code>infra-ai</code> layer serves every site on the cluster, so run the <code>infra-ai</code> destroy above first only if you applied that layer and no other site still uses the AI backing services. Each layer only needs the cluster, so any order works; destroying <code>infra-ai</code> first removes the AI services before the application that talks to them:</p>
+<p><strong>All platforms:</strong></p>
+<pre><code class="lang-powershell">terraform -chdir=examples/layered/app destroy
+</code></pre>
+<p><strong>All platforms:</strong></p>
+<pre><code class="lang-powershell">terraform -chdir=examples/layered/infra destroy
+</code></pre>
+<p>Terraform asks you to confirm each destroy; type <code>yes</code> when asked.</p>
+</li>
+<li><p>Purge the Key Vaults that Terraform destroyed (the <code>infra-ai</code> vault if you destroyed that layer, plus the <code>infra</code> site vault if you removed a site), as in step 4 of the full teardown above. The vaults go into soft-delete, and a redeploy with the same name collides until you purge them:</p>
+<p><strong>All platforms:</strong></p>
+<pre><code class="lang-powershell">az keyvault list-deleted --query &quot;[].name&quot; -o tsv
+az keyvault purge --name &lt;vault name&gt;
+</code></pre>
+</li>
+<li><p>Set <code>prevent_destroy = true</code> back on every resource you changed in your module copy, so the remaining sites and AI services stay protected.</p>
+</li>
+</ol>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p>When you tear down through Terraform, destroy the site and AI layers before the cluster layer. Destroying the cluster layer while site layers still reference it strands their state with unreachable resources; the full teardown above avoids this by discarding the state instead.</p>
 </div>
 <div class="CAUTION">
 <h5>Caution</h5>
