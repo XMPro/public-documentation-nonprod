@@ -624,6 +624,19 @@ enable_ai                  = false
 enable_default_stream_host = true
 enable_licenses            = true
 
+# --- XMForge (optional; needs enable_ai = true) ---
+# enable_xmforge       = true
+# ai_xmforge_guest_key = &quot;&quot;   # leave empty to generate; stored in xmpro-secrets
+
+# --- Email (optional; SM, AD and AI) ---
+# enable_email_notification = true
+# smtp_server               = &quot;smtp.office365.com&quot;
+# smtp_port                 = 587
+# smtp_enable_ssl           = true
+# smtp_from_address         = &quot;notifications@yourco.com&quot;
+# smtp_username             = &quot;notifications@yourco.com&quot;
+# smtp_password             = &quot;&quot;   # stored in xmpro-secrets, never in chart values
+
 # --- Service mesh + Pod Security (defaults shown) ---
 enable_istio              = true
 istio_peer_authentication = &quot;PERMISSIVE&quot;   # STRICT = enforced in-cluster mTLS
@@ -637,6 +650,14 @@ pod_security_standard     = &quot;baseline&quot;     # audit/warn only; no enfor
 <div class="IMPORTANT">
 <h5>Important</h5>
 <p><code>enable_istio = true</code> requires the cluster layer's Istio install: on a cluster without Istio set it <code>false</code>, or the apply fails on the <code>PeerAuthentication</code> CRD. <code>STRICT</code> requires the shared gateway inside the mesh (the cluster layer meshes it by default); an unmeshed gateway with <code>STRICT</code> refuses <strong>all</strong> ingress to the site.</p>
+</div>
+<div class="NOTE">
+<h5>Note</h5>
+<p><strong>Email</strong> is off by default. The <code>smtp_*</code> settings, and the <code>email_oauth_*</code> settings for Microsoft 365 OAuth, apply to SM, AD and AI. AI uses them to send XMForge session invitations; without them, Send Invite reports that email isn't set up. Set the SMTP password with <code>smtp_password</code> and the OAuth client secret with <code>email_oauth_token_client_secret</code>; Terraform writes them into <code>xmpro-secrets</code>, so change them in your tfvars rather than editing the Secret, or the next apply reverts them. See <a href="../../../technical-reference/oauth-smtp-configuration.html">OAuth SMTP Configuration</a> for Microsoft 365.</p>
+</div>
+<div class="NOTE">
+<h5>Note</h5>
+<p><strong>XMForge</strong> is off by default. To turn it on, set <code>enable_xmforge = true</code> along with <code>enable_ai = true</code>; this sets the chart value <code>ai.xmforge.enabled</code>. XMForge needs a guest key, which AI uses to sign XMForge guest passes and refuses to start without. Terraform generates one and writes it into <code>xmpro-secrets</code> as <code>xmpro-ai-xmforge-guest-key</code>, unless you supply your own with <code>ai_xmforge_guest_key</code> (at least 32 characters). Keep it the same on every AI instance and change it in your tfvars rather than editing the Secret; changing it signs out every guest. If you install the Helm chart without Terraform, generate a key yourself, for example with <code>openssl rand -base64 48</code>, and add it to <code>xmpro-secrets</code> as <code>xmpro-ai-xmforge-guest-key</code>. XMForge limits wrong join codes per IP address, so AI must see clients' real IP addresses: leave <code>ai.enableForwardedHeaders</code> at its default of <code>true</code>, and make sure any proxy in front of the gateway passes on the <code>X-Forwarded-For</code> header.</p>
 </div>
 <div class="TIP">
 <h5>Tip</h5>
@@ -819,7 +840,7 @@ cd ../infra-k8s              &amp;&amp; terraform destroy
 
   <div class="last-modified">
     <hr />
-    <p><small><em>Last modified: November 25, 2026</em></small></p>
+    <p><small><em>Last modified: November 30, 2026</em></small></p>
   </div>
 </article>
 

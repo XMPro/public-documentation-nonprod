@@ -674,7 +674,28 @@ letsencrypt_email    = &quot;ops@yourco.com&quot;   # receives Let's Encrypt exp
 # --- Features ---
 enable_ai        = false
 enable_autoscale = false           # leave false - autoscale is not currently supported on Kubernetes (in development)
+
+# --- XMForge (optional; needs enable_ai = true) ---
+# enable_xmforge       = true
+# ai_xmforge_guest_key = &quot;&quot;   # leave empty to generate; stored in xmpro-secrets
+
+# --- Email (optional; SM, AD and AI) ---
+# enable_email_notification = true
+# smtp_server               = &quot;smtp.office365.com&quot;
+# smtp_port                 = 587
+# smtp_enable_ssl           = true
+# smtp_from_address         = &quot;notifications@yourco.com&quot;
+# smtp_username             = &quot;notifications@yourco.com&quot;
+# smtp_password             = &quot;&quot;   # stored in xmpro-secrets, never in chart values
 </code></pre>
+<div class="NOTE">
+<h5>Note</h5>
+<p><strong>Email</strong> is off by default. The <code>smtp_*</code> settings, and the <code>email_oauth_*</code> settings for Microsoft 365 OAuth, apply to SM, AD and AI. AI uses them to send XMForge session invitations; without them, Send Invite reports that email isn't set up. Set the SMTP password with <code>smtp_password</code> and the OAuth client secret with <code>email_oauth_token_client_secret</code>; Terraform writes them into <code>xmpro-secrets</code>, so change them in your tfvars rather than editing the Secret, or the next apply reverts them. See <a href="../../../technical-reference/oauth-smtp-configuration.html">OAuth SMTP Configuration</a> for Microsoft 365.</p>
+</div>
+<div class="NOTE">
+<h5>Note</h5>
+<p><strong>XMForge</strong> is off by default. To turn it on, set <code>enable_xmforge = true</code> along with <code>enable_ai = true</code>; this sets the chart value <code>ai.xmforge.enabled</code>. XMForge needs a guest key, which AI uses to sign XMForge guest passes and refuses to start without. Terraform generates one and writes it into <code>xmpro-secrets</code> as <code>xmpro-ai-xmforge-guest-key</code>, unless you supply your own with <code>ai_xmforge_guest_key</code> (at least 32 characters). Keep it the same on every AI instance and change it in your tfvars rather than editing the Secret; changing it signs out every guest. If you install the Helm chart without Terraform, generate a key yourself, for example with <code>openssl rand -base64 48</code>, and add it to <code>xmpro-secrets</code> as <code>xmpro-ai-xmforge-guest-key</code>. XMForge limits wrong join codes per IP address, so AI must see clients' real IP addresses: leave <code>ai.enableForwardedHeaders</code> at its default of <code>true</code>, and make sure any proxy in front of the gateway passes on the <code>X-Forwarded-For</code> header.</p>
+</div>
 <div class="WARNING">
 <h5>Warning</h5>
 <p><strong><code>is_evaluation_mode</code> is required.</strong> It defaults to <code>false</code>, and when false the apply fails during <code>terraform plan</code> unless every product ID and key is set. For an evaluation or QA install, set <code>is_evaluation_mode = true</code> as shown. This is the single most common reason a first deploy stops before creating anything.</p>
@@ -953,7 +974,7 @@ cd ../infra-k8s           &amp;&amp; terraform destroy
 
   <div class="last-modified">
     <hr />
-    <p><small><em>Last modified: November 25, 2026</em></small></p>
+    <p><small><em>Last modified: November 30, 2026</em></small></p>
   </div>
 </article>
 

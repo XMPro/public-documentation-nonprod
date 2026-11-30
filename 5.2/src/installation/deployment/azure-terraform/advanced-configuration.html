@@ -154,6 +154,25 @@ ad_connector_pool_global_cap = 128
 <h5>Note</h5>
 <p><code>ad_connector_pool_global_cap</code> is available on the Azure App Service, AKS, and EKS deployment modules. It maps to the <code>xmpro:appDesigner:connectorPool:globalCap</code> application setting (supplied to the container as the <code>XM__XMPRO__APPDESIGNER__CONNECTORPOOL__GLOBALCAP</code> environment variable). On Helm-based deployments the equivalent value is <code>ad.connectorPool.globalCap</code>.</p>
 </div>
+<h2 id="xmforge">XMForge</h2>
+<p>XMForge is off by default. To turn it on, set these variables in your <code>terraform.tfvars</code> file:</p>
+<pre><code class="lang-hcl"># XMForge runs in AI, so AI must be enabled too
+enable_ai      = true
+enable_xmforge = true
+
+# Optional: the key XMForge guest passes are signed with (at least 32 characters).
+# Leave empty and Terraform generates one.
+ai_xmforge_guest_key = &quot;&quot;
+</code></pre>
+<p>AI uses the guest key to sign XMForge guest passes and refuses to start with XMForge on and no key. Terraform generates a key unless you set <code>ai_xmforge_guest_key</code>, and stores it in the AI Key Vault as <code>xmpro--ai--xmForgeGuestKey</code>. If you set it yourself, generate a random value, for example with <code>openssl rand -base64 48</code>.</p>
+<div class="WARNING">
+<h5>Warning</h5>
+<p>The guest key must be the same on every AI instance. Changing it signs out every guest.</p>
+</div>
+<div class="NOTE">
+<h5>Note</h5>
+<p>XMForge limits wrong join codes per IP address, so AI must see clients' real IP addresses. The AI App Service already processes forwarded headers (<code>ASPNETCORE_FORWARDEDHEADERS_ENABLED</code>); if you put another proxy in front of it, make sure that proxy passes on the <code>X-Forwarded-For</code> header.</p>
+</div>
 <h2 id="smtp-email-configuration">SMTP Email Configuration</h2>
 <p>XMPro supports email notifications for password resets, user invitations, and system alerts. Configure SMTP in your <code>terraform.tfvars</code> file.</p>
 <h3 id="basic-smtp-configuration">Basic SMTP Configuration</h3>
@@ -174,6 +193,10 @@ email_from_address = &quot;notifications@yourcompany.com&quot;
 <div class="NOTE">
 <h5>Note</h5>
 <p>SMTP is required for password resets and user invitations. Without SMTP configured, users cannot reset forgotten passwords or receive invitation emails.</p>
+</div>
+<div class="NOTE">
+<h5>Note</h5>
+<p>When <code>enable_ai = true</code>, the same SMTP and OAuth settings are applied to AI, which uses them to send XMForge session invitations. The SMTP password and OAuth client secret are stored in the AI Key Vault.</p>
 </div>
 <h3 id="oauth-smtp-configuration-microsoft-365">OAuth SMTP Configuration (Microsoft 365)</h3>
 <div class="IMPORTANT">
@@ -230,7 +253,7 @@ email_from_address = &quot;notifications@yourcompany.com&quot;
 
   <div class="last-modified">
     <hr />
-    <p><small><em>Last modified: November 25, 2026</em></small></p>
+    <p><small><em>Last modified: November 30, 2026</em></small></p>
   </div>
 </article>
 
