@@ -491,11 +491,286 @@
 </table>
 <h4 id="connector-development">Connector Development</h4>
 <p>No changes to XMPro.Integration.Framework, XMPro.Integration.Helpers, or XMPro.Integration.Settings.</p>
+<h2 id="container-image-digests">Container Image Digests</h2>
+<p>Every XMPro container image tag resolves to a SHA256 digest that identifies its exact content. Compare the digest of an image you pull against the value listed here to confirm the image is unchanged.</p>
+<p>To read the digest of a tag from the registry:</p>
+<pre><code class="lang-bash">docker buildx imagetools inspect containers.xmpro.ghe.com/xmpro/prod/ad:4.7.0
+</code></pre>
+<p>To pull an image by digest, so that the pull fails unless the content matches:</p>
+<pre><code class="lang-bash">docker pull containers.xmpro.ghe.com/xmpro/prod/ad@sha256:6e93be0df4881c791b54e5f02f43bf811d6428fdf8037b7f51823776f28bd946
+</code></pre>
+<div class="NOTE">
+<h5>Note</h5>
+<p>Images on <code>containers.xmpro.ghe.com</code> require the XMPro GitHub Enterprise account issued to your organisation. Sign in with <code>docker login containers.xmpro.ghe.com</code> before you run these commands.</p>
+</div>
+<h3 id="v470-images">v4.7.0 images</h3>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Digest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xmpro.azurecr.io/stream-host:4.7.0-bookworm-slim</code></td>
+<td><code>sha256:26b98cba3ae7ae4faa276d3625b435b02225e1d98d441d83ca91e88644c636da</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/stream-host:4.7.0-bookworm-slim-python3.12</code></td>
+<td><code>sha256:447f5a6848754659cd21dc9765594480862b34a31be380635b4fe6ad09c72f81</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/ad:4.7.0</code></td>
+<td><code>sha256:6e93be0df4881c791b54e5f02f43bf811d6428fdf8037b7f51823776f28bd946</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/ds:4.7.0</code></td>
+<td><code>sha256:b36cbcfda0b697824ab0b5b7d0f506d9549650bf91d5692874359c51a83bfafa</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/licenses:4.7.0</code></td>
+<td><code>sha256:30b65ab7384534e05ceaa40eec94034d0d9eb8fe5e652d57708f91e1548ddcc8</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/addbmigrate:4.7.0</code></td>
+<td><code>sha256:560bd04dc30ccbe3a37966578819a7cc985078f50b5de242c8f1cbb93d54c6fb</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/dsdbmigrate:4.7.0</code></td>
+<td><code>sha256:34d8f92884d15d34f7f7e4481f1e7d3f90a438c73f4518bf800e1d816944837a</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/smdbmigrate:4.7.0</code></td>
+<td><code>sha256:f70bbadff7da1a116a304cf8f12ec92a59098351bb2486902fbf90690058c3cf</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/stream-host:4.7.0</code></td>
+<td><code>sha256:26b98cba3ae7ae4faa276d3625b435b02225e1d98d441d83ca91e88644c636da</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/stream-host:4.7.0-alpine3.21</code></td>
+<td><code>sha256:fe07b7983b5c07f9c586d561707a41096e525ec6bbe63352fdfc5ded4571f55c</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/stream-host:4.7.0-bookworm-slim</code></td>
+<td><code>sha256:26b98cba3ae7ae4faa276d3625b435b02225e1d98d441d83ca91e88644c636da</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/stream-host:4.7.0-bookworm-slim-python3.12</code></td>
+<td><code>sha256:447f5a6848754659cd21dc9765594480862b34a31be380635b4fe6ad09c72f81</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="v461-images">v4.6.1 images</h3>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Digest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xmpro.azurecr.io/ad:4.6.1</code></td>
+<td><code>sha256:cad9194858ab958593c011a0a12798bd5aef9a11069e3c0337a8247a04b84996</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/ds:4.6.1</code></td>
+<td><code>sha256:125dd3172f9ef1c6db523e6188ff93e02129c78e503252032bd1f95df0c4fd3a</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/licenses:4.6.1</code></td>
+<td><code>sha256:330c11cde9867957eb7042d7c0452c9a752eabf79792ea6d5a308f4f3e4fe91e</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/addbmigrate:4.6.1</code></td>
+<td><code>sha256:96955f6319b1f6fde3ab7b1ed60562f6a6ce92cbd60351565db3cc3959086219</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/dsdbmigrate:4.6.1</code></td>
+<td><code>sha256:324686174893de21a169b6657e8cd6dfbffdb6db2a3f397e450a8c36c8455352</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/smdbmigrate:4.6.1</code></td>
+<td><code>sha256:cd034988f3905ece30323bf0296956fd19157bdc29ddcd9cfbb645609fc7c25d</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/stream-host:4.6.1</code></td>
+<td><code>sha256:f146c59149dc20fedf3cd64169a29221c1d1f0ad4bd03ca914f550f9c58d9514</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/stream-host:4.6.1-alpine3.21</code></td>
+<td><code>sha256:57a64692989556439dd0fd02436bac11b7c8a24103ea35bfd5067f600ea7dbe5</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/stream-host:4.6.1-bookworm-slim</code></td>
+<td><code>sha256:f146c59149dc20fedf3cd64169a29221c1d1f0ad4bd03ca914f550f9c58d9514</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/stream-host:4.6.1-bookworm-slim-python3.12</code></td>
+<td><code>sha256:6fb303fb8c96e111ad675e90562064c0467ec3bf72d51750af8b698d75dcd3ea</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="v460-images">v4.6.0 images</h3>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Digest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xmpro.azurecr.io/ad:4.6.0</code></td>
+<td><code>sha256:bcc7fbf19c6f59499268733668fd0096b0b53268e14cce224b0737d5046b86d8</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/ds:4.6.0</code></td>
+<td><code>sha256:f8e0b8c61035da8d8960c4b1d10e7283cd8df7266d3b8f05b0c26bcb9adfc119</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/licenses:4.6.0</code></td>
+<td><code>sha256:ba69deced2e212b5b984b5b28836b4976126607c91d3410c2c45653347e4568f</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/addbmigrate:4.6.0</code></td>
+<td><code>sha256:586ad62d015fad17a60ff24014582d57cfb65ee72bfcff4638b14e598589cb73</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/dsdbmigrate:4.6.0</code></td>
+<td><code>sha256:12103c484128dc6e3ca0544233779b64800c6db4fbf6bfe0b0e11792daf0cadf</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/smdbmigrate:4.6.0</code></td>
+<td><code>sha256:ea9b0770691293d64f9c8e829eff25d3ff9435a4ad4859d9493d6218deedfa46</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/stream-host:4.6.0</code></td>
+<td><code>sha256:aeaee1c9fa2ce9cc9a5620e7e15cdb32b1ba16d530c2ae64be4a57a63d4fa089</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/stream-host:4.6.0-alpine3.21</code></td>
+<td><code>sha256:c4c94e2fefe62e294ff1769e0d4e648153e469a2f7a681cacca5c7e07f05be7e</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/stream-host:4.6.0-bookworm-slim</code></td>
+<td><code>sha256:aeaee1c9fa2ce9cc9a5620e7e15cdb32b1ba16d530c2ae64be4a57a63d4fa089</code></td>
+</tr>
+<tr>
+<td><code>xmpro.azurecr.io/stream-host:4.6.0-bookworm-slim-python3.12</code></td>
+<td><code>sha256:75ab75ba274790e59ac26cb1eea6e87d09f6fdf58dfec5309e4e5a8fed666b96</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="windows-installer-hashes">Windows Installer Hashes</h2>
+<p>Each Windows installer is listed with its SHA256 hash. The hash confirms that your copy of the file is unchanged.</p>
+<p>To check the hash of a downloaded file in PowerShell:</p>
+<pre><code class="lang-powershell">Get-FileHash .\StreamHost-win-x64-v4.7.0.exe -Algorithm SHA256
+</code></pre>
+<h3 id="v470-installers">v4.7.0 installers</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>SHA256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StreamHost-win-x64-v4.7.0.exe</code></td>
+<td><code>61a61301012cf343282c1dbacb1932e1103cd0446e82cf98ae9b2ec7d2434c26</code></td>
+</tr>
+<tr>
+<td><code>SM-v4.7.0.zip</code></td>
+<td><code>a8781f1f3a7ba8e1b7ebbc301d071574dc0164108902a1d49c67945cdc47504b</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="v461-installers">v4.6.1 installers</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>SHA256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StreamHost-win-x64-v4.6.1.exe</code></td>
+<td><code>7475fdfa7df89436180e23914c4306191777177abf9f7995225f7e81e535998c</code></td>
+</tr>
+<tr>
+<td><code>AD.Database.Console-v4.6.1.exe</code></td>
+<td><code>5b6794b9e97e99a4554abe118526a4412abd066c7cf8b89ea2caf0f362d1deba</code></td>
+</tr>
+<tr>
+<td><code>DS.Database.Console-v4.6.1.exe</code></td>
+<td><code>051dce4ad358fea5908962c4bb269c4f8996c89dfb938c9d13df37d995116410</code></td>
+</tr>
+<tr>
+<td><code>SM.Database.Console-v4.6.1.exe</code></td>
+<td><code>609fbe18b6a5b6ba9bf40769b19124ab0ffbfacbd918ff9d26d3d58f45895f3c</code></td>
+</tr>
+<tr>
+<td><code>AD-v4.6.1.zip</code></td>
+<td><code>62c6e4d37cb2286d93cb67ad72705a0af914d3e465bf9b15578b97a4445d8c55</code></td>
+</tr>
+<tr>
+<td><code>DS-v4.6.1.zip</code></td>
+<td><code>eb0317d4fb6b19be1315be548da43f98da81bcef1748b4a6e080d839387e03cb</code></td>
+</tr>
+<tr>
+<td><code>SM-v4.6.1.zip</code></td>
+<td><code>74e2c8be40fe13381e7e63336e3f5ac971a46df34622662b9319fc34020bf0a1</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="v460-installers">v4.6.0 installers</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>SHA256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StreamHost-win-x64-v4.6.0.exe</code></td>
+<td><code>7b49f33b38854acfa40a567340fc1463e9f04330b0d13d1dd4633c386bd17832</code></td>
+</tr>
+<tr>
+<td><code>AD.Database.Console-v4.6.0.exe</code></td>
+<td><code>3de321971a90c20441b74b50136d9a91145804e2c9efb10b48c8edaf4f8283ae</code></td>
+</tr>
+<tr>
+<td><code>DS.Database.Console-v4.6.0.exe</code></td>
+<td><code>a8ed7751e25e16ead8fce47b331f86d60fe116a31e90c44cc9f18c7b092477b9</code></td>
+</tr>
+<tr>
+<td><code>SM.Database.Console-v4.6.0.exe</code></td>
+<td><code>b0a13965d9c5714c4d3fb39969a86a22b074d7a3a81dee294dcce7eed180aea7</code></td>
+</tr>
+<tr>
+<td><code>AD-v4.6.0.zip</code></td>
+<td><code>2dff5571309d39d5fdb4004aa4fd2001955466c55412a06b1fef95b905e88ace</code></td>
+</tr>
+<tr>
+<td><code>DS-v4.6.0.zip</code></td>
+<td><code>121ad85fc194fba8b5cef2852e8d224cbe139becc86958d1bff299a5032618a5</code></td>
+</tr>
+<tr>
+<td><code>SM-v4.6.0.zip</code></td>
+<td><code>9cc3a85237d7a0faedbf31ea8272937fc17cf5a0db410bf7b95db50f06ec97df</code></td>
+</tr>
+</tbody>
+</table>
 
 
   <div class="last-modified">
     <hr />
-    <p><small><em>Last modified: November 18, 2026</em></small></p>
+    <p><small><em>Last modified: November 30, 2026</em></small></p>
   </div>
 </article>
 
