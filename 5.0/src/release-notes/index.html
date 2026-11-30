@@ -544,11 +544,94 @@
   </tbody>
 </table>
 <p>No changes to XMPro.Integration.Framework or XMPro.Integration.Settings.</p>
+<h2 id="container-image-digests">Container Image Digests</h2>
+<p>Every XMPro container image tag resolves to a SHA256 digest that identifies its exact content. Compare the digest of an image you pull against the value listed here to confirm the image is unchanged.</p>
+<p>To read the digest of a tag from the registry:</p>
+<pre><code class="lang-bash">docker buildx imagetools inspect containers.xmpro.ghe.com/xmpro/prod/ad:5.0.0
+</code></pre>
+<p>To pull an image by digest, so that the pull fails unless the content matches:</p>
+<pre><code class="lang-bash">docker pull containers.xmpro.ghe.com/xmpro/prod/ad@sha256:7f087f85d30e3e00e1f478378e5a3de1e4976157308d148d77640581379170cc
+</code></pre>
+<div class="NOTE">
+<h5>Note</h5>
+<p>Images on <code>containers.xmpro.ghe.com</code> require the XMPro GitHub Enterprise account issued to your organisation. Sign in with <code>docker login containers.xmpro.ghe.com</code> before you run these commands.</p>
+</div>
+<h3 id="v500-images">v5.0.0 images</h3>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Digest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/ad:5.0.0</code></td>
+<td><code>sha256:7f087f85d30e3e00e1f478378e5a3de1e4976157308d148d77640581379170cc</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/ds:5.0.0</code></td>
+<td><code>sha256:600600320d2614578cc22bf08a63173c5b4ab041c39af448261b21206f126e2b</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/ai:5.0.0</code></td>
+<td><code>sha256:70fecfb4eaa37c28ed06faadec175b8a368bd3a03b36a4815759ef7cfab0b550</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/sm:5.0.0</code></td>
+<td><code>sha256:c286f39c4ac3ae5403ea9ae30398b5fb048e414bb72b88f4a9d6ceac27847a47</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/is:5.0.0</code></td>
+<td><code>sha256:e3fbe147da5867480392ec153557359ba0d8ac9e1e6a93e1b258add93962307d</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/licenses:5.0.0</code></td>
+<td><code>sha256:6321f820570ee5da8cb666c5b0d396dfc4dbcd2459c08ee546f8d6f082ccb179</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/addbmigrate:5.0.0</code></td>
+<td><code>sha256:c69ab964d15cf3e3db38dee372d1e34f2c36797bc1cdb3832d52010b094e193c</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/dsdbmigrate:5.0.0</code></td>
+<td><code>sha256:ce7802b9cd6f54d66459230f34524495def78021ad931d300cb53a6139e3c830</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/smdbmigrate:5.0.0</code></td>
+<td><code>sha256:a0d7694639bef2a0df535d52a3db786bfe8925f92d78de8e097108d81a648943</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/aidbmigrate:5.0.0</code></td>
+<td><code>sha256:63f7bb69f32d2e6dae5aacb52e471a0a243708e94cb02c407712a6a9a3b15f0f</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/migrationhelper:5.0.0</code></td>
+<td><code>sha256:062d18e1c5112f9e5d8c553b63e9378e021747ef1a45ad5e03091c61a1ad3f53</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/stream-host:5.0.0</code></td>
+<td><code>sha256:60e01dd0ec53e777eb8030cf0a27e0d2497486087ebc21c437fd149a8af3a76c</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/stream-host:5.0.0-alpine3.21</code></td>
+<td><code>sha256:f9799b00a64893971be2ab761e2b27c9b2b2a4c1bd99a1672c7be9125129b937</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/stream-host:5.0.0-bookworm-slim</code></td>
+<td><code>sha256:60e01dd0ec53e777eb8030cf0a27e0d2497486087ebc21c437fd149a8af3a76c</code></td>
+</tr>
+<tr>
+<td><code>containers.xmpro.ghe.com/xmpro/prod/stream-host:5.0.0-bookworm-slim-python3.12</code></td>
+<td><code>sha256:481b3ae424a7967cfac549dbe5d1aefa90dd23f581ecfaff17e61b6a04a371b8</code></td>
+</tr>
+</tbody>
+</table>
 
 
   <div class="last-modified">
     <hr />
-    <p><small><em>Last modified: November 03, 2026</em></small></p>
+    <p><small><em>Last modified: November 30, 2026</em></small></p>
   </div>
 </article>
 
