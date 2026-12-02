@@ -99,6 +99,10 @@
 <p>Enabling this setting would cause logs to be created whenever changes are made to <a href="../concepts/recommendation/index.html">Recommendations</a>, <a href="../concepts/connector.html">Connectors</a>, and components of <a href="../concepts/application/index.html">Applications</a>. The logs will contain details about who made the change and when it was applied.</p>
 <h4 id="encryption-key">Encryption Key</h4>
 <p>The encryption key is used to encrypt and decrypt sensitive data configured in the user settings when they are stored or retrieved from the database, for example, passwords.</p>
+<h4 id="approved-arcgis-enterprise-portals">Approved ArcGIS Enterprise Portals</h4>
+<p>The ArcGIS Enterprise portals that an <a href="../blocks-toolbox/visualizations/esri-map.html">Esri Map</a> block using OAuth 2.0 may sign in to. App Designer sends the client secret only to ArcGIS Online or to a portal listed here, so an Esri Map that points at any other portal cannot sign in.</p>
+<p>Enter each portal's base address as it appears in the block's Portal URL, including the web adaptor path, for example <code>https://gis.example.com/portal</code>. Separate several portals with commas. Each address must use HTTPS. ArcGIS Online needs no entry.</p>
+<p>When App Designer is upgraded to a version that has this setting, the upgrade fills it in for each company with the HTTPS portals that the company's saved Esri Map blocks already sign in to with OAuth 2.0, so those maps keep working. Review the list after the upgrade and remove any portal you don't recognize. A portal that uses plain HTTP is not carried over. If the list is empty after the upgrade and your Esri Maps use an ArcGIS Enterprise portal, add the portal here.</p>
 <h3 id="integration">Integration</h3>
 <h4 id="integration-key">Integration Key</h4>
 <p>This key is used to verify Agents that integrate with the App Designer. The Integration Key will need to be copied into the Agent's configuration settings.</p>
@@ -336,7 +340,7 @@
 
   <div class="last-modified">
     <hr />
-    <p><small><em>Last modified: November 30, 2026</em></small></p>
+    <p><small><em>Last modified: December 02, 2026</em></small></p>
   </div>
 </article>
 
