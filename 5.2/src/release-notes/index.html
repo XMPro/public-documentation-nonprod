@@ -99,6 +99,10 @@
 <li><strong>Mosquitto</strong>: removed from the XMPro container registry, as it is not part of the product suite. A Stream Connector still requires an MQTT broker, which you now supply.</li>
 <li><strong>Swagger endpoints and the <code>/health-ui</code> dashboard</strong>: no longer served. The <code>/health</code> and <code>/health/ping</code> endpoints are unaffected.</li>
 </ul>
+<p><strong>Behaviour changes</strong>: Check each one against your deployment before upgrading.</p>
+<ul>
+<li><strong>Connector compatibility</strong>: Connector pooling requires the <a href="https://xmpro.gitbook.io/integrations/sap-connector">SAP Connector</a> and <a href="https://xmpro.gitbook.io/integrations/odata-connector">OData Connector</a> v1.51+ and the <a href="https://xmpro.gitbook.io/integrations/xmpro-entra-id-sync-connector">XMPro Entra ID Sync Connector</a> v1.51+. Older versions fail under pooling: SAP and OData Inserts fail with &quot;CSRF token validation failed&quot; from the second Insert, and Entra ID Sync requests that run at the same time on one Connection fail. Upgrade these Connectors when you upgrade App Designer.</li>
+</ul>
 </div>
 <h2 id="known-issues-reported-and-fixed">Known Issues Reported and Fixed</h2>
 <table>
