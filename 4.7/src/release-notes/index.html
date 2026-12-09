@@ -95,6 +95,7 @@
 <ul>
 <li><strong>eMudhra and emSign certificates</strong>: XMPro containers no longer connect to services whose certificates come from eMudhra or emSign, because those root certificates are removed entirely.</li>
 <li><strong>Image uploads</strong>: App Designer, Data Stream Designer and XMPro AI now accept only PNG, JPEG, GIF, BMP and WebP images. TIFF, TGA, PBM and QOI uploads are rejected, including application thumbnails and the icons inside Data Stream Designer agent packages.</li>
+<li><strong>Connector compatibility</strong>: Connector pooling requires the <a href="https://xmpro.gitbook.io/integrations/sap-connector">SAP Connector</a> and <a href="https://xmpro.gitbook.io/integrations/odata-connector">OData Connector</a> v1.51+ and the <a href="https://xmpro.gitbook.io/integrations/xmpro-entra-id-sync-connector">XMPro Entra ID Sync Connector</a> v1.51+. Older versions fail under pooling: SAP and OData Inserts fail with &quot;CSRF token validation failed&quot; from the second Insert, and Entra ID Sync requests that run at the same time on one Connection fail. Upgrade these Connectors when you upgrade App Designer.</li>
 </ul>
 </div>
 <h2 id="known-issues-reported-and-fixed">Known Issues Reported and Fixed</h2>
