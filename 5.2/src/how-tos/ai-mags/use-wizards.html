@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Use Wizards | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Use Wizards | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/how-tos/ai-mags/use-wizards.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="use-wizards">Use Wizards</h1>
+
+<p>This guide explains how to use AI-powered wizards in MAGS for guided workflows, automated configuration, and step-by-step problem-solving.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Access to the MAGS application</li>
+<li>Understanding of the workflow you want to complete</li>
+<li>Appropriate permissions for wizard actions</li>
+</ul>
+<h2 id="understanding-wizards">Understanding Wizards</h2>
+<p>Wizards are intelligent, guided workflows that:</p>
+<ul>
+<li>Walk you through complex processes</li>
+<li>Make intelligent recommendations</li>
+<li>Validate inputs and configurations</li>
+<li>Automate repetitive tasks</li>
+<li>Ensure best practices</li>
+</ul>
+<h2 id="accessing-wizards">Accessing Wizards</h2>
+<ol>
+<li>Open the <strong>MAGS</strong> application</li>
+<li>Navigate to <strong>Wizards</strong> from the main menu</li>
+<li>Or click the <strong>Magic Wand</strong> icon in the toolbar</li>
+<li>The Wizard Gallery opens showing:
+<ul>
+<li>Available wizards (categorized)</li>
+<li>Recent wizards used</li>
+<li>Recommended wizards</li>
+</ul>
+</li>
+</ol>
+<h2 id="available-wizards">Available Wizards</h2>
+<h3 id="setup-wizards">Setup Wizards</h3>
+<p><strong>Team Setup Wizard:</strong></p>
+<ul>
+<li>Create and configure new teams</li>
+<li>Guided through all required settings</li>
+<li>AI recommendations for configurations</li>
+<li>Automatic validation</li>
+</ul>
+<p><strong>Agent Configuration Wizard:</strong></p>
+<ul>
+<li>Step-by-step agent creation</li>
+<li>Profile selection assistance</li>
+<li>Tool and action recommendations</li>
+<li>Performance optimization suggestions</li>
+</ul>
+<p><strong>Integration Wizard:</strong></p>
+<ul>
+<li>Connect external systems</li>
+<li>Automated connection testing</li>
+<li>Security configuration</li>
+<li>Data mapping assistance</li>
+</ul>
+<h3 id="operational-wizards">Operational Wizards</h3>
+<p><strong>Troubleshooting Wizard:</strong></p>
+<ul>
+<li>Diagnose system issues</li>
+<li>Guided root cause analysis</li>
+<li>Automated fix application</li>
+<li>Prevention recommendations</li>
+</ul>
+<p><strong>Optimization Wizard:</strong></p>
+<ul>
+<li>Analyze current performance</li>
+<li>Identify improvement opportunities</li>
+<li>Generate optimization plan</li>
+<li>Track implementation</li>
+</ul>
+<p><strong>Report Generation Wizard:</strong></p>
+<ul>
+<li>Select report type and metrics</li>
+<li>Configure visualizations</li>
+<li>Set distribution lists</li>
+<li>Schedule automated delivery</li>
+</ul>
+<h3 id="maintenance-wizards">Maintenance Wizards</h3>
+<p><strong>Backup Wizard:</strong></p>
+<ul>
+<li>Select backup scope</li>
+<li>Configure retention</li>
+<li>Test restoration</li>
+<li>Schedule automation</li>
+</ul>
+<p><strong>Upgrade Wizard:</strong></p>
+<ul>
+<li>Check compatibility</li>
+<li>Plan upgrade path</li>
+<li>Execute with rollback</li>
+<li>Verify success</li>
+</ul>
+<h2 id="using-the-team-setup-wizard">Using the Team Setup Wizard</h2>
+<h3 id="step-1-launch-wizard">Step 1: Launch Wizard</h3>
+<ol>
+<li>Click <strong>New Team Wizard</strong></li>
+<li>Welcome screen appears:</li>
+</ol>
+<pre><code>Welcome to the Team Setup Wizard!
+
+I'll help you create and configure a new AI team.
+This wizard will guide you through:
+✓ Team identification
+✓ Objective definition  
+✓ Agent selection
+✓ Performance configuration
+✓ Testing and deployment
+
+Estimated time: 10-15 minutes
+
+[Start] [Cancel]
+</code></pre>
+<h3 id="step-2-team-identification">Step 2: Team Identification</h3>
+<p><strong>Wizard Prompts:</strong></p>
+<pre><code>Let's start with basic team information.
+
+Team Name: [________________]
+💡 Suggestion: Based on your inputs, consider &quot;Production Quality Team&quot;
+
+Category: [Dropdown: Production/Service/Analytics/Operations]
+📊 Recommendation: &quot;Production&quot; based on your organization structure
+
+Location: [________________]
+🌍 Auto-detected: Dallas Plant
+
+[Next] [Back]
+</code></pre>
+<h3 id="step-3-define-objectives">Step 3: Define Objectives</h3>
+<p><strong>Intelligent Objective Setting:</strong></p>
+<pre><code>What should this team accomplish?
+
+Primary Objectives (AI-suggested based on category):
+☑ Maximize production efficiency
+☑ Maintain quality standards
+☐ Minimize downtime
+☐ Reduce operational costs
+☐ [Add custom objective...]
+
+The wizard analyzes your selection and suggests:
+⚠️ Consider adding &quot;Ensure safety compliance&quot; based on your industry
+
+[Next] [Back]
+</code></pre>
+<h3 id="step-4-agent-selection">Step 4: Agent Selection</h3>
+<p><strong>AI-Powered Agent Recommendations:</strong></p>
+<pre><code>Based on your objectives, I recommend these agents:
+
+Essential Agents:
+✓ Production Monitor Agent
+  Profile: System Monitor
+  Why: Tracks efficiency metrics
+
+✓ Quality Analyst Agent
+  Profile: Data Analyst
+  Why: Maintains quality standards
+
+Recommended Agents:
+○ Maintenance Coordinator Agent
+  Why: Prevents downtime
+  
+○ Cost Optimizer Agent
+  Why: Reduces operational costs
+
+[Add Agent] [Remove] [Configure]
+
+🤖 AI Analysis: Your team composition is balanced for your objectives
+
+[Next] [Back]
+</code></pre>
+<h3 id="step-5-performance-configuration">Step 5: Performance Configuration</h3>
+<p><strong>Guided Metric Setup:</strong></p>
+<pre><code>Let's configure how to measure team success.
+
+The wizard automatically creates an objective function:
+
+Production Excellence Score = 
+  40% × Efficiency +
+  30% × Quality +
+  20% × Availability +
+  10% × Cost Performance
+
+Adjust weights: [Sliders for each component]
+
+✨ AI Insight: Your weights align well with industry standards
+
+Set performance targets:
+- Efficiency Target: [85%] ✓ Realistic
+- Quality Target: [95%] ✓ Achievable
+- Availability Target: [98%] ⚠️ Ambitious but possible
+
+[Next] [Back]
+</code></pre>
+<h3 id="step-6-review-and-test">Step 6: Review and Test</h3>
+<p><strong>Pre-deployment Validation:</strong></p>
+<pre><code>Review your team configuration:
+
+Team: Production Quality Team
+Agents: 4 configured
+Objectives: 4 defined
+Metrics: All set
+
+🔍 Wizard Validation:
+✓ All required fields complete
+✓ No configuration conflicts
+✓ Resource allocation optimal
+✓ Permissions verified
+
+Test the configuration?
+[Run Simulation] [Skip to Deploy]
+
+Simulation Results:
+✓ Agents communicate successfully
+✓ Data access verified
+✓ Objective calculations correct
+⚠️ Consider adding backup agent for redundancy
+
+[Deploy] [Save Draft] [Back]
+</code></pre>
+<h3 id="step-7-deployment">Step 7: Deployment</h3>
+<p><strong>Automated Deployment:</strong></p>
+<pre><code>Deploying your team...
+
+✓ Creating team entity
+✓ Configuring agents
+✓ Setting up measures
+✓ Establishing connections
+✓ Initializing monitoring
+
+Deployment successful! 
+
+Your team &quot;Production Quality Team&quot; is now active.
+
+Next steps:
+- Monitor initial performance
+- Fine-tune after 24 hours
+- Review weekly metrics
+
+[View Team] [Create Another] [Exit]
+</code></pre>
+<h2 id="using-the-troubleshooting-wizard">Using the Troubleshooting Wizard</h2>
+<h3 id="launch-and-problem-selection">Launch and Problem Selection</h3>
+<pre><code>Troubleshooting Wizard
+
+What issue are you experiencing?
+
+○ Performance degradation
+● Team not meeting objectives
+○ Agent errors
+○ Data quality issues
+○ Integration problems
+○ Other: [___________]
+
+[Next]
+</code></pre>
+<h3 id="automated-diagnosis">Automated Diagnosis</h3>
+<pre><code>Analyzing team performance...
+
+🔍 Scanning last 7 days of data
+📊 Comparing to baseline
+🤖 Identifying patterns
+
+Issues Detected:
+1. Efficiency dropped 15% on Tuesday
+2. Error rate increased in Agent-003
+3. Objective score below threshold
+
+Root Cause Analysis:
+Primary: Database query timeout
+Secondary: Increased workload
+Contributing: Suboptimal agent configuration
+
+[View Details] [Continue]
+</code></pre>
+<h3 id="solution-recommendations">Solution Recommendations</h3>
+<pre><code>Recommended Solutions:
+
+Immediate Actions:
+1. ✓ Optimize database indexes (Auto-fix available)
+2. ✓ Increase Agent-003 timeout (Auto-fix available)
+3. ⚠️ Redistribute workload (Manual approval needed)
+
+[Apply Auto-fixes] [Review Each] [Skip]
+
+Applying fixes...
+✓ Database indexes optimized
+✓ Agent timeout increased from 30s to 60s
+
+[Test Changes] [Continue]
+</code></pre>
+<h3 id="verification">Verification</h3>
+<pre><code>Testing applied changes...
+
+Performance Improvements:
+- Query time: 5s → 0.8s ✓
+- Error rate: 5% → 0.2% ✓
+- Efficiency: 72% → 86% ✓
+
+🎉 Issues resolved successfully!
+
+Preventive Measures:
+- Schedule weekly index maintenance
+- Monitor query performance
+- Set up alerts for timeouts
+
+[Implement Preventive Measures] [Finish]
+</code></pre>
+<h2 id="using-the-report-generation-wizard">Using the Report Generation Wizard</h2>
+<h3 id="report-type-selection">Report Type Selection</h3>
+<pre><code>Report Generation Wizard
+
+What type of report do you need?
+
+📊 Standard Reports:
+○ Daily Performance Summary
+○ Weekly Team Report
+● Monthly Executive Dashboard
+○ Quarterly Analysis
+○ Annual Review
+
+📈 Custom Report
+[Create Custom]
+
+[Next]
+</code></pre>
+<h3 id="configuration">Configuration</h3>
+<pre><code>Configure Monthly Executive Dashboard
+
+Date Range:
+From: [January 1, 2024]
+To: [January 31, 2024]
+
+Include Teams:
+☑ All Teams
+☐ Specific Teams: [Select...]
+
+Metrics to Include:
+☑ Overall Performance Score
+☑ Efficiency Metrics
+☑ Quality Indicators
+☑ Cost Analysis
+☐ Detailed Agent Performance
+
+Visualizations:
+☑ Trend Charts
+☑ Comparison Tables
+☑ Heat Maps
+☐ Detailed Graphs
+
+[Preview] [Next]
+</code></pre>
+<h3 id="ai-enhancements">AI Enhancements</h3>
+<pre><code>AI-Powered Insights
+
+The wizard analyzes your data and suggests:
+
+Key Findings to Highlight:
+☑ 12% efficiency improvement
+☑ Quality maintained at 95%+
+☑ $45,000 cost savings
+☐ 3 teams exceeding targets
+
+Recommended Additions:
+- Correlation analysis between efficiency and cost
+- Predictive forecast for next month
+- Benchmark comparison with industry
+
+[Apply Suggestions] [Skip]
+
+Generating enhanced report...
+</code></pre>
+<h3 id="distribution">Distribution</h3>
+<pre><code>Report Distribution
+
+Format: [PDF] [Excel] [PowerPoint] [Dashboard]
+
+Recipients:
+✉️ executives@company.com
+✉️ board@company.com
++ Add recipient
+
+Schedule:
+○ Send now
+● Schedule for: [Monday 8:00 AM]
+○ Recurring: [Monthly]
+
+Email Template:
+Subject: Monthly Executive Dashboard - January 2024
+Body: [AI-generated executive summary]
+
+[Send] [Save Draft]
+</code></pre>
+<h2 id="advanced-wizard-features">Advanced Wizard Features</h2>
+<h3 id="wizard-chaining">Wizard Chaining</h3>
+<p>Link wizards together:</p>
+<pre><code>Workflow: New Team Deployment
+
+1. Team Setup Wizard
+   ↓
+2. Agent Configuration Wizard (×4)
+   ↓
+3. Integration Wizard
+   ↓
+4. Testing Wizard
+   ↓
+5. Monitoring Setup Wizard
+
+[Run Workflow]
+</code></pre>
+<h3 id="wizard-templates">Wizard Templates</h3>
+<p>Save wizard configurations:</p>
+<pre><code>Save as Template
+
+Template Name: [Production Team Standard]
+Description: [Standard configuration for production teams]
+Parameters to Save:
+☑ Agent profiles
+☑ Objective weights
+☑ Performance targets
+☐ Specific names
+
+[Save Template]
+</code></pre>
+<h3 id="conditional-logic">Conditional Logic</h3>
+<p>Wizards adapt based on inputs:</p>
+<pre><code>Based on your selection of &quot;High-Risk Operation&quot;:
+
+Additional Steps Required:
+- Safety compliance configuration
+- Approval workflow setup
+- Audit logging enhancement
+- Emergency response procedures
+
+[Continue with Extended Wizard]
+</code></pre>
+<h2 id="custom-wizard-creation">Custom Wizard Creation</h2>
+<h3 id="wizard-builder">Wizard Builder</h3>
+<p>Create your own wizards:</p>
+<pre><code>Custom Wizard Builder
+
+Wizard Name: [Data Migration Wizard]
+
+Steps:
+1. Source Selection
+   - Database connection
+   - Table selection
+   - Filter criteria
+
+2. Transformation Rules
+   - Field mapping
+   - Data cleansing
+   - Validation rules
+
+3. Target Configuration
+   - Destination setup
+   - Error handling
+   - Logging options
+
+4. Execution
+   - Test run
+   - Full migration
+   - Verification
+
+[Add Step] [Configure Logic] [Test] [Publish]
+</code></pre>
+<h3 id="wizard-scripting">Wizard Scripting</h3>
+<p>Advanced wizard logic:</p>
+<pre><code class="lang-javascript">// Custom validation in wizard
+function validateStep(input) {
+  if (input.teamSize &gt; 10) {
+    return {
+      warning: &quot;Large team size may impact performance&quot;,
+      suggestion: &quot;Consider splitting into two teams&quot;
+    };
+  }
+  return { valid: true };
+}
+
+// Dynamic next step
+function getNextStep(currentStep, responses) {
+  if (responses.complexity === &quot;High&quot;) {
+    return &quot;AdvancedConfiguration&quot;;
+  }
+  return &quot;BasicConfiguration&quot;;
+}
+</code></pre>
+<h2 id="wizard-analytics">Wizard Analytics</h2>
+<h3 id="usage-tracking">Usage Tracking</h3>
+<p>Monitor wizard effectiveness:</p>
+<pre><code>Wizard Analytics Dashboard
+
+Most Used Wizards:
+1. Team Setup: 127 uses
+2. Report Generation: 89 uses
+3. Troubleshooting: 67 uses
+
+Success Rates:
+- Completion Rate: 94%
+- Error Rate: 2%
+- User Satisfaction: 4.7/5
+
+Time Savings:
+- Average time saved: 45 minutes per wizard
+- Total time saved this month: 127 hours
+</code></pre>
+<h3 id="improvement-insights">Improvement Insights</h3>
+<p>AI-driven wizard optimization:</p>
+<pre><code>Wizard Improvement Suggestions:
+
+Team Setup Wizard:
+- Users often go back at Step 4
+- Suggestion: Add more context at agent selection
+- 23% select wrong profile initially
+- Suggestion: Improve profile descriptions
+
+[View Details] [Implement Suggestions]
+</code></pre>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="when-to-use-wizards">When to Use Wizards</h3>
+<ol>
+<li><strong>Complex Processes</strong>: Multi-step configurations</li>
+<li><strong>Infrequent Tasks</strong>: Tasks you don't do often</li>
+<li><strong>Critical Operations</strong>: Where mistakes are costly</li>
+<li><strong>Learning</strong>: When you're new to a process</li>
+<li><strong>Standardization</strong>: Ensure consistency</li>
+</ol>
+<h3 id="wizard-interaction-tips">Wizard Interaction Tips</h3>
+<ol>
+<li><strong>Read Recommendations</strong>: AI suggestions are valuable</li>
+<li><strong>Use Preview</strong>: Always preview before applying</li>
+<li><strong>Save Drafts</strong>: For complex wizards, save progress</li>
+<li><strong>Test First</strong>: Use test mode when available</li>
+<li><strong>Review Results</strong>: Check wizard outcomes</li>
+</ol>
+<h3 id="security-considerations">Security Considerations</h3>
+<ol>
+<li><strong>Verify Permissions</strong>: Ensure you have required access</li>
+<li><strong>Review Changes</strong>: Understand what wizard will do</li>
+<li><strong>Audit Trail</strong>: All wizard actions are logged</li>
+<li><strong>Approval Steps</strong>: Don't skip approval requirements</li>
+<li><strong>Rollback Plan</strong>: Know how to undo changes</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="wizard-not-loading">Wizard Not Loading</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Browser compatibility</li>
+<li>Network connection</li>
+<li>User permissions</li>
+<li>Service status</li>
+</ul>
+<h3 id="wizard-errors">Wizard Errors</h3>
+<p><strong>Common Issues:</strong></p>
+<ul>
+<li>Invalid input: Check data formats</li>
+<li>Permission denied: Verify access rights</li>
+<li>Connection failed: Test integrations</li>
+<li>Timeout: Increase limits or reduce scope</li>
+</ul>
+<h3 id="getting-help">Getting Help</h3>
+<p><strong>Help Options:</strong></p>
+<ul>
+<li>Click &quot;?&quot; icon in wizard</li>
+<li>Hover over info tooltips</li>
+<li>Access context help</li>
+<li>Contact support through wizard</li>
+</ul>
+<h2 id="integration-with-other-features">Integration with Other Features</h2>
+<h3 id="ai-assistant-integration">AI Assistant Integration</h3>
+<pre><code>In AI Assistant:
+User: &quot;Help me set up a new team&quot;
+Assistant: I'll launch the Team Setup Wizard for you...
+[Wizard opens with context pre-filled]
+</code></pre>
+<h3 id="api-access">API Access</h3>
+<pre><code class="lang-yaml">API:
+  LaunchWizard:
+    Endpoint: POST /api/wizards/launch
+    Body:
+      wizard_id: &quot;team-setup&quot;
+      parameters:
+        category: &quot;Production&quot;
+        location: &quot;Dallas&quot;
+    Response:
+      wizard_session_id: &quot;xxx&quot;
+      redirect_url: &quot;/wizards/session/xxx&quot;
+</code></pre>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><a href="use-ai-assistant.html">Use AI Assistant</a> - Natural language interactions</li>
+<li><a href="manage-teams.html">Manage Teams</a> - Manual team configuration</li>
+<li><a href="monitor-team-performance.html">Monitor Team Performance</a> - Track wizard-created teams</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

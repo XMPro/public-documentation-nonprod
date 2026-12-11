@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Manage Agent Profiles | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Manage Agent Profiles | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/how-tos/ai-mags/manage-agent-profiles.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="manage-agent-profiles">Manage Agent Profiles</h1>
+
+<p>This guide explains how to create, configure, and manage agent profiles - reusable templates for creating consistent AI agents in MAGS.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Access to the MAGS application</li>
+<li>Understanding of <a href="../../concepts/ai-mags/profiles.html">profile concepts</a></li>
+<li>Administrative permissions for profile management</li>
+</ul>
+<h2 id="accessing-profile-management">Accessing Profile Management</h2>
+<ol>
+<li>Open the <strong>MAGS</strong> application</li>
+<li>Navigate to <strong>Agent Profiles</strong> from the main menu</li>
+<li>The Profiles page displays with:
+<ul>
+<li>Profile library (left panel)</li>
+<li>Profile editor (center panel)</li>
+<li>Profile usage statistics (right panel)</li>
+</ul>
+</li>
+</ol>
+<h2 id="creating-a-new-profile">Creating a New Profile</h2>
+<h3 id="step-1-initialize-profile-creation">Step 1: Initialize Profile Creation</h3>
+<ol>
+<li>Click <strong>New Profile</strong> in the top-left corner</li>
+<li>Select profile type:
+<ul>
+<li><strong>Base Profile</strong>: Foundation template</li>
+<li><strong>Extended Profile</strong>: Builds on existing profile</li>
+<li><strong>Specialized Profile</strong>: Domain-specific template</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-2-define-basic-information">Step 2: Define Basic Information</h3>
+<p>Enter profile details:</p>
+<ul>
+<li><p><strong>Profile ID</strong>: Unique identifier</p>
+<pre><code>Example: &quot;PROF-DATA-ANALYST-001&quot;
+</code></pre>
+</li>
+<li><p><strong>Name</strong>: Descriptive profile name</p>
+<pre><code>Example: &quot;Data Analyst Profile&quot;
+</code></pre>
+</li>
+<li><p><strong>Category</strong>: Classification for organization</p>
+<ul>
+<li>Analytics</li>
+<li>Operations</li>
+<li>Communication</li>
+<li>Decision Support</li>
+<li>Custom</li>
+</ul>
+</li>
+<li><p><strong>Description</strong>: Profile purpose and use cases</p>
+<pre><code>Example: &quot;Template for agents that analyze data, identify patterns,
+and generate insights for operational decision-making&quot;
+</code></pre>
+</li>
+</ul>
+<h3 id="step-3-set-profile-type">Step 3: Set Profile Type</h3>
+<p>Configure the agent type this profile creates:</p>
+<ul>
+<li><strong>Standard</strong>: General-purpose agents</li>
+<li><strong>Assistant</strong>: User-interaction agents</li>
+<li><strong>Content</strong>: Content processing agents</li>
+<li><strong>Decision</strong>: Decision-making agents</li>
+</ul>
+<h3 id="step-4-configure-default-prompts">Step 4: Configure Default Prompts</h3>
+<p><strong>Task Prompt Template:</strong></p>
+<pre><code>You are a {agent_role} specializing in {domain}.
+Your primary responsibilities include:
+- {responsibility_1}
+- {responsibility_2}
+- {responsibility_3}
+
+Focus on {key_metrics} and maintain {quality_standards}.
+Follow {operating_principles} in all activities.
+</code></pre>
+<p><strong>User Prompt Template</strong> (for Assistant type):</p>
+<pre><code>I am a {agent_role} here to help with {service_area}.
+I can assist you with:
+- {capability_1}
+- {capability_2}
+- {capability_3}
+
+What can I help you with today?
+</code></pre>
+<p><strong>Variables to Define:</strong></p>
+<ul>
+<li><code>{agent_role}</code>: Role placeholder</li>
+<li><code>{domain}</code>: Domain of expertise</li>
+<li><code>{key_metrics}</code>: Important KPIs</li>
+<li><code>{quality_standards}</code>: Quality requirements</li>
+<li><code>{operating_principles}</code>: Behavioral guidelines</li>
+</ul>
+<h3 id="step-5-assign-default-tools">Step 5: Assign Default Tools</h3>
+<p>Select tools available to agents using this profile:</p>
+<p><strong>Data Access Tools:</strong></p>
+<ul>
+<li>[ ] Database Query Tool
+<ul>
+<li>Default permissions: Read-only</li>
+<li>Databases: Configure per agent</li>
+</ul>
+</li>
+<li>[ ] File System Access
+<ul>
+<li>Allowed paths: Define restrictions</li>
+</ul>
+</li>
+<li>[ ] API Connector
+<ul>
+<li>Default endpoints: List available</li>
+</ul>
+</li>
+<li>[ ] Web Scraper
+<ul>
+<li>Allowed domains: Specify limits</li>
+</ul>
+</li>
+</ul>
+<p><strong>Processing Tools:</strong></p>
+<ul>
+<li>[ ] Statistical Calculator
+<ul>
+<li>Functions: mean, median, correlation</li>
+</ul>
+</li>
+<li>[ ] ML Model Interface
+<ul>
+<li>Available models: List options</li>
+</ul>
+</li>
+<li>[ ] Data Transformer
+<ul>
+<li>Supported formats: CSV, JSON, XML</li>
+</ul>
+</li>
+<li>[ ] Pattern Detector
+<ul>
+<li>Detection types: Anomaly, trend, cycle</li>
+</ul>
+</li>
+</ul>
+<p><strong>Communication Tools:</strong></p>
+<ul>
+<li>[ ] Email Service
+<ul>
+<li>Default templates: Define options</li>
+</ul>
+</li>
+<li>[ ] Notification System
+<ul>
+<li>Channels: Email, Slack, Teams</li>
+</ul>
+</li>
+<li>[ ] Report Generator
+<ul>
+<li>Output formats: PDF, Excel, HTML</li>
+</ul>
+</li>
+<li>[ ] Dashboard Publisher
+<ul>
+<li>Update frequency: Real-time/Scheduled</li>
+</ul>
+</li>
+</ul>
+<h3 id="step-6-define-default-actions">Step 6: Define Default Actions</h3>
+<p>Specify actions agents can perform:</p>
+<p><strong>Core Actions:</strong></p>
+<ul>
+<li>[ ] analyze_data
+<ul>
+<li>Scope: Department/Global</li>
+<li>Requires approval: Yes/No</li>
+</ul>
+</li>
+<li>[ ] generate_report
+<ul>
+<li>Templates: Standard/Executive/Technical</li>
+<li>Distribution: Manual/Automatic</li>
+</ul>
+</li>
+<li>[ ] send_notification
+<ul>
+<li>Priority levels: Low/Medium/High/Critical</li>
+<li>Escalation rules: Define thresholds</li>
+</ul>
+</li>
+</ul>
+<p><strong>Advanced Actions:</strong></p>
+<ul>
+<li>[ ] predict_outcomes
+<ul>
+<li>Models: Regression/Classification/Time-series</li>
+</ul>
+</li>
+<li>[ ] optimize_parameters
+<ul>
+<li>Optimization type: Cost/Performance/Quality</li>
+</ul>
+</li>
+<li>[ ] trigger_workflow
+<ul>
+<li>Available workflows: List permitted</li>
+</ul>
+</li>
+<li>[ ] update_metrics
+<ul>
+<li>Metric types: KPI/SLA/OKR</li>
+</ul>
+</li>
+</ul>
+<h3 id="step-7-set-behavioral-configuration">Step 7: Set Behavioral Configuration</h3>
+<p>Define how agents behave:</p>
+<p><strong>Decision Style:</strong></p>
+<ul>
+<li>Data-driven</li>
+<li>Rule-based</li>
+<li>Heuristic</li>
+<li>Hybrid</li>
+</ul>
+<p><strong>Communication Style:</strong></p>
+<ul>
+<li>Technical</li>
+<li>Business-focused</li>
+<li>User-friendly</li>
+<li>Formal</li>
+</ul>
+<p><strong>Learning Mode:</strong></p>
+<ul>
+<li>Disabled</li>
+<li>Supervised</li>
+<li>Reinforcement</li>
+<li>Continuous</li>
+</ul>
+<p><strong>Error Handling:</strong></p>
+<ul>
+<li>Silent recovery</li>
+<li>Log and continue</li>
+<li>Alert and wait</li>
+<li>Escalate immediately</li>
+</ul>
+<h3 id="step-8-configure-constraints">Step 8: Configure Constraints</h3>
+<p>Set default boundaries:</p>
+<p><strong>Resource Constraints:</strong></p>
+<pre><code class="lang-yaml">Resources:
+  MaxProcessingTime: 5 minutes
+  MaxMemoryUsage: 2GB
+  MaxConcurrentTasks: 3
+  APICallLimit: 1000/hour
+  QuerySizeLimit: 1GB
+</code></pre>
+<p><strong>Data Access Constraints:</strong></p>
+<pre><code class="lang-yaml">DataAccess:
+  ClassificationLevels: 
+    - Public
+    - Internal
+    - Confidential
+  TimeRange: Last 2 years
+  GeographicRestrictions: 
+    - NA
+    - EU
+  PII_Handling: Redact
+</code></pre>
+<p><strong>Operational Constraints:</strong></p>
+<pre><code class="lang-yaml">Operations:
+  ProductionChanges: Prohibited
+  RequireApproval: 
+    - Delete operations
+    - System modifications
+    - Financial transactions
+  AuditLevel: Full
+  ComplianceMode: Strict
+</code></pre>
+<h3 id="step-9-define-inheritance-rules">Step 9: Define Inheritance Rules</h3>
+<p>If creating an extended profile:</p>
+<p><strong>Parent Profile:</strong></p>
+<ul>
+<li>Select base profile to extend</li>
+<li>Review inherited settings</li>
+<li>Identify override requirements</li>
+</ul>
+<p><strong>Inheritance Settings:</strong></p>
+<ul>
+<li>[ ] Inherit all tools</li>
+<li>[ ] Inherit all actions</li>
+<li>[ ] Inherit constraints</li>
+<li>[ ] Inherit prompts</li>
+</ul>
+<p><strong>Overrides:</strong></p>
+<ul>
+<li>List specific settings to override</li>
+<li>Define new values</li>
+<li>Document override reasons</li>
+</ul>
+<h3 id="step-10-add-metadata">Step 10: Add Metadata</h3>
+<p>Include additional information:</p>
+<p><strong>Tags:</strong></p>
+<ul>
+<li>Industry: Manufacturing/Finance/Healthcare</li>
+<li>Compliance: SOC2/HIPAA/GDPR</li>
+<li>Maturity: Beta/Stable/Production</li>
+<li>Performance: Light/Medium/Heavy</li>
+</ul>
+<p><strong>Documentation:</strong></p>
+<ul>
+<li>Use cases</li>
+<li>Best practices</li>
+<li>Known limitations</li>
+<li>Example configurations</li>
+</ul>
+<h3 id="step-11-save-profile">Step 11: Save Profile</h3>
+<ol>
+<li>Review all settings</li>
+<li>Click <strong>Validate Profile</strong></li>
+<li>Fix any validation errors</li>
+<li>Click <strong>Save Profile</strong></li>
+<li>Choose visibility:
+<ul>
+<li>Private: Only you can use</li>
+<li>Team: Available to your team</li>
+<li>Organization: Available company-wide</li>
+</ul>
+</li>
+</ol>
+<h2 id="managing-existing-profiles">Managing Existing Profiles</h2>
+<h3 id="viewing-profile-details">Viewing Profile Details</h3>
+<ol>
+<li>Select profile from library</li>
+<li>View sections:
+<ul>
+<li><strong>Overview</strong>: Basic information and usage</li>
+<li><strong>Configuration</strong>: All settings</li>
+<li><strong>Agents</strong>: List of agents using profile</li>
+<li><strong>Performance</strong>: Aggregate metrics</li>
+<li><strong>Version History</strong>: Changes over time</li>
+</ul>
+</li>
+</ol>
+<h3 id="editing-a-profile">Editing a Profile</h3>
+<ol>
+<li>Select profile</li>
+<li>Click <strong>Edit</strong> button</li>
+<li>Make necessary changes</li>
+<li>Consider impact:
+<ul>
+<li>Number of affected agents</li>
+<li>Breaking changes</li>
+<li>Required migrations</li>
+</ul>
+</li>
+<li>Save with version increment</li>
+</ol>
+<h3 id="versioning-profiles">Versioning Profiles</h3>
+<p><strong>Creating a New Version:</strong></p>
+<ol>
+<li>Open profile</li>
+<li>Click <strong>New Version</strong></li>
+<li>Document changes:
+<ul>
+<li>Version number</li>
+<li>Change description</li>
+<li>Breaking changes</li>
+<li>Migration notes</li>
+</ul>
+</li>
+<li>Save new version</li>
+</ol>
+<p><strong>Version Management:</strong></p>
+<ul>
+<li>Keep last 3 versions active</li>
+<li>Archive older versions</li>
+<li>Maintain compatibility matrix</li>
+<li>Document upgrade paths</li>
+</ul>
+<h3 id="cloning-a-profile">Cloning a Profile</h3>
+<ol>
+<li>Select profile to clone</li>
+<li>Click <strong>Clone</strong> button</li>
+<li>Modify:
+<ul>
+<li>Profile ID</li>
+<li>Name</li>
+<li>Category</li>
+<li>Specific settings</li>
+</ul>
+</li>
+<li>Save as new profile</li>
+</ol>
+<h2 id="profile-categories">Profile Categories</h2>
+<h3 id="analytics-profiles">Analytics Profiles</h3>
+<p><strong>Data Analyst Profile:</strong></p>
+<ul>
+<li>Focus: Data exploration and insights</li>
+<li>Tools: SQL, Python, visualization</li>
+<li>Actions: Query, analyze, report</li>
+</ul>
+<p><strong>Business Analyst Profile:</strong></p>
+<ul>
+<li>Focus: Business metrics and KPIs</li>
+<li>Tools: Dashboards, calculators</li>
+<li>Actions: Monitor, alert, summarize</li>
+</ul>
+<p><strong>Predictive Analyst Profile:</strong></p>
+<ul>
+<li>Focus: Forecasting and predictions</li>
+<li>Tools: ML models, statistics</li>
+<li>Actions: Predict, forecast, simulate</li>
+</ul>
+<h3 id="operational-profiles">Operational Profiles</h3>
+<p><strong>System Monitor Profile:</strong></p>
+<ul>
+<li>Focus: System health and performance</li>
+<li>Tools: Monitoring APIs, metrics</li>
+<li>Actions: Check, alert, diagnose</li>
+</ul>
+<p><strong>Process Coordinator Profile:</strong></p>
+<ul>
+<li>Focus: Workflow orchestration</li>
+<li>Tools: Schedulers, queues</li>
+<li>Actions: Schedule, execute, track</li>
+</ul>
+<p><strong>Maintenance Manager Profile:</strong></p>
+<ul>
+<li>Focus: Asset maintenance</li>
+<li>Tools: CMMS, sensors</li>
+<li>Actions: Plan, schedule, execute</li>
+</ul>
+<h3 id="communication-profiles">Communication Profiles</h3>
+<p><strong>Customer Service Profile:</strong></p>
+<ul>
+<li>Focus: Customer interactions</li>
+<li>Tools: CRM, knowledge base</li>
+<li>Actions: Respond, resolve, escalate</li>
+</ul>
+<p><strong>Report Generator Profile:</strong></p>
+<ul>
+<li>Focus: Document creation</li>
+<li>Tools: Templates, formatters</li>
+<li>Actions: Compile, format, distribute</li>
+</ul>
+<p><strong>Notification Manager Profile:</strong></p>
+<ul>
+<li>Focus: Alert distribution</li>
+<li>Tools: Email, SMS, push</li>
+<li>Actions: Filter, route, deliver</li>
+</ul>
+<h2 id="profile-testing">Profile Testing</h2>
+<h3 id="test-framework">Test Framework</h3>
+<ol>
+<li>Click <strong>Test Profile</strong> button</li>
+<li>Configure test:
+<ul>
+<li>Test scenarios</li>
+<li>Sample data</li>
+<li>Expected outcomes</li>
+<li>Success criteria</li>
+</ul>
+</li>
+</ol>
+<h3 id="test-execution">Test Execution</h3>
+<p>Run tests to validate:</p>
+<ul>
+<li>Prompt effectiveness</li>
+<li>Tool compatibility</li>
+<li>Action permissions</li>
+<li>Constraint enforcement</li>
+<li>Performance characteristics</li>
+</ul>
+<h3 id="test-results">Test Results</h3>
+<p>Review outcomes:</p>
+<ul>
+<li>Success rate</li>
+<li>Performance metrics</li>
+<li>Error logs</li>
+<li>Recommendations</li>
+<li>Optimization suggestions</li>
+</ul>
+<h2 id="profile-library-management">Profile Library Management</h2>
+<h3 id="organization">Organization</h3>
+<p><strong>Categorization:</strong></p>
+<ul>
+<li>By function</li>
+<li>By industry</li>
+<li>By maturity</li>
+<li>By performance tier</li>
+</ul>
+<p><strong>Tagging System:</strong></p>
+<ul>
+<li>Consistent tag taxonomy</li>
+<li>Search optimization</li>
+<li>Filter capabilities</li>
+<li>Related profiles</li>
+</ul>
+<h3 id="sharing-and-distribution">Sharing and Distribution</h3>
+<p><strong>Internal Sharing:</strong></p>
+<ol>
+<li>Set sharing permissions</li>
+<li>Define user groups</li>
+<li>Control modifications</li>
+<li>Track usage</li>
+</ol>
+<p><strong>Profile Export:</strong></p>
+<ol>
+<li>Select profiles to export</li>
+<li>Choose format (JSON/YAML)</li>
+<li>Include dependencies</li>
+<li>Generate package</li>
+</ol>
+<p><strong>Profile Import:</strong></p>
+<ol>
+<li>Upload profile package</li>
+<li>Validate compatibility</li>
+<li>Resolve conflicts</li>
+<li>Import and activate</li>
+</ol>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="profile-design">Profile Design</h3>
+<ol>
+<li><strong>Single Purpose</strong>: Each profile should serve one clear role</li>
+<li><strong>Completeness</strong>: Include all necessary configurations</li>
+<li><strong>Flexibility</strong>: Use variables for customization</li>
+<li><strong>Documentation</strong>: Thoroughly document usage</li>
+<li><strong>Testing</strong>: Validate before release</li>
+</ol>
+<h3 id="naming-conventions">Naming Conventions</h3>
+<pre><code>PROF-[CATEGORY]-[FUNCTION]-[VERSION]
+
+Examples:
+PROF-ANALYTICS-DATAQUALITY-001
+PROF-OPS-MONITORING-002
+PROF-COMM-CUSTOMER-003
+</code></pre>
+<h3 id="maintenance">Maintenance</h3>
+<ol>
+<li><strong>Regular Reviews</strong>: Quarterly profile assessments</li>
+<li><strong>Usage Analytics</strong>: Track adoption and effectiveness</li>
+<li><strong>Feedback Integration</strong>: Incorporate user feedback</li>
+<li><strong>Performance Optimization</strong>: Refine based on metrics</li>
+<li><strong>Deprecation Planning</strong>: Sunset obsolete profiles</li>
+</ol>
+<h3 id="governance">Governance</h3>
+<ol>
+<li><strong>Approval Process</strong>: Review before publication</li>
+<li><strong>Change Control</strong>: Document all modifications</li>
+<li><strong>Compliance Checking</strong>: Ensure regulatory alignment</li>
+<li><strong>Security Review</strong>: Validate access controls</li>
+<li><strong>Quality Assurance</strong>: Test thoroughly</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="profile-not-available">Profile Not Available</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Profile status (Active/Archived)</li>
+<li>Permissions</li>
+<li>Version compatibility</li>
+<li>Dependencies</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Activate profile</li>
+<li>Request access</li>
+<li>Update version</li>
+<li>Install dependencies</li>
+</ul>
+<h3 id="agents-not-working-with-profile">Agents Not Working with Profile</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Profile configuration</li>
+<li>Tool availability</li>
+<li>Action permissions</li>
+<li>Constraint conflicts</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Validate profile</li>
+<li>Verify tools</li>
+<li>Review permissions</li>
+<li>Resolve conflicts</li>
+</ul>
+<h3 id="performance-issues">Performance Issues</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Resource allocations</li>
+<li>Tool efficiency</li>
+<li>Action complexity</li>
+<li>Constraint overhead</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Optimize resources</li>
+<li>Streamline tools</li>
+<li>Simplify actions</li>
+<li>Reduce constraints</li>
+</ul>
+<h2 id="profile-metrics">Profile Metrics</h2>
+<h3 id="usage-statistics">Usage Statistics</h3>
+<p>Track profile adoption:</p>
+<ul>
+<li>Number of agents using profile</li>
+<li>Creation frequency</li>
+<li>Success rate</li>
+<li>User satisfaction</li>
+</ul>
+<h3 id="performance-metrics">Performance Metrics</h3>
+<p>Monitor profile effectiveness:</p>
+<ul>
+<li>Average task completion time</li>
+<li>Error rates by profile</li>
+<li>Resource consumption</li>
+<li>Goal achievement rate</li>
+</ul>
+<h3 id="optimization-insights">Optimization Insights</h3>
+<p>Identify improvements:</p>
+<ul>
+<li>Common customizations</li>
+<li>Frequent overrides</li>
+<li>Performance bottlenecks</li>
+<li>User feedback patterns</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><a href="manage-agents.html">Manage Agents</a> - Create agents from profiles</li>
+<li><a href="../../concepts/ai-mags/profiles.html">Profile Concepts</a> - Understand profile architecture</li>
+<li><a href="manage-teams.html">Manage Teams</a> - Organize agents using profiles</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

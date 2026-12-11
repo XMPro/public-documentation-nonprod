@@ -414,6 +414,15 @@ aws eks update-nodegroup-config --cluster-name &lt;cluster&gt; --nodegroup-name 
 </ul>
 <p>The two largest cost levers, in order, are <strong>NAT gateways</strong> (<code>single_nat_gateway = false</code> multiplies both the hourly charge and per-AZ data processing) and <strong>node instance type and count</strong>.</p>
 <p>Sharing one cluster across many sites is what makes this architecture economical - the cluster, its controllers, the NAT gateway and the load balancer are paid for once and amortised across every site on it.</p>
+<h2 id="mags-sizing">MAGS Sizing</h2>
+<p>The figures above cover the core XMPro platform. Deployments that run <a href="../../../concepts/ai-mags/index.html">MAGS</a> need capacity beyond them: Neo4j for structural memory, Milvus for semantic memory and RAG, TimescaleDB for episodic memory, and - where inference must stay in-cluster rather than going to a hosted model - Ollama with a GPU.</p>
+<p>Per-component CPU, RAM, GPU and storage allocations are published in <a href="../windows-server-2022/windows-sizing.html#mags-sizing">MAGS Sizing</a> - <strong>as a reference only</strong>. Those figures describe a single-host Windows Server proof-of-concept: the core counts include operating-system overhead and the GPU is a workstation card. Translate them rather than provisioning from them directly.</p>
+<ul>
+<li><strong>The AI node group covers three of the four components.</strong> Milvus, Neo4j and TimescaleDB run on the dedicated group provisioned by the optional <code>_infra-ai</code> layer, sized by <code>ai_node_instance_type</code> (default <code>r6i.xlarge</code> - 4 vCPU, 32 GiB) and <code>ai_node_count</code> (default <code>1</code>). That default is an evaluation figure: the reference allocation for those three components combined is roughly 15 cores and 32 GB before headroom. Raise the instance type, or the bounds in <code>ai_node_min_count</code> / <code>ai_node_max_count</code>, before running MAGS beyond a trial.</li>
+<li><strong>Ollama and the GPU need a group of their own.</strong> No default node group provides a GPU, and <code>ai_node_ami_type</code> defaults to <code>AL2023_x86_64_STANDARD</code>. Running inference in-cluster means adding a GPU-enabled group - a <code>g5</code> or <code>g6</code> instance type with an NVIDIA AMI and the device plugin - carrying at least the VRAM the reference table lists. Using a hosted model instead removes both the Ollama allocation and the GPU, which is the single largest saving available.</li>
+<li><strong>Size the memory stores for growth, not for the baseline.</strong> MAGS reads and writes all three on every agent cycle, so they sit on the hot path: TimescaleDB scales with tags x frequency x retention, Milvus with vector count and query concurrency, Neo4j with agent-memory history. <a href="../windows-server-2022/windows-sizing.html#mags-scaling-guidance">MAGS Scaling Guidance</a> sets out where to invest and where to hold.</li>
+<li><strong>Raise the AI volume default.</strong> <code>ai_node_disk_size</code> defaults to 128 GiB. Size it against the embedding corpus and the TimescaleDB retention window. It is independent of <code>db_allocated_storage</code>, which sizes the RDS instance for the core platform.</li>
+</ul>
 <h2 id="additional-resources">Additional Resources</h2>
 <ul>
 <li><a href="index.html">Deploy XMPro on AWS Kubernetes (EKS)</a> - the deployment guide</li>
@@ -424,7 +433,7 @@ aws eks update-nodegroup-config --cluster-name &lt;cluster&gt; --nodegroup-name 
 
   <div class="last-modified">
     <hr />
-    <p><small><em>Last modified: December 09, 2026</em></small></p>
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
   </div>
 </article>
 

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Manage Policy Constraints | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Manage Policy Constraints | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/how-tos/ai-mags/manage-policy-constraints.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="manage-policy-constraints">Manage Policy Constraints</h1>
+
+<p>This guide explains how to create and manage policy constraints that define operational boundaries, compliance requirements, and behavioral rules for AI agents and teams in MAGS.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Access to the MAGS application</li>
+<li>Understanding of <a href="../../concepts/ai-mags/policy-constraints.html">policy constraint concepts</a></li>
+<li>Administrative permissions for policy management</li>
+</ul>
+<h2 id="understanding-policy-constraints">Understanding Policy Constraints</h2>
+<p>Policy constraints ensure:</p>
+<ul>
+<li>Operational safety</li>
+<li>Regulatory compliance</li>
+<li>Resource governance</li>
+<li>Behavioral boundaries</li>
+<li>Risk management</li>
+</ul>
+<h2 id="accessing-policy-management">Accessing Policy Management</h2>
+<ol>
+<li>Open the <strong>MAGS</strong> application</li>
+<li>Navigate to <strong>Policy Constraints</strong> from the main menu</li>
+<li>The Policy page displays with:
+<ul>
+<li>Policy library (left panel)</li>
+<li>Policy editor (center panel)</li>
+<li>Policy compliance dashboard (right panel)</li>
+</ul>
+</li>
+</ol>
+<h2 id="creating-a-new-policy">Creating a New Policy</h2>
+<h3 id="step-1-initialize-policy-creation">Step 1: Initialize Policy Creation</h3>
+<ol>
+<li>Click <strong>New Policy</strong> in the top-left corner</li>
+<li>Select policy scope:
+<ul>
+<li><strong>Global Policy</strong>: Applies to all teams and agents</li>
+<li><strong>Team Policy</strong>: Applies to specific teams</li>
+<li><strong>Agent Policy</strong>: Applies to individual agents</li>
+<li><strong>Action Policy</strong>: Governs specific actions</li>
+<li><strong>Data Policy</strong>: Controls data access</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-2-define-basic-information">Step 2: Define Basic Information</h3>
+<p>Enter policy details:</p>
+<ul>
+<li><p><strong>Policy ID</strong>: Unique identifier</p>
+<pre><code>Example: &quot;POL-SEC-DATA-001&quot;
+</code></pre>
+</li>
+<li><p><strong>Name</strong>: Descriptive policy name</p>
+<pre><code>Example: &quot;Production Data Access Policy&quot;
+</code></pre>
+</li>
+<li><p><strong>Description</strong>: Policy purpose</p>
+<pre><code>Example: &quot;Restricts access to production data based on classification
+levels and ensures compliance with data privacy regulations&quot;
+</code></pre>
+</li>
+<li><p><strong>Category</strong>: Classification</p>
+<ul>
+<li>Security</li>
+<li>Compliance</li>
+<li>Operational</li>
+<li>Resource Management</li>
+<li>Quality Assurance</li>
+</ul>
+</li>
+<li><p><strong>Severity</strong>: Impact level</p>
+<ul>
+<li>Critical</li>
+<li>High</li>
+<li>Medium</li>
+<li>Low</li>
+</ul>
+</li>
+</ul>
+<h3 id="step-3-configure-global-policy">Step 3: Configure Global Policy</h3>
+<p>For organization-wide policies:</p>
+<p><strong>Scope Definition:</strong>
+<strong>Global policy.</strong> Applies to every team and agent, with exceptions named explicitly rather than assumed. Global policies carry the rules that must hold regardless of context.</p>
+<p><strong>Universal Rules:</strong>
+<strong>Rules.</strong> Each rule takes a name, a type - restriction, obligation or permission - the condition it tests, and the action on violation. The <strong>Modality</strong> field is what distinguishes a rule that forbids from one that requires.</p>
+<h3 id="step-4-configure-team-policy">Step 4: Configure Team Policy</h3>
+<p>For team-specific constraints:</p>
+<p><strong>Team Constraints:</strong>
+<strong>Team policy.</strong> Scoped to one team and inherited by every agent on it. Use team policies for rules that follow the team's function rather than the organization as a whole.</p>
+<h3 id="step-5-configure-agent-policy">Step 5: Configure Agent Policy</h3>
+<p>For individual agent constraints:</p>
+<p><strong>Agent Restrictions:</strong>
+<strong>Agent policy.</strong> Scoped to a single agent, on top of everything it inherits from its team. Agent policies can only tighten what the team permits, never loosen it.</p>
+<h3 id="step-6-configure-action-policy">Step 6: Configure Action Policy</h3>
+<p>For action-specific governance:</p>
+<p><strong>Action Governance:</strong>
+<strong>Action policy.</strong> Attached to a specific action rather than an actor. Prerequisites must hold before the action runs, and post-conditions are verified after it, so a policy can gate a single dangerous operation without restricting the agent generally.</p>
+<h3 id="step-7-configure-data-policy">Step 7: Configure Data Policy</h3>
+<p>For data governance:</p>
+<p><strong>Data Classification:</strong>
+<strong>Data policy.</strong> Define what each classification level permits - which agents may read it, whether it may be passed to a model, and whether it may leave the environment. Classification is checked at retrieval, not at display.</p>
+<p><strong>Privacy Rules:</strong>
+<strong>Privacy rules.</strong> Personal data is detected by automatic scanning and either redacted or excluded before it reaches a model. Handling it at ingestion rather than at query time means a later retrieval change cannot expose it.</p>
+<h3 id="step-8-define-compliance-requirements">Step 8: Define Compliance Requirements</h3>
+<p>Set regulatory compliance:</p>
+<p><strong>Regulatory Compliance:</strong>
+<strong>Compliance mapping.</strong> Map each control from the standards you are held to - information security, quality management, data protection - onto a policy constraint, so conformance is enforced at the point of action rather than audited afterwards.</p>
+<h3 id="step-9-configure-enforcement">Step 9: Configure Enforcement</h3>
+<p>Define how policies are enforced:</p>
+<p><strong>Enforcement Model:</strong>
+<strong>Enforcement mode.</strong> Choose preventive (block before it happens), detective (identify as it occurs), or corrective (restore afterwards). Preventive is preferred where the check is cheap and precedes any side effect.</p>
+<p><strong>Exception Handling:</strong>
+<strong>Exceptions.</strong> Define how an exception is requested, who approves it, how long it lasts, and what review it requires afterwards. An exception process with no expiry and no review is an exception that becomes permanent.</p>
+<h3 id="step-10-add-monitoring-and-alerts">Step 10: Add Monitoring and Alerts</h3>
+<p>Configure compliance monitoring:</p>
+<p><strong>Monitoring Configuration:</strong>
+<strong>Monitoring.</strong> Track violation counts, compliance score, and time to resolve. The <strong>Current Measurement</strong> shown against a constraint is what this monitoring produces.</p>
+<h3 id="step-11-save-and-activate-policy">Step 11: Save and Activate Policy</h3>
+<ol>
+<li>Click <strong>Validate Policy</strong></li>
+<li>Check for conflicts with existing policies</li>
+<li>Review impact analysis</li>
+<li>Click <strong>Save Policy</strong></li>
+<li>Choose activation:
+<ul>
+<li>Immediate enforcement</li>
+<li>Gradual rollout</li>
+<li>Test mode first</li>
+</ul>
+</li>
+</ol>
+<h2 id="managing-existing-policies">Managing Existing Policies</h2>
+<h3 id="viewing-policy-details">Viewing Policy Details</h3>
+<ol>
+<li>Select policy from library</li>
+<li>View tabs:
+<ul>
+<li><strong>Overview</strong>: Status and summary</li>
+<li><strong>Rules</strong>: Detailed constraints</li>
+<li><strong>Compliance</strong>: Current compliance status</li>
+<li><strong>Violations</strong>: Recent violations</li>
+<li><strong>Exceptions</strong>: Approved exceptions</li>
+<li><strong>Audit Log</strong>: Policy changes</li>
+</ul>
+</li>
+</ol>
+<h3 id="editing-policies">Editing Policies</h3>
+<ol>
+<li>Select policy</li>
+<li>Click <strong>Edit</strong></li>
+<li>Make changes</li>
+<li>Run impact analysis:
+<ul>
+<li>Affected teams</li>
+<li>Affected agents</li>
+<li>Potential conflicts</li>
+</ul>
+</li>
+<li>Save with change note</li>
+</ol>
+<h3 id="policy-versioning">Policy Versioning</h3>
+<p><strong>Version Control:</strong>
+<strong>Versioning.</strong> Policies are versioned with a history of what changed and why. Because agents reference policies rather than copying them, a revision takes effect immediately for everything bound to it - the history is how that is traced.</p>
+<h2 id="policy-hierarchies">Policy Hierarchies</h2>
+<h3 id="inheritance-model">Inheritance Model</h3>
+<p>Policies inherit and override:</p>
+<p><strong>Hierarchy.</strong> Policies nest: a global policy is inherited and extended by team policies, which are in turn extended by agent policies. Each level adds restriction; none removes it.</p>
+<h3 id="conflict-resolution">Conflict Resolution</h3>
+<p>Handle policy conflicts:</p>
+<p><strong>Conflict resolution.</strong> When two policies disagree, precedence runs from regulatory requirements at the top, through safety, security and organizational rules, to operational preferences at the bottom. The <strong>Priority</strong> field sets the order within a level.</p>
+<h2 id="compliance-monitoring">Compliance Monitoring</h2>
+<h3 id="compliance-dashboard">Compliance Dashboard</h3>
+<p>Track policy adherence:</p>
+<p><strong>Compliance dashboard.</strong> Shows the overall compliance score, violation trend, the policies most often breached, and the teams carrying the most exceptions.</p>
+<h3 id="violation-management">Violation Management</h3>
+<p>Handle policy violations:</p>
+<p><strong>Violation handling.</strong> Violations are detected in real time, classified by severity, routed to the responsible party, and tracked to resolution. Severity determines whether the operation is logged, blocked, or escalated.</p>
+<h3 id="audit-reports">Audit Reports</h3>
+<p>Generate compliance reports:</p>
+<p><strong>Reports.</strong> Standard reports cover daily violations, compliance by team, exception usage, and an audit trail suitable for external review.</p>
+<h2 id="policy-testing">Policy Testing</h2>
+<h3 id="simulation-mode">Simulation Mode</h3>
+<p>Test policies before enforcement:</p>
+<p><strong>Testing.</strong> Run a new policy in simulation first. Simulation records what the policy would have blocked without actually blocking it, which is the only safe way to discover that a rule is broader than intended.</p>
+<h3 id="impact-analysis">Impact Analysis</h3>
+<p>Assess policy effects:</p>
+<p><strong>Impact analysis.</strong> Before activating, review how many teams, agents and actions the policy touches, and how many historical operations it would have blocked. A policy that would have blocked a large share of normal activity needs narrowing.</p>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="policy-design">Policy Design</h3>
+<ol>
+<li><strong>Clear and Specific</strong>: Unambiguous rules</li>
+<li><strong>Measurable</strong>: Quantifiable compliance</li>
+<li><strong>Achievable</strong>: Realistic requirements</li>
+<li><strong>Documented</strong>: Comprehensive documentation</li>
+<li><strong>Reviewed</strong>: Regular updates</li>
+</ol>
+<h3 id="implementation">Implementation</h3>
+<ol>
+<li><strong>Gradual Rollout</strong>: Phase implementation</li>
+<li><strong>Training First</strong>: Educate before enforce</li>
+<li><strong>Exception Process</strong>: Allow justified exceptions</li>
+<li><strong>Feedback Loop</strong>: Gather user input</li>
+<li><strong>Continuous Improvement</strong>: Iterate based on results</li>
+</ol>
+<h3 id="governance">Governance</h3>
+<ol>
+<li><strong>Ownership</strong>: Clear policy owners</li>
+<li><strong>Review Cycle</strong>: Regular reviews</li>
+<li><strong>Change Control</strong>: Managed updates</li>
+<li><strong>Audit Trail</strong>: Complete history</li>
+<li><strong>Compliance Tracking</strong>: Continuous monitoring</li>
+</ol>
+<h2 id="integration">Integration</h2>
+<h3 id="with-other-systems">With Other Systems</h3>
+<p>Connect to enterprise systems:</p>
+<p><strong>Integrations.</strong> Policy events can be forwarded to external security and governance platforms, so agent policy violations appear alongside the rest of the organization's monitoring.</p>
+<h3 id="api-access">API Access</h3>
+<p>Programmatic policy management:</p>
+<pre><code class="lang-yaml">API:
+  Endpoints:
+    - GET /api/policies
+    - POST /api/policies
+    - PUT /api/policies/{id}
+    - DELETE /api/policies/{id}
+    - GET /api/compliance/status
+    - POST /api/exceptions/request
+    
+  Authentication: Bearer token
+  RateLimit: 100 requests/minute
+</code></pre>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="policy-not-enforcing">Policy Not Enforcing</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Policy status (Active/Disabled)</li>
+<li>Effective date</li>
+<li>Scope configuration</li>
+<li>Conflicts with other policies</li>
+<li>System connectivity</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Activate policy</li>
+<li>Verify date/time</li>
+<li>Review scope</li>
+<li>Resolve conflicts</li>
+<li>Check services</li>
+</ul>
+<h3 id="too-many-violations">Too Many Violations</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Policy strictness</li>
+<li>False positives</li>
+<li>Training completion</li>
+<li>Exception needs</li>
+<li>Business alignment</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Adjust thresholds</li>
+<li>Tune detection</li>
+<li>Provide training</li>
+<li>Grant exceptions</li>
+<li>Review requirements</li>
+</ul>
+<h3 id="performance-impact">Performance Impact</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Policy complexity</li>
+<li>Evaluation frequency</li>
+<li>Resource usage</li>
+<li>Caching efficiency</li>
+<li>Query optimization</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Simplify rules</li>
+<li>Reduce frequency</li>
+<li>Increase resources</li>
+<li>Enable caching</li>
+<li>Optimize queries</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><a href="manage-teams.html">Manage Teams</a> - Apply policies to teams</li>
+<li><a href="configure-system-options.html">Configure System Options</a> - Global policy settings</li>
+<li><a href="../../concepts/ai-mags/policy-constraints.html">Policy Concepts</a> - Understand policy architecture</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

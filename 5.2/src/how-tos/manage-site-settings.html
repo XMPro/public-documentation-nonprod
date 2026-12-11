@@ -250,12 +250,13 @@
 <h4 id="encryption-key-2">Encryption Key</h4>
 <p>The encryption key is used to encrypt and decrypt sensitive configuration values stored by the AI service when they are stored or retrieved from the database, for example, passwords and API keys.</p>
 <h3 id="database">Database</h3>
+<p>Click <strong>Advanced</strong> to reveal additional configuration options for power users. Fields tagged <em>Advanced setting</em> below are part of this panel.</p>
 <h4 id="database-provider">Database Provider</h4>
 <p>Select the graph database provider that XMPro AI will use to store and query its knowledge graph. The available options are determined by the supported providers.</p>
 <h4 id="database-name">Database Name</h4>
 <p>The name of the database instance within the selected provider. XMPro AI uses this database to store its knowledge graph and agent data.</p>
 <h4 id="neo4j-connection-uri">Neo4j Connection URI</h4>
-<p>The full HTTPS connection URI for Neo4j database instance.</p>
+<p>The full connection URI for the Neo4j database instance. This can be an Aura cloud URI or a self-hosted bolt or HTTP address.</p>
 <h4 id="neo4j-username">Neo4j Username</h4>
 <p>The username used to authenticate with the Neo4j database.</p>
 <h4 id="neo4j-password">Neo4j Password</h4>
@@ -267,8 +268,9 @@
 <p><em>Advanced setting</em></p>
 <p>The maximum number of simultaneous connections maintained in the Neo4j connection pool. Increasing this value can improve throughput under higher concurrency workloads.</p>
 <h3 id="model">Model</h3>
+<p>Click <strong>Advanced</strong> to reveal additional configuration options for power users. Fields tagged <em>Advanced setting</em> below are part of this panel.</p>
 <h4 id="model-provider">Model Provider</h4>
-<p>Select the AI model provider from the available options. The models available in the Model Name field will update based on the provider selected.</p>
+<p>Select the AI model provider. The available options are OpenAI, Azure OpenAI, Anthropic, Ollama, AWS Bedrock, and Google. The models available in the Model Name field will update based on the provider selected.</p>
 <h4 id="model-name">Model Name</h4>
 <p>The specific AI model to use from the selected provider. The available options depend on the provider selected in Model Provider.</p>
 <h4 id="model-api-key">Model API Key</h4>
@@ -289,6 +291,96 @@
 <p>The base endpoint URL for the model provider's API. This is pre-filled automatically based on the selected provider and does not usually need to be changed.</p>
 <h4 id="api-version">API Version</h4>
 <p>The API version string required by the model provider. Refer to your provider's documentation for the correct value.</p>
+<h3 id="rag">RAG</h3>
+<p><em>Added v5.0.0</em></p>
+<div class="NOTE">
+<h5>Note</h5>
+<p>The settings in this section, and the entire Embedding Models section below, are only shown when Retrieval-Augmented Generation (RAG) is enabled for your deployment. This is set at deployment time (the <code>enable_ai_rag</code> flag), not toggled from this UI - see <a href="../installation/deployment/azure-kubernetes/index.html#enabling-the-ai-product-later">Enabling the AI Product Later</a> for the deployment configuration. These settings configure the vector database used to store embeddings for RAG collections, and the Azure Storage account used to hold files uploaded to those collections.
+Click <strong>Advanced</strong> to reveal additional configuration options for power users. Fields tagged <em>Advanced setting</em> below are part of this panel.</p>
+</div>
+<h4 id="vector-database-provider">Vector Database Provider</h4>
+<p>Select the vector database provider that XMPro AI will use to store and query embeddings for RAG. Milvus is currently the only supported option.</p>
+<h4 id="vector-database-name">Vector Database Name</h4>
+<p>The name of the vector database instance where XMPro AI stores embeddings for RAG collections.</p>
+<h4 id="milvus-uri">Milvus URI</h4>
+<p>The connection URI for the Milvus vector database instance (applies to Milvus Vector Database Provider).</p>
+<h4 id="milvus-api-key">Milvus API Key</h4>
+<p>The API key used to authenticate with the Milvus vector database. This value is stored encrypted (applies to Milvus Vector Database Provider).</p>
+<h4 id="connection-timeout-seconds-2">Connection Timeout (seconds)</h4>
+<p><em>Advanced setting</em>
+The number of seconds the system will wait when connecting to the Milvus vector database before timing out. Defaults to 30 seconds if no value is provided.</p>
+<h4 id="azure-storage-connection-string">Azure Storage Connection String</h4>
+<p>The connection string for the Azure Storage account used to store files uploaded to RAG collections. This value is stored encrypted.</p>
+<h4 id="container-name">Container Name</h4>
+<p>The name of the Azure Storage container where uploaded RAG files are stored. Defaults to <code>rag-uploads</code> if no value is provided.</p>
+<h4 id="sas-token-expiry-hours">SAS Token Expiry (hours)</h4>
+<p>The number of hours a generated SAS token remains valid when users upload or download files directly to or from Azure Storage. Defaults to 1 hour if no value is provided.</p>
+<h4 id="max-file-size-bytes">Max File Size Bytes</h4>
+<p>The maximum file size, in bytes, that can be uploaded to a RAG collection. Defaults to 104857600 (100 MiB) if no value is provided.</p>
+<h4 id="url-import-timeout-seconds">URL Import Timeout (seconds)</h4>
+<p>The number of seconds the system will wait when importing a document from a URL before timing out. Defaults to 30 seconds if no value is provided.</p>
+<h3 id="embedding-models">Embedding Models</h3>
+<p><em>Added v5.0.0</em></p>
+<div class="NOTE">
+<h5>Note</h5>
+<p>Configure one or more embedding providers used to generate vector embeddings for RAG. Only providers marked as available for embedding in your system's AI provider configuration are shown here. A provider's <strong>Enable</strong> switch shows or hides that provider's configuration fields - it does not control whether the provider is available for use. Whether a provider can be used for embedding is determined by the AI Provider configuration in System Options.</p>
+</div>
+<h4 id="openai">OpenAI</h4>
+<ul>
+<li><strong>Enable OpenAI</strong> - Enabling this setting shows the OpenAI configuration fields below so you can supply its connection details.</li>
+<li><strong>OpenAI Base URL</strong> - The base endpoint URL for the OpenAI API.</li>
+<li><strong>OpenAI API Key</strong> - The API key used to authenticate with OpenAI. This value is stored encrypted.</li>
+<li><strong>OpenAI Organization ID</strong> - Optional. The OpenAI organization to bill usage against, if your account belongs to more than one.</li>
+<li><strong>OpenAI Project ID</strong> - Optional. The OpenAI project to associate requests with.</li>
+<li><strong>Connection Timeout (seconds)</strong> - The number of seconds to wait for a response from OpenAI before timing out. Defaults to 30 seconds. <em>Advanced setting</em></li>
+<li><strong>Max Retries</strong> - The number of times a failed request to OpenAI will be automatically retried. Defaults to 3. <em>Advanced setting</em></li>
+</ul>
+<h4 id="ollama">Ollama</h4>
+<ul>
+<li><strong>Enable Ollama</strong> - Enabling this setting shows the Ollama configuration fields below so you can supply its connection details.</li>
+<li><strong>Ollama Base URL</strong> - The base endpoint URL for the Ollama server.</li>
+<li><strong>Ollama Username</strong> - Optional. The username used to authenticate with the Ollama server, if required.</li>
+<li><strong>Ollama Password</strong> - Optional. The password used to authenticate with the Ollama server. This value is stored encrypted.</li>
+<li><strong>Connection Timeout (seconds)</strong> - The number of seconds to wait for a response from Ollama before timing out. Defaults to 30 seconds. <em>Advanced setting</em></li>
+<li><strong>Max Retries</strong> - The number of times a failed request to Ollama will be automatically retried. Defaults to 3. <em>Advanced setting</em></li>
+</ul>
+<h4 id="anthropic">Anthropic</h4>
+<ul>
+<li><strong>Enable Anthropic</strong> - Enabling this setting shows the Anthropic configuration fields below so you can supply its connection details.</li>
+<li><strong>Anthropic Base URL</strong> - The base endpoint URL for the Anthropic API.</li>
+<li><strong>Anthropic API Key</strong> - The API key used to authenticate with Anthropic. This value is stored encrypted.</li>
+<li><strong>API Version</strong> - The Anthropic API version string to use for embedding requests.</li>
+<li><strong>Connection Timeout (seconds)</strong> - The number of seconds to wait for a response from Anthropic before timing out. Defaults to 30 seconds. <em>Advanced setting</em></li>
+<li><strong>Max Retries</strong> - The number of times a failed request to Anthropic will be automatically retried. Defaults to 3. <em>Advanced setting</em></li>
+</ul>
+<h4 id="azure-openai">Azure OpenAI</h4>
+<ul>
+<li><strong>Enable Azure OpenAI</strong> - Enabling this setting shows the Azure OpenAI configuration fields below so you can supply its connection details.</li>
+<li><strong>Azure OpenAI Endpoint URL</strong> - The endpoint URL of your Azure OpenAI resource.</li>
+<li><strong>Azure OpenAI API Key</strong> - The API key used to authenticate with your Azure OpenAI resource. This value is stored encrypted.</li>
+<li><strong>Azure OpenAI Deployment Name</strong> - The name of the embedding model deployment configured in your Azure OpenAI resource.</li>
+<li><strong>API Version</strong> - The Azure OpenAI API version string to use for embedding requests.</li>
+<li><strong>Connection Timeout (seconds)</strong> - The number of seconds to wait for a response from Azure OpenAI before timing out. Defaults to 30 seconds. <em>Advanced setting</em></li>
+<li><strong>Max Retries</strong> - The number of times a failed request to Azure OpenAI will be automatically retried. Defaults to 3. <em>Advanced setting</em></li>
+</ul>
+<h4 id="aws-bedrock">AWS Bedrock</h4>
+<ul>
+<li><strong>Enable AWS Bedrock</strong> - Enabling this setting shows the AWS Bedrock configuration fields below so you can supply its connection details.</li>
+<li><strong>AWS Access Key</strong> - The AWS access key used to authenticate with Bedrock. This value is stored encrypted.</li>
+<li><strong>AWS Secret Key</strong> - The AWS secret key used to authenticate with Bedrock. This value is stored encrypted.</li>
+<li><strong>AWS Region</strong> - The AWS region hosting the Bedrock service, for example <code>us-east-1</code>.</li>
+<li><strong>Connection Timeout (seconds)</strong> - The number of seconds to wait for a response from AWS Bedrock before timing out. Defaults to 30 seconds. <em>Advanced setting</em></li>
+<li><strong>Max Retries</strong> - The number of times a failed request to AWS Bedrock will be automatically retried. Defaults to 3. <em>Advanced setting</em></li>
+</ul>
+<h4 id="google">Google</h4>
+<ul>
+<li><strong>Enable Google</strong> - Enabling this setting shows the Google configuration fields below so you can supply its connection details.</li>
+<li><strong>Google Base URL</strong> - The base endpoint URL for the Google API.</li>
+<li><strong>Google API Key</strong> - The API key used to authenticate with Google. This value is stored encrypted.</li>
+<li><strong>Google Project ID</strong> - The Google Cloud project ID to associate requests with.</li>
+<li><strong>Connection Timeout (seconds)</strong> - The number of seconds to wait for a response from Google before timing out. Defaults to 30 seconds. <em>Advanced setting</em></li>
+<li><strong>Max Retries</strong> - The number of times a failed request to Google will be automatically retried. Defaults to 3. <em>Advanced setting</em></li>
+</ul>
 <h3 id="audit">Audit</h3>
 <h4 id="database-host">Database Host</h4>
 <p>The hostname or IP address of the server hosting the audit database.</p>
@@ -300,9 +392,9 @@
 <p>The username used to authenticate with the audit database.</p>
 <h4 id="password">Password</h4>
 <p>The password for the audit database user. This value is stored encrypted.</p>
-<h4 id="connection-timeout-seconds-2">Connection Timeout (seconds)</h4>
+<h4 id="connection-timeout-seconds-3">Connection Timeout (seconds)</h4>
 <p><em>Advanced setting</em></p>
-<p>The number of seconds the system will wait when connecting to the audit database before timing out.</p>
+<p>The number of seconds the system will wait when connecting to the audit database before timing out. Defaults to 30 seconds if no value is provided.</p>
 <h2 id="subscription-manager-settings">Subscription Manager Settings</h2>
 <h3 id="security-3">Security</h3>
 <h4 id="hide-users-outside-business-role-branch">Hide Users Outside Business Role Branch</h4>
@@ -340,7 +432,7 @@
 
   <div class="last-modified">
     <hr />
-    <p><small><em>Last modified: December 09, 2026</em></small></p>
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
   </div>
 </article>
 

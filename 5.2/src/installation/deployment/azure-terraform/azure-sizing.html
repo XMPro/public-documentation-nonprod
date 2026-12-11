@@ -159,6 +159,14 @@
 <p><strong>3</strong> If the Stream Host needs more resources, consider increasing the RAM before adding additional CPU cores as Stream Hosts perform in-memory processing of events.</p>
 <p><strong>4</strong> High volumes of recommendations may require additional compute and storage.</p>
 </div>
+<h2 id="mags-sizing">MAGS Sizing</h2>
+<p>The estimates above cover the core XMPro platform. Deployments that run <a href="../../../concepts/ai-mags/index.html">MAGS</a> also need resources for its graph, vector, and time-series databases (Neo4j, Milvus, TimescaleDB), and for a GPU where inference runs on a local LLM runtime rather than through a hosted model.</p>
+<p>Per-component CPU, RAM, GPU, and storage allocations are published in <a href="../windows-server-2022/windows-sizing.html#mags-sizing">MAGS Sizing</a> — <strong>as a reference only</strong>. Those figures describe a single-host Windows Server proof-of-concept: the core counts include operating-system overhead, and the GPU is a workstation card. Do not provision Azure resources directly from them. Translate them instead:</p>
+<ul>
+<li><strong>Take the per-component allocations, not the host totals.</strong> The MAGS components are sized individually in that table; map each onto its own Azure compute or managed service, and drop the operating-system overhead baked into the single-host figures.</li>
+<li><strong>Size the GPU separately.</strong> App Service Plans do not provide GPUs, so running inference on Azure needs a GPU-enabled VM or container SKU with at least the VRAM that allocation lists. Using a hosted model instead removes the GPU requirement altogether.</li>
+<li><strong>Prefer managed services for the databases</strong> where available, sizing them on the reference RAM and storage figures rather than on core counts, which do not translate across service tiers.</li>
+</ul>
 <h2 id="premium-v3-vs-v4-service-plans">Premium v3 vs v4 Service Plans</h2>
 <p>Azure offers both Premium v3 (Pv3) and Premium v4 (Pv4) App Service Plans:</p>
 <ul>
@@ -185,7 +193,7 @@
 
   <div class="last-modified">
     <hr />
-    <p><small><em>Last modified: December 09, 2026</em></small></p>
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
   </div>
 </article>
 

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Measures | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Measures | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/concepts/ai-mags/measures.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="measures">Measures</h1>
+
+<p>Measures in MAGS are key performance indicators (KPIs) that track the effectiveness and efficiency of AI agents and teams. They provide quantifiable metrics to evaluate performance, identify trends, and drive continuous improvement.</p>
+<h2 id="measure-types">Measure Types</h2>
+<p>What separates the three measure types is where a value comes from, and that in turn determines what can go wrong with it.</p>
+<h3 id="base-measures">Base Measures</h3>
+<p>A base measure has no dependencies. Its value is read directly from a source and stored as it arrives, whether that source is a sensor reading, a count of events such as alerts or errors, a duration such as response or cycle time, or a volume such as transactions processed. Because nothing is computed, a base measure is only as good as its source: if the value looks wrong, the fault is in collection rather than in MAGS.</p>
+<h3 id="calculated-measures">Calculated Measures</h3>
+<p>A calculated measure has no value of its own until its formula runs. It is an expression over other measures, referenced by measure ID, and it produces ratios, averages, aggregations, or multi-variable results. This is why calculated measures carry validation bounds and a default: a dependency that is unavailable or out of range would otherwise propagate a meaningless number into everything downstream.</p>
+<h3 id="tool-measures">Tool Measures</h3>
+<p>A tool measure is produced by an AI or machine learning computation rather than by arithmetic over other measures. Predictive scores, anomaly detection, pattern recognition, and comparisons of recommended against actual performance all fall here. The distinction matters operationally: a tool measure depends on a model and its inputs, so it can degrade without any measure it draws on having changed.</p>
+<h2 id="measure-structure">Measure Structure</h2>
+<h3 id="basic-properties">Basic Properties</h3>
+<p>Every measure carries the same identifying attributes:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Measure Id</td>
+<td>Stable identifier referenced by formulas and objective functions</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>Display name in the measure list</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>What the measure represents</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>Groups related measures, such as Production or Quality</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>The operational area the measure belongs to</td>
+</tr>
+<tr>
+<td>Unit</td>
+<td>The unit values are expressed in</td>
+</tr>
+<tr>
+<td>Active</td>
+<td>Whether the measure is collected; inactive measures retain history</td>
+</tr>
+</tbody>
+</table>
+<h3 id="data-collection">Data Collection</h3>
+<p>Collection settings determine where values come from and how often. A measure names its data source, the collection method, and the interval at which values are read. Retention controls how long raw values are kept, and aggregation rules roll them up, typically into hourly and daily averages, so long-range queries do not scan raw history.</p>
+<h3 id="calculation-formula">Calculation Formula</h3>
+<p>A calculated measure holds a <strong>formula definition</strong>, an expression over other measures, each referenced by its measure ID. Validation bounds accompany the expression: a minimum and maximum for plausible results, and a default used when a dependency is unavailable. A measure computing a percentage from actual against planned output, for example, would bound results between 0 and 150 to absorb over-performance without admitting nonsense values.</p>
+<h2 id="measure-categories">Measure Categories</h2>
+<p>Category is how measures are grouped for browsing, filtering, and reporting. It does not change how a measure is collected or calculated, but it is the main way a large measure library stays navigable, so it is worth assigning deliberately rather than by default.</p>
+<h3 id="operational-measures">Operational Measures</h3>
+<p>Operational measures describe how the process is running right now: throughput, resource utilization, availability, and cycle time. They tend to be base measures on short collection intervals, and they are the ones agents react to directly.</p>
+<h3 id="quality-measures">Quality Measures</h3>
+<p>Quality measures describe how good the output is rather than how much of it there is, covering defect rates, first pass yield, compliance scores, and customer satisfaction. They are frequently calculated rather than collected, since most express one count against another.</p>
+<h3 id="financial-measures">Financial Measures</h3>
+<p>Financial measures express operational activity in money: cost per unit, revenue impact, return on investment, and cost avoidance. They are almost always calculated, and they usually depend on operational measures plus a rate or price held elsewhere, which makes them the category most sensitive to a stale dependency.</p>
+<h3 id="performance-measures">Performance Measures</h3>
+<p>Performance measures evaluate the agents and teams themselves rather than the process they act on: task completion rate, response time, accuracy, and improvement over time. These are the measures that feed the technical objective function, where operational and quality measures more often feed the business one.</p>
+<h2 id="thresholds-and-alerts">Thresholds and Alerts</h2>
+<h3 id="threshold-configuration">Threshold Configuration</h3>
+<p><strong>Alarm thresholds</strong> classify a value as it arrives. Each band defines the range it covers, the action it triggers, and the color it shows in dashboards:</p>
+<table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical</td>
+<td>Immediate alert; the value is outside acceptable operating range</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>Notification only; the value is drifting toward critical</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>No action; the value sits within target</td>
+</tr>
+</tbody>
+</table>
+<p>Bands are defined as <code>Critical Low</code> and <code>Critical High</code> in the measure editor, so a measure can alarm at both ends of its range.</p>
+<h3 id="alert-rules">Alert Rules</h3>
+<p>Alerts attach to threshold bands. Each names the condition that triggers it, how long the condition must hold before firing, which suppresses momentary spikes, and who is notified. A warning-band alert might require the condition to persist for fifteen minutes and notify the team lead, while a critical-band alert fires after five and notifies all stakeholders.</p>
+<h2 id="measure-relationships">Measure Relationships</h2>
+<h3 id="dependencies">Dependencies</h3>
+<p>How measures relate to each other:</p>
+<pre><code class="lang-mermaid">graph TD
+    A[Production Volume] --&gt; C[Efficiency Rate]
+    B[Quality Score] --&gt; C
+    C --&gt; D[Overall Performance]
+    E[Cost Metrics] --&gt; D
+</code></pre>
+<h3 id="cascading-effects">Cascading Effects</h3>
+<p>Measures are rarely independent. Changing one propagates outward, and the three levels below describe how far a change travels, which is why altering a widely referenced measure needs the dependency list checked first:</p>
+<ul>
+<li><strong>Primary Impact</strong>: Direct measure changes</li>
+<li><strong>Secondary Impact</strong>: Influenced related measures</li>
+<li><strong>System Impact</strong>: Overall performance effects</li>
+</ul>
+<h2 id="data-collection-patterns">Data Collection Patterns</h2>
+<h3 id="real-time-collection">Real-Time Collection</h3>
+<p><strong>Streaming.</strong> Values arrive continuously as they are produced. Sources are subscriptions rather than queries, such as an MQTT topic carrying sensor readings or a real-time metrics endpoint polled at short intervals. Use streaming where the measure drives immediate agent reaction.</p>
+<h3 id="batch-collection">Batch Collection</h3>
+<p><strong>Scheduled.</strong> Values are collected on a fixed cadence. Sources are queries or files read on a schedule, such as a nightly database rollup or a directory of reports picked up every fifteen minutes. Use scheduling where the underlying data only changes periodically, or where the source is too expensive to query continuously.</p>
+<h2 id="aggregation-methods">Aggregation Methods</h2>
+<h3 id="time-based-aggregation">Time-Based Aggregation</h3>
+<p>The interval a measure is rolled up at should match the decision it informs. Operational reaction needs fine intervals; trend and planning work needs coarse ones, and storing everything at the finest interval is rarely worth the cost:</p>
+<ul>
+<li><strong>Minutely</strong>: High-frequency operational data</li>
+<li><strong>Hourly</strong>: Standard operational metrics</li>
+<li><strong>Daily</strong>: Business performance indicators</li>
+<li><strong>Weekly/Monthly</strong>: Trend analysis</li>
+<li><strong>Quarterly/Yearly</strong>: Strategic metrics</li>
+</ul>
+<h3 id="statistical-aggregation">Statistical Aggregation</h3>
+<p>Which statistic you choose changes what the measure reports. Mean is sensitive to outliers where median is not, so process data with occasional extremes usually needs more than an average; mode is useful where values are discrete and you care which one recurs rather than where the center sits. Standard deviation and percentiles describe spread rather than center, and they answer a different question: standard deviation tells you how consistent the process is, while a percentile tells you what the tail actually looks like. A measure reported only as a mean can sit comfortably on target while a quarter of its values breach a threshold.</p>
+<h2 id="visualization">Visualization</h2>
+<h3 id="dashboard-display">Dashboard Display</h3>
+<p>Presentation settings control how a measure renders on a dashboard: the chart type, the default time range, how often it refreshes, and which comparison series to overlay. The overlay is commonly the previous period and the target or baseline, so the current value is read in context rather than alone.</p>
+<h3 id="reporting-formats">Reporting Formats</h3>
+<p>The same measure serves different audiences in different forms, from live operational displays through to periodic summaries for people who never open the platform:</p>
+<ul>
+<li><strong>Real-Time Dashboards</strong>: Live metric displays</li>
+<li><strong>Trend Charts</strong>: Historical patterns</li>
+<li><strong>Heat Maps</strong>: Multi-dimensional analysis</li>
+<li><strong>Scorecards</strong>: Executive summaries</li>
+<li><strong>Detailed Reports</strong>: Comprehensive analysis</li>
+</ul>
+<h2 id="integration-with-objective-functions">Integration with Objective Functions</h2>
+<p>Measures feed objective functions. The function references each measure by ID, applies a normalization so measures in different units become comparable, and combines them with weights: positive for measures to maximize, negative for those to minimize. Efficiency and quality might each be normalized to a 0-100 scale and weighted positively, with cost weighted negatively, so the score rises as the first two improve and the third falls.</p>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="objective-functions.html">Objective Functions</a> - Using measures in performance formulas</li>
+<li><a href="teams.html">Teams</a> - Team-level measure aggregation</li>
+<li><a href="../../how-tos/ai-mags/manage-measures.html">Managing Measures</a> - Practical measure management guide</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

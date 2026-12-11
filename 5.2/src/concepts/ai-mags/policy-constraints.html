@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Policy Constraints | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Policy Constraints | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/concepts/ai-mags/policy-constraints.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="policy-constraints">Policy Constraints</h1>
+
+<p>Policy Constraints in MAGS define the operational boundaries, rules, and compliance requirements that govern how AI agents and teams operate. They ensure agents work within safe, ethical, and regulatory limits while maintaining organizational standards and best practices.</p>
+<h2 id="purpose">Purpose</h2>
+<p>Policy constraints exist to express limits that must hold regardless of performance. An objective function states a preference, so a sufficiently large gain on one component can always buy a loss on another; a profile states capability, so it can withhold a tool but says nothing about how a granted tool may be used. Neither can express &quot;not this, ever.&quot; A constraint can, and it is enforced at the point of action rather than reflected in a score afterwards, which is the difference between an agent that is discouraged from deleting data without a backup and one that cannot. That enforcement point is also what makes constraints auditable: each evaluation produces a record, so compliance can be demonstrated from what the system did rather than inferred from what it was configured to prefer.</p>
+<h2 id="constraint-types">Constraint Types</h2>
+<h3 id="operational-constraints">Operational Constraints</h3>
+<p>Operational constraints bound when and how much an agent may act:</p>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Rule it expresses</th>
+<th>On breach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Working hours</td>
+<td>Operations permitted only within a time window</td>
+<td>Blocked, with an exception path for emergency protocols</td>
+</tr>
+<tr>
+<td>Resource limits</td>
+<td>A ceiling on compute or capacity consumed</td>
+<td>Requests throttled or queued</td>
+</tr>
+<tr>
+<td>Concurrent operations</td>
+<td>A cap on simultaneous actions</td>
+<td>Further actions held until capacity frees</td>
+</tr>
+</tbody>
+</table>
+<h3 id="data-constraints">Data Constraints</h3>
+<p>Data constraints bound what an agent may read:</p>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Rule it expresses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access level</td>
+<td>Which classification levels are readable, and which are prohibited outright</td>
+</tr>
+<tr>
+<td>Data retention</td>
+<td>How far back the agent may process, with exceptions for compliance reporting</td>
+</tr>
+<tr>
+<td>Geographic restriction</td>
+<td>Which regions data may originate from</td>
+</tr>
+</tbody>
+</table>
+<h3 id="decision-constraints">Decision Constraints</h3>
+<p>Decision constraints bound what an agent may decide alone:</p>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Rule it expresses</th>
+<th>Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approval required</td>
+<td>Human sign-off above a value or risk threshold</td>
+<td>Escalates to a named role</td>
+</tr>
+<tr>
+<td>Automation boundary</td>
+<td>Categories of change the agent may not make</td>
+<td>Generates a change request instead</td>
+</tr>
+<tr>
+<td>Reversibility requirement</td>
+<td>Irreversible actions need explicit authorization</td>
+<td>Held pending approval</td>
+</tr>
+</tbody>
+</table>
+<h3 id="behavioral-constraints">Behavioral Constraints</h3>
+<p>Behavioral constraints bound how an agent communicates: the tone it must maintain, the language and personal opinion it may not express, the internal information it may not disclose, and the point at which it must escalate to a person rather than continue.</p>
+<h2 id="constraint-structure">Constraint Structure</h2>
+<h3 id="basic-definition">Basic Definition</h3>
+<p>A policy constraint carries identity and one or more rules:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Constraint Id</td>
+<td>Stable identifier referenced by teams and agents</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>Display name in the constraint list</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>What the policy governs</td>
+</tr>
+<tr>
+<td>Modality</td>
+<td>Whether the policy obliges, permits, or prohibits</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>Which policy wins when two conflict</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Whether the constraint is enforced</td>
+</tr>
+<tr>
+<td>Measure</td>
+<td>The measure the constraint is evaluated against</td>
+</tr>
+<tr>
+<td>Target Value</td>
+<td>The value the rule compares to</td>
+</tr>
+<tr>
+<td>Alarm Thresholds</td>
+<td>Bands at which the constraint warns before it blocks</td>
+</tr>
+<tr>
+<td>Configuration Bounds</td>
+<td>The range the constraint itself may be tuned within</td>
+</tr>
+<tr>
+<td>Violation Action</td>
+<td>What happens when the rule is broken</td>
+</tr>
+<tr>
+<td>Assignments</td>
+<td>The teams and agents the constraint applies to</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rule-components">Rule Components</h3>
+<p>Each rule pairs a condition with the actions taken when it matches. The condition is an expression over the request and the requesting agent. Matching actions typically combine blocking the operation, notifying a responsible party, and writing an audit entry at a given severity, and a rule can do all three. Exceptions name the circumstances under which the rule does not apply.</p>
+<h2 id="compliance-requirements">Compliance Requirements</h2>
+<h3 id="regulatory-compliance">Regulatory Compliance</h3>
+<p>Regulatory frameworks map onto policy constraints directly. GDPR obligations become constraints on erasure, consent, portability and minimization, and each becomes a rule the agent is evaluated against rather than guidance someone has to remember.</p>
+<h3 id="industry-standards">Industry Standards</h3>
+<p>Industry standards map the same way. ISO 9001 quality management becomes constraints covering document control, records, corrective action and continuous improvement, so conformance is enforced at the point of action rather than audited after it.</p>
+<h2 id="enforcement-mechanisms">Enforcement Mechanisms</h2>
+<h3 id="preventive-controls">Preventive Controls</h3>
+<p><strong>Preventive.</strong> The constraint stops the violation before it happens, through schema validation rejecting malformed input, authorization checks refusing an out-of-scope operation, or rate limits holding excess requests. Preferred wherever the check can be made cheaply and before side effects.</p>
+<h3 id="detective-controls">Detective Controls</h3>
+<p><strong>Detective.</strong> The constraint identifies violations as they occur, through real-time monitoring, anomaly detection, and audit trails. Used where prevention is impractical, or where the violation is only visible in aggregate.</p>
+<h3 id="corrective-controls">Corrective Controls</h3>
+<p><strong>Corrective.</strong> The constraint restores a safe state after a violation, through automatic rollback to the prior state, compensating actions, and escalation to a person. This is the backstop for actions that could not be prevented.</p>
+<h2 id="constraint-hierarchies">Constraint Hierarchies</h2>
+<h3 id="inheritance-model">Inheritance Model</h3>
+<p>Global policies apply across every team and agent and cannot be overridden locally. These carry the organization-wide rules, such as no production change without approval and no unencrypted transmission of sensitive data.</p>
+<h3 id="override-mechanisms">Override Mechanisms</h3>
+<p>Overrides exist for genuine emergencies and are deliberately expensive: they require named senior authorization, expire after a fixed period rather than remaining open, log in detail, and mandate a post-incident review. An override that is easy to invoke is not a control.</p>
+<h2 id="constraint-categories">Constraint Categories</h2>
+<p>Where constraint <em>types</em> describe the mechanism a constraint uses, categories describe the risk it addresses. Most deployments carry constraints in all four, and the categories are useful mainly for reviewing coverage: an organization with no ethical constraints has usually not decided it needs none, it has simply not asked the question.</p>
+<h3 id="safety-constraints">Safety Constraints</h3>
+<p>Safety constraints prevent harm to systems or data. They are characteristically about irreversibility, which is why so many of them take the form of requiring a recoverable state before an action rather than prohibiting the action itself.</p>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Rule it expresses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backup before deletion</td>
+<td>Data may not be deleted unless a recoverable copy exists</td>
+</tr>
+<tr>
+<td>Reversibility requirement</td>
+<td>Irreversible changes are blocked or held for authorization</td>
+</tr>
+<tr>
+<td>Gradual rollout</td>
+<td>Changes apply incrementally rather than to everything at once</td>
+</tr>
+<tr>
+<td>Test before production</td>
+<td>Changes are validated in a non-production context first</td>
+</tr>
+</tbody>
+</table>
+<h3 id="security-constraints">Security Constraints</h3>
+<p>Security constraints protect against threats from outside the agent's intended behavior. They overlap with data constraints, but where a data constraint asks what an agent may read, a security constraint asks whether the request is legitimate at all.</p>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Rule it expresses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authentication</td>
+<td>Operations require a verified identity</td>
+</tr>
+<tr>
+<td>Encryption standard</td>
+<td>Data in transit and at rest meets a minimum standard</td>
+</tr>
+<tr>
+<td>Access limitation</td>
+<td>Agents reach only the systems their role requires</td>
+</tr>
+<tr>
+<td>Audit requirement</td>
+<td>Security-relevant operations produce a record</td>
+</tr>
+</tbody>
+</table>
+<h3 id="business-constraints">Business Constraints</h3>
+<p>Business constraints align agent behavior with commercial rules. These are the constraints most likely to change without any technical cause, so they are usually the ones worth making tunable within configuration bounds rather than fixed.</p>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Rule it expresses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Budget limit</td>
+<td>Spend or resource cost stays within an allocated ceiling</td>
+</tr>
+<tr>
+<td>Approval workflow</td>
+<td>Defined decisions route through a named approver</td>
+</tr>
+<tr>
+<td>Service level agreement</td>
+<td>Response and resolution stay within committed times</td>
+</tr>
+<tr>
+<td>Quality standard</td>
+<td>Output meets a defined quality floor</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ethical-constraints">Ethical Constraints</h3>
+<p>Ethical constraints govern responsible use of AI. They are the hardest category to enforce preventively, because fairness and bias are properties of behavior over many decisions rather than of any single request, which is why they rely more on detective controls than the other three.</p>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Rule it expresses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fairness</td>
+<td>Decisions do not vary by protected attributes</td>
+</tr>
+<tr>
+<td>Transparency</td>
+<td>Agent reasoning is recorded and available for review</td>
+</tr>
+<tr>
+<td>Privacy protection</td>
+<td>Personal data is minimized and purpose-limited</td>
+</tr>
+<tr>
+<td>Bias prevention</td>
+<td>Outcomes are monitored for systematic skew</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dynamic-constraints">Dynamic Constraints</h2>
+<h3 id="context-aware-rules">Context-Aware Rules</h3>
+<p>Constraints can vary by operating context. Transaction ceilings and approval limits that suit normal running are inappropriate during a peak period or a maintenance window, so each context carries its own values and the applicable set switches with the context.</p>
+<h3 id="adaptive-thresholds">Adaptive Thresholds</h3>
+<p>Thresholds can adapt rather than remaining fixed. An adaptive threshold starts from a base value and adjusts within its configuration bounds, weighting factors such as time of day, historical average, and current load. The learning rate limits how fast it moves, and the bounds ensure it cannot drift outside what the policy permits.</p>
+<h2 id="monitoring-and-enforcement">Monitoring and Enforcement</h2>
+<h3 id="compliance-monitoring">Compliance Monitoring</h3>
+<p>Compliance is checked continuously rather than periodically, with inline validation on each transaction and periodic audits and exception reporting layered above it. The <strong>current measurement</strong> shown against each constraint is what that monitoring produces.</p>
+<h3 id="violation-management">Violation Management</h3>
+<p>The response to a violation scales with its severity:</p>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Action</th>
+<th>Notification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low</td>
+<td>Log and continue</td>
+<td>Daily summary</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Log and alert</td>
+<td>Immediate email</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Block and escalate</td>
+<td>Immediate phone or SMS</td>
+</tr>
+<tr>
+<td>Critical</td>
+<td>Halt the operation and escalate</td>
+<td>Immediate, to all responsible parties</td>
+</tr>
+</tbody>
+</table>
+<h2 id="integration-with-teams-and-agents">Integration with Teams and Agents</h2>
+<h3 id="team-level-constraints">Team-Level Constraints</h3>
+<p>Constraints are assigned to a team, and every agent on that team is bound by them. A team typically carries a security policy, a compliance policy, and an operational policy.</p>
+<h3 id="agent-level-constraints">Agent-Level Constraints</h3>
+<p>An agent inherits every constraint assigned to its team and can carry additional ones of its own. Inheritance is additive: an agent-level constraint can tighten what the team permits, never loosen it.</p>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="teams.html">Teams</a> - Team-level policy application</li>
+<li><a href="agents.html">Agents</a> - Agent constraint enforcement</li>
+<li><a href="actions.html">Actions</a> - Action-level restrictions</li>
+<li><a href="../../how-tos/ai-mags/manage-policy-constraints.html">Managing Policy Constraints</a> - Practical constraint management guide</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

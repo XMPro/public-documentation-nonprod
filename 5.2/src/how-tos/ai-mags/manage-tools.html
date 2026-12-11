@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Manage Tools | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Manage Tools | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/how-tos/ai-mags/manage-tools.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="manage-tools">Manage Tools</h1>
+
+<p>This guide explains how to configure and manage external tools that AI agents can use to perform actions and gather information in MAGS.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Access to the MAGS application</li>
+<li>Understanding of <a href="../../concepts/ai-mags/tools.html">tool concepts</a></li>
+<li>Administrative permissions for tool management</li>
+</ul>
+<h2 id="understanding-tools">Understanding Tools</h2>
+<p>Tools are external utilities and services that agents leverage to:</p>
+<ul>
+<li>Query databases</li>
+<li>Call APIs</li>
+<li>Process data</li>
+<li>Perform calculations</li>
+<li>Integrate with external systems</li>
+</ul>
+<h2 id="accessing-tool-management">Accessing Tool Management</h2>
+<ol>
+<li>Open the <strong>MAGS</strong> application</li>
+<li>Navigate to <strong>Tools</strong> from the main menu</li>
+<li>The Tools page displays with:
+<ul>
+<li>Tool catalog (left panel)</li>
+<li>Tool configuration (center panel)</li>
+<li>Tool usage statistics (right panel)</li>
+</ul>
+</li>
+</ol>
+<h2 id="creating-a-new-tool">Creating a New Tool</h2>
+<h3 id="step-1-initialize-tool-creation">Step 1: Initialize Tool Creation</h3>
+<ol>
+<li>Click <strong>New Tool</strong> in the top-left corner</li>
+<li>Select tool type:
+<ul>
+<li><strong>Database Tool</strong>: SQL queries and data access</li>
+<li><strong>API Tool</strong>: REST/SOAP/GraphQL endpoints</li>
+<li><strong>Calculation Tool</strong>: Mathematical and statistical functions</li>
+<li><strong>ML Tool</strong>: Machine learning models</li>
+<li><strong>Integration Tool</strong>: Third-party system connectors</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-2-define-basic-information">Step 2: Define Basic Information</h3>
+<p>Enter tool details:</p>
+<ul>
+<li><p><strong>Tool ID</strong>: Unique identifier</p>
+<pre><code>Example: &quot;TOOL-DB-PROD-001&quot;
+</code></pre>
+</li>
+<li><p><strong>Name</strong>: Descriptive tool name</p>
+<pre><code>Example: &quot;Production Database Query Tool&quot;
+</code></pre>
+</li>
+<li><p><strong>Description</strong>: What the tool does</p>
+<pre><code>Example: &quot;Provides read-only access to production database for 
+querying metrics, inventory, and operational data&quot;
+</code></pre>
+</li>
+<li><p><strong>Category</strong>: Classification</p>
+<ul>
+<li>Data Access</li>
+<li>Analytics</li>
+<li>Communication</li>
+<li>Integration</li>
+<li>Utility</li>
+</ul>
+</li>
+</ul>
+<h3 id="step-3-configure-database-tool">Step 3: Configure Database Tool</h3>
+<p>For database tools:</p>
+<p><strong>Connection Settings:</strong>
+<strong>Connection settings.</strong> Give the database type, host and port, the database name, and the authentication the tool uses. Credentials belong to the tool, not the agent - this is what bounds every agent granted it.</p>
+<p><strong>Query Configuration:</strong>
+<strong>Permitted operations.</strong> Restrict the tool to the statement types it needs. A tool granted SELECT alone cannot be talked into writing, regardless of what an agent asks it to do.</p>
+<div class="WARNING">
+<h5>Warning</h5>
+<p><strong>Enforce read-only access in the database, not in the operation list.</strong> A keyword list is
+the weakest of the available controls - it is a denylist that has to anticipate every way
+a statement can write, and it cannot see what a stored procedure does inside. Rely on the
+two controls below and treat the list as defense in depth:</p>
+<ul>
+<li><strong>Connect as a principal that cannot write.</strong> Grant the tool's login <code>SELECT</code> on only
+the objects it needs and nothing else - no <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code>, no <code>EXECUTE</code>, no
+DDL. Then a write is refused by the database even if it slips past the list. Note that
+<code>Authentication: Windows Integrated</code> above means these rights are whatever the service
+account already holds; give the tool its own least-privileged account.</li>
+<li><strong>Prefer the predefined, parameterized queries shown below</strong> to
+free-form SQL, so the agent chooses a query and supplies parameters rather than
+composing a statement.</li>
+</ul>
+<p>Also block stored-procedure execution (<code>EXEC</code>/<code>EXECUTE</code>, above) and reject
+multi-statement batches - a single request must carry exactly one <code>SELECT</code>, so a
+statement separator cannot append a second one.</p>
+<p><code>WITH (NOLOCK)</code> has been removed from <code>AllowedOperations</code>: it is a table hint rather than
+an operation, and it permits dirty reads that return uncommitted rows - poor input for a
+measure or a decision.</p>
+</div>
+<p><strong>Predefined Queries:</strong>
+<strong>Query templates.</strong> Named, parameterized queries the agent selects by name rather than composing SQL itself. Templates are the safest way to expose a database: the agent supplies parameters, never statement text.</p>
+<h3 id="step-4-configure-api-tool">Step 4: Configure API Tool</h3>
+<p>For API tools:</p>
+<p><strong>Endpoint Configuration:</strong>
+<strong>Connection settings.</strong> Give the base URL and the authentication method, with the token endpoint and scopes where OAuth is used.</p>
+<p><strong>Available Operations:</strong>
+<strong>Operations.</strong> Declare each call the tool exposes - its name, HTTP method, path, and the parameters it accepts. Agents select an operation by name; undeclared endpoints are unreachable.</p>
+<p><strong>Rate Limiting:</strong>
+<strong>Rate limits.</strong> Bound requests per second, burst size, and any daily cap. These protect the upstream service from an agent looping, which is a more common failure than a single oversized request.</p>
+<h3 id="step-5-configure-calculation-tool">Step 5: Configure Calculation Tool</h3>
+<p>For calculation tools:</p>
+<p><strong>Available Functions:</strong>
+<strong>Available functions.</strong> Choose which statistical, aggregation and transformation functions the tool exposes. Narrowing the set makes the agent's choice easier as well as safer.</p>
+<h3 id="step-6-configure-ml-tool">Step 6: Configure ML Tool</h3>
+<p>For machine learning tools:</p>
+<p><strong>Model Configuration:</strong>
+<strong>Model settings.</strong> Name the model, its type and framework, the input features it expects and the output it returns. The output field is what becomes usable to the calling action.</p>
+<p><strong>Model Management:</strong>
+<strong>Model management.</strong> Choose whether the tool tracks model versions, updates automatically when a new version is published, and supports running two versions side by side for comparison.</p>
+<h3 id="step-7-configure-integration-tool">Step 7: Configure Integration Tool</h3>
+<p>For third-party integrations:</p>
+<p><strong>System Connection:</strong>
+<strong>Connection settings.</strong> Give the system, the connection type, the host, and the client or instance identifiers the target system requires.</p>
+<p><strong>Available Functions:</strong>
+<strong>Exposed functions.</strong> Declare each remote function the tool may call, with its type and the parameters it takes. As with API operations, anything undeclared is unreachable.</p>
+<h3 id="step-8-set-access-permissions">Step 8: Set Access Permissions</h3>
+<p>Define who can use the tool:</p>
+<p><strong>Permission Model:</strong>
+<strong>Access control.</strong> Choose which agents and teams may use the tool, and whether use requires approval. The tool's own credentials still bound what those agents can reach.</p>
+<h3 id="step-9-configure-error-handling">Step 9: Configure Error Handling</h3>
+<p>Set up error management:</p>
+<p><strong>Error Handling:</strong>
+<strong>Error handling.</strong> Set the retry policy - maximum attempts and backoff multiplier - and what happens when retries are exhausted. A circuit breaker stops repeated calls to a failing dependency rather than retrying indefinitely.</p>
+<h3 id="step-10-add-monitoring">Step 10: Add Monitoring</h3>
+<p>Configure observability:</p>
+<p><strong>Monitoring:</strong>
+<strong>Monitoring.</strong> Choose the metrics collected for the tool - request count, success rate, latency, error breakdown - and the thresholds at which its health is reported as degraded.</p>
+<div class="WARNING">
+<h5>Warning</h5>
+<p><strong>Do not log tool responses by default.</strong> <code>IncludeResponse</code> is <code>false</code> above for the same
+reason <code>IncludeRequest</code> is: these tools return database rows, API payloads, and
+integration records, so a full response can carry personal data, credentials, or
+commercially sensitive values. Logs are usually retained longer, replicated more widely,
+and read by more people than the data source itself, so enabling this quietly copies that
+data into a less protected place.</p>
+<p>Turn it on only for a specific tool, temporarily, and only with field-level redaction
+configured - an allowlist of fields safe to log, with everything else dropped rather than
+masked. The metrics above (<code>request_count</code>, <code>success_rate</code>, <code>response_time</code>,
+<code>error_rate</code>) are enough to diagnose most failures without recording payloads at all.</p>
+</div>
+<h3 id="step-11-save-tool">Step 11: Save Tool</h3>
+<ol>
+<li>Click <strong>Validate Configuration</strong></li>
+<li>Test tool connectivity</li>
+<li>Review security settings</li>
+<li>Click <strong>Save Tool</strong></li>
+<li>Choose activation:
+<ul>
+<li>Immediate</li>
+<li>Scheduled</li>
+<li>Manual</li>
+</ul>
+</li>
+</ol>
+<h2 id="managing-existing-tools">Managing Existing Tools</h2>
+<h3 id="viewing-tool-details">Viewing Tool Details</h3>
+<ol>
+<li>Select tool from catalog</li>
+<li>View tabs:
+<ul>
+<li><strong>Overview</strong>: Status and basic info</li>
+<li><strong>Configuration</strong>: All settings</li>
+<li><strong>Usage</strong>: Which agents use it</li>
+<li><strong>Performance</strong>: Metrics and statistics</li>
+<li><strong>Logs</strong>: Recent activity</li>
+<li><strong>Versions</strong>: Change history</li>
+</ul>
+</li>
+</ol>
+<h3 id="editing-tools">Editing Tools</h3>
+<ol>
+<li>Select tool</li>
+<li>Click <strong>Edit</strong></li>
+<li>Make changes</li>
+<li>Test modifications</li>
+<li>Save with version note</li>
+</ol>
+<h3 id="testing-tools">Testing Tools</h3>
+<p><strong>Test Execution:</strong></p>
+<ol>
+<li>Click <strong>Test Tool</strong></li>
+<li>Select test type:
+<ul>
+<li>Connectivity test</li>
+<li>Function test</li>
+<li>Load test</li>
+<li>Security test</li>
+</ul>
+</li>
+<li>Enter test parameters</li>
+<li>Execute test</li>
+<li>Review results</li>
+</ol>
+<p><strong>Test Scenarios:</strong>
+<strong>Testing.</strong> Before enabling, run a connectivity test, an authentication test, a representative operation, and a failure case. A tool that passes connectivity but fails authentication is the common case worth catching here.</p>
+<h2 id="tool-categories">Tool Categories</h2>
+<h3 id="data-access-tools">Data Access Tools</h3>
+<p><strong>Database Query Tool:</strong></p>
+<ul>
+<li>Read-only database access</li>
+<li>Predefined query templates</li>
+<li>Result caching</li>
+</ul>
+<p><strong>File System Tool:</strong></p>
+<ul>
+<li>Read/write file access, confined to an allowlisted root</li>
+<li>Format conversion</li>
+<li>Data extraction</li>
+</ul>
+<div class="WARNING">
+<h5>Warning</h5>
+<p><strong>Confine file access to a sandbox root.</strong> Read/write access to arbitrary paths lets an
+agent read unrelated files or overwrite host data. Configure this tool with:</p>
+<ul>
+<li><strong>A single allowlisted root</strong> that the tool may never escape. Resolve every requested
+path to its canonical absolute form <em>before</em> use and reject anything that lands outside
+the root - this is what stops <code>../</code> traversal, since checking the raw string does not.</li>
+<li><strong>A symlink policy.</strong> Do not follow links out of the root; a link inside the sandbox can
+otherwise point anywhere on the host. Reject them, or resolve and re-check against the
+root.</li>
+<li><strong>Separate read and write permissions.</strong> Most tasks only read. Grant write only where a
+task needs it, and to a specific subdirectory rather than the whole root.</li>
+<li><strong>A non-administrative identity</strong> owning the process, so the operating system enforces
+the boundary as well.</li>
+</ul>
+</div>
+<p><strong>Data Lake Tool:</strong></p>
+<ul>
+<li>Big data queries</li>
+<li>Spark/Hadoop integration</li>
+<li>Parquet/ORC support</li>
+</ul>
+<h3 id="analytics-tools">Analytics Tools</h3>
+<p><strong>Statistical Calculator:</strong></p>
+<ul>
+<li>Mathematical functions</li>
+<li>Statistical analysis</li>
+<li>Data aggregation</li>
+</ul>
+<p><strong>ML Model Interface:</strong></p>
+<ul>
+<li>Model invocation</li>
+<li>Batch predictions</li>
+<li>Real-time inference</li>
+</ul>
+<p><strong>Visualization Engine:</strong></p>
+<ul>
+<li>Chart generation</li>
+<li>Report creation</li>
+<li>Dashboard updates</li>
+</ul>
+<h3 id="communication-tools">Communication Tools</h3>
+<p><strong>Email Service:</strong></p>
+<ul>
+<li>Send emails</li>
+<li>Template management</li>
+<li>Attachment handling</li>
+</ul>
+<p><strong>Notification System:</strong></p>
+<ul>
+<li>Multi-channel alerts</li>
+<li>Priority routing</li>
+<li>Escalation management</li>
+</ul>
+<p><strong>Chat Integration:</strong></p>
+<ul>
+<li>Slack/Teams messaging</li>
+<li>Bot interactions</li>
+<li>Channel management</li>
+</ul>
+<h3 id="integration-tools">Integration Tools</h3>
+<p><strong>ERP Connector:</strong></p>
+<ul>
+<li>SAP/Oracle integration</li>
+<li>Master data access</li>
+<li>Transaction processing</li>
+</ul>
+<p><strong>CRM Interface:</strong></p>
+<ul>
+<li>Customer data access</li>
+<li>Lead management</li>
+<li>Case creation</li>
+</ul>
+<p><strong>IoT Gateway:</strong></p>
+<ul>
+<li>Sensor data collection</li>
+<li>Device management</li>
+<li>Command execution</li>
+</ul>
+<h2 id="tool-chains">Tool Chains</h2>
+<h3 id="creating-tool-chains">Creating Tool Chains</h3>
+<p>Link tools together:</p>
+<p><strong>Tool chain.</strong> Several tools can be combined into a pipeline, each consuming the previous tool's output. The chain is defined as an action workflow; the tools themselves stay independent.</p>
+<h3 id="chain-configuration">Chain Configuration</h3>
+<p><strong>Execution Flow:</strong>
+<strong>Flow control.</strong> Choose whether chained tools run in sequence or parallel, what happens when one fails, and the overall timeout for the chain.</p>
+<h2 id="security-management">Security Management</h2>
+<h3 id="authentication">Authentication</h3>
+<p>Configure authentication methods:</p>
+<p><strong>Authentication methods.</strong> Tools support API keys, OAuth, certificates and managed identity. Whichever is used, credentials are held in the secure store rather than on the tool record, and referenced by name.</p>
+<h3 id="encryption">Encryption</h3>
+<p>Secure data transmission:</p>
+<p><strong>Encryption.</strong> Connections require TLS in transit with strong cipher suites, and any credentials or cached payloads are encrypted at rest.</p>
+<h3 id="audit-logging">Audit Logging</h3>
+<p>Track tool usage:</p>
+<p><strong>Audit.</strong> Choose the detail level recorded for tool use. Auditing which agent invoked which operation, with what parameters and what result, is what makes agent behavior reconstructable after the fact.</p>
+<h2 id="performance-optimization">Performance Optimization</h2>
+<h3 id="caching">Caching</h3>
+<p>Implement caching strategies:</p>
+<p><strong>Caching.</strong> Choose the eviction strategy and the time to live per cache level. Cache read operations only; caching a write suppresses it on subsequent calls.</p>
+<h3 id="connection-pooling">Connection Pooling</h3>
+<p>Optimize connections:</p>
+<p><strong>Connection pooling.</strong> Set the minimum and maximum pool size and the idle timeout. Pooling matters most for database tools, where connection setup dominates the cost of a short query.</p>
+<h3 id="load-balancing">Load Balancing</h3>
+<p>Distribute load:</p>
+<p><strong>Load balancing.</strong> Where a tool has several endpoints, choose the distribution strategy and the health check that removes a failing endpoint from rotation.</p>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="tool-design">Tool Design</h3>
+<ol>
+<li><strong>Single Purpose</strong>: Each tool should do one thing well</li>
+<li><strong>Idempotent Operations</strong>: Safe to retry</li>
+<li><strong>Clear Interface</strong>: Well-defined inputs/outputs</li>
+<li><strong>Error Handling</strong>: Graceful failure</li>
+<li><strong>Documentation</strong>: Comprehensive usage guide</li>
+</ol>
+<h3 id="security">Security</h3>
+<ol>
+<li><strong>Least Privilege</strong>: Minimal required permissions</li>
+<li><strong>Input Validation</strong>: Prevent injection attacks</li>
+<li><strong>Secure Storage</strong>: Encrypt sensitive data</li>
+<li><strong>Access Control</strong>: Role-based permissions</li>
+<li><strong>Audit Trail</strong>: Log all operations</li>
+</ol>
+<h3 id="tool-management">Tool Management</h3>
+<ol>
+<li><strong>Monitor usage</strong>: track which tools agents actually select; unused tools are candidates for removal</li>
+<li><strong>Version carefully</strong>: a tool revision reaches every profile granting it</li>
+<li><strong>Review access periodically</strong>: permissions granted for a past need tend to persist</li>
+<li><strong>Plan capacity</strong>: size connection pools and rate limits against real agent concurrency</li>
+<li><strong>Plan for failure</strong>: define the failover or degraded path when a tool's upstream system is unavailable</li>
+</ol>
+<h3 id="performance">Performance</h3>
+<ol>
+<li><strong>Efficient Queries</strong>: Optimize database access</li>
+<li><strong>Caching Strategy</strong>: Cache frequently used data</li>
+<li><strong>Batch Processing</strong>: Group operations</li>
+<li><strong>Async Operations</strong>: Non-blocking execution</li>
+<li><strong>Resource Limits</strong>: Prevent resource exhaustion</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="tool-not-working">Tool Not Working</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Tool status (Active/Disabled)</li>
+<li>Connection settings</li>
+<li>Authentication credentials</li>
+<li>Network connectivity</li>
+<li>Service availability</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Activate tool</li>
+<li>Update connection string</li>
+<li>Refresh credentials</li>
+<li>Check firewall</li>
+<li>Verify service status</li>
+</ul>
+<h3 id="performance-issues">Performance Issues</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Response times</li>
+<li>Resource usage</li>
+<li>Cache hit rate</li>
+<li>Connection pool</li>
+<li>Query optimization</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Enable caching</li>
+<li>Increase pool size</li>
+<li>Optimize queries</li>
+<li>Add indexes</li>
+<li>Scale horizontally</li>
+</ul>
+<h3 id="authentication-failures">Authentication Failures</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Credential validity</li>
+<li>Token expiration</li>
+<li>Certificate status</li>
+<li>Permission scope</li>
+<li>Account status</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Rotate credentials</li>
+<li>Refresh tokens</li>
+<li>Renew certificates</li>
+<li>Update permissions</li>
+<li>Unlock account</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><a href="manage-agents.html">Manage Agents</a> - Configure agents to use tools</li>
+<li><a href="manage-actions.html">Manage Actions</a> - Create actions that leverage tools</li>
+<li><a href="../../concepts/ai-mags/tools.html">Tool Concepts</a> - Understand tool architecture</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

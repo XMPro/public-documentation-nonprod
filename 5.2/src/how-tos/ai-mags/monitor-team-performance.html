@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Monitor Team Performance | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Monitor Team Performance | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/how-tos/ai-mags/monitor-team-performance.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="monitor-team-performance">Monitor Team Performance</h1>
+
+<p>This guide explains how to monitor, analyze, and optimize AI team performance in MAGS using real-time dashboards, analytics, and reporting tools.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Access to the MAGS application</li>
+<li>At least one active team configured</li>
+<li>Measures and objective functions defined</li>
+<li>Understanding of performance metrics</li>
+</ul>
+<h2 id="accessing-performance-monitoring">Accessing Performance Monitoring</h2>
+<ol>
+<li>Open the <strong>MAGS</strong> application</li>
+<li>Navigate to <strong>Control Room</strong> or <strong>Performance</strong> from the main menu</li>
+<li>The monitoring interface displays with:
+<ul>
+<li>Team overview (left panel)</li>
+<li>Performance dashboards (center)</li>
+<li>Analytics tools (right panel)</li>
+</ul>
+</li>
+</ol>
+<h2 id="control-room-overview">Control Room Overview</h2>
+<h3 id="real-time-monitoring">Real-Time Monitoring</h3>
+<p>The Control Room provides live visibility into:</p>
+<p><strong>Team Status Panel</strong> - a live count of the teams and agents currently running, with a health breakdown beneath it:</p>
+<table>
+<thead>
+<tr>
+<th>Count</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active teams</td>
+<td>Teams currently running, out of those defined</td>
+</tr>
+<tr>
+<td>Total agents</td>
+<td>Agents defined across all teams</td>
+</tr>
+<tr>
+<td>Active agents</td>
+<td>Agents currently executing an action</td>
+</tr>
+<tr>
+<td>Current actions</td>
+<td>Actions in flight across all teams</td>
+</tr>
+</tbody>
+</table>
+<p>Each team is also classified as <strong>healthy</strong>, <strong>warning</strong>, or <strong>critical</strong>, and the panel shows how many teams fall into each state. Selecting a warning or critical count filters the team list to those teams.</p>
+<p><strong>Activity Stream:</strong></p>
+<ul>
+<li>Current agent activities</li>
+<li>Recent actions completed</li>
+<li>Active workflows</li>
+<li>System events</li>
+<li>Error notifications</li>
+</ul>
+<h3 id="team-selection">Team Selection</h3>
+<ol>
+<li>Click on a team from the list</li>
+<li>View team-specific metrics:
+<ul>
+<li>Objective function score</li>
+<li>Individual agent status</li>
+<li>Current workload</li>
+<li>Recent performance</li>
+</ul>
+</li>
+</ol>
+<h2 id="performance-dashboards">Performance Dashboards</h2>
+<h3 id="main-dashboard">Main Dashboard</h3>
+<p><strong>Key Performance Indicators.</strong> The main dashboard leads with five headline figures, each shown as a gauge against its target:</p>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>What it measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overall performance</td>
+<td>Composite score across all objective functions</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>Throughput against capacity</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>Output meeting specification</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Uptime across the monitored period</td>
+</tr>
+<tr>
+<td>Cost index</td>
+<td>Cost per unit relative to baseline</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Visualization Options:</strong></p>
+<ul>
+<li>Gauges for current values</li>
+<li>Line charts for trends</li>
+<li>Bar charts for comparisons</li>
+<li>Heatmaps for patterns</li>
+<li>Radar charts for multi-dimensional analysis</li>
+</ul>
+<h3 id="team-performance-dashboard">Team Performance Dashboard</h3>
+<p><strong>Team metrics.</strong> Selecting a team replaces the headline figures with that team's detail: its objective score out of 100 and the direction of travel over the last seven days, the component scores that make up the score (efficiency, quality, cost), and an agent summary showing how many agents are active, their average utilization, and the error rate.</p>
+<p><strong>Team Comparison:</strong></p>
+<ol>
+<li>Select multiple teams</li>
+<li>View side-by-side metrics</li>
+<li>Identify top performers</li>
+<li>Analyze differences</li>
+</ol>
+<h3 id="agent-performance-dashboard">Agent Performance Dashboard</h3>
+<p><strong>Individual agent metrics.</strong> Drilling into an agent shows its identifier and current status, alongside two groups of figures:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Figures shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>Tasks completed, success rate, average time per task</td>
+</tr>
+<tr>
+<td>Resource usage</td>
+<td>CPU, memory, and API calls consumed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Agent Ranking:</strong></p>
+<ul>
+<li>Performance score</li>
+<li>Efficiency rating</li>
+<li>Error rate</li>
+<li>Contribution to team objectives</li>
+</ul>
+<h2 id="time-based-analysis">Time-Based Analysis</h2>
+<h3 id="historical-performance">Historical Performance</h3>
+<p><strong>Time Range Selection:</strong></p>
+<ul>
+<li>Last hour</li>
+<li>Last 24 hours</li>
+<li>Last 7 days</li>
+<li>Last 30 days</li>
+<li>Custom range</li>
+</ul>
+<p><strong>Trend analysis.</strong> For the selected range, each metric is reported as a start value, an end value, the change between them, and a trend label - so a team moving from 84% to 88% performance over seven days reads as a +4% improving trend.</p>
+<h3 id="pattern-recognition">Pattern Recognition</h3>
+<p><strong>Identify Patterns:</strong></p>
+<ul>
+<li>Daily cycles</li>
+<li>Weekly trends</li>
+<li>Seasonal variations</li>
+<li>Anomalous periods</li>
+</ul>
+<p><strong>Pattern analysis.</strong> Recurring behavior is surfaced as named patterns with the period they occur in and their deviation from average - for example a daily peak during late morning, a weekly low on Monday mornings, or a month-end workload spike.</p>
+<h2 id="objective-function-monitoring">Objective Function Monitoring</h2>
+<h3 id="score-tracking">Score Tracking</h3>
+<p>Monitor objective function performance:</p>
+<p><strong>Current scores.</strong> Each objective function is listed with its current score, its target, and the gap between them. Functions above target are flagged as exceeding rather than showing a negative gap.</p>
+<p><strong>Component breakdown.</strong> Expanding a score shows how each component contributes to it:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>The component's current measured value</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>Its share of the overall score</td>
+</tr>
+<tr>
+<td>Contribution</td>
+<td>Value x weight, i.e. the points it adds</td>
+</tr>
+</tbody>
+</table>
+<p>Contributions sum to the objective function's score, which makes it clear which component is holding a score back.</p>
+<h3 id="goal-tracking">Goal Tracking</h3>
+<p>Monitor progress toward goals:</p>
+<p><strong>Goal status.</strong> Each goal shows its target, the current value, progress as a percentage of target, and either the days remaining or an on-track indicator for longer-running goals.</p>
+<h2 id="alert-management">Alert Management</h2>
+<h3 id="active-alerts">Active Alerts</h3>
+<p>View and manage current alerts:</p>
+<p><strong>Alert dashboard.</strong> Alerts are counted by severity - critical, high, medium, and low - with the most recent listed beneath. Each entry shows the alert type, the team or agent it relates to, its severity, and how long ago it fired.</p>
+<h3 id="alert-configuration">Alert Configuration</h3>
+<p>Set up performance alerts:</p>
+<p><strong>Alert rules.</strong> Each rule is defined by five fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Identifies the rule in the alert list</td>
+</tr>
+<tr>
+<td>Condition</td>
+<td>The threshold that triggers it, such as an objective score below 70</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>How long the condition must hold before the alert fires</td>
+</tr>
+<tr>
+<td>Severity</td>
+<td>Determines routing and escalation</td>
+</tr>
+<tr>
+<td>Actions</td>
+<td>What happens when it fires</td>
+</tr>
+</tbody>
+</table>
+<p>Actions can notify a person, create an incident ticket, surface the alert on the dashboard, page an on-call engineer, disable the affected agents, or trigger a diagnostic workflow.</p>
+<h3 id="alert-response">Alert Response</h3>
+<p>Manage alert responses:</p>
+<ol>
+<li>Click on alert</li>
+<li>View details and context</li>
+<li>Take action:
+<ul>
+<li>Acknowledge</li>
+<li>Investigate</li>
+<li>Resolve</li>
+<li>Escalate</li>
+</ul>
+</li>
+<li>Add notes</li>
+<li>Close alert</li>
+</ol>
+<h2 id="reporting">Reporting</h2>
+<h3 id="standard-reports">Standard Reports</h3>
+<p>Generate performance reports:</p>
+<p><strong>Available Reports:</strong></p>
+<ul>
+<li>Daily Performance Summary</li>
+<li>Weekly Team Report</li>
+<li>Monthly Executive Dashboard</li>
+<li>Quarterly Trend Analysis</li>
+<li>Annual Performance Review</li>
+</ul>
+<p><strong>Report configuration.</strong> Configuring a standard report means choosing its type and reporting period, the teams to include, and which sections to generate - executive summary, KPI overview, team comparisons, agent performance, incidents and resolutions, and recommendations. You then pick an output format and one or more distribution channels, such as email, SharePoint, or a chat channel.</p>
+<h3 id="custom-reports">Custom Reports</h3>
+<p>Create custom reports:</p>
+<ol>
+<li>Click <strong>New Report</strong></li>
+<li>Select metrics to include</li>
+<li>Choose visualization types</li>
+<li>Set filters and grouping</li>
+<li>Define schedule</li>
+<li>Configure distribution</li>
+</ol>
+<p><strong>Custom report builder.</strong> A custom report is assembled from four choices: the data sources to draw on (team objective scores, agent performance metrics, production measures, quality indicators), the calculations to apply (weekly averages, trend analysis, comparative rankings, correlation analysis), the visualizations to render, and the layout of the detailed tables.</p>
+<h3 id="export-options">Export Options</h3>
+<p>Export performance data:</p>
+<p><strong>Export Formats:</strong></p>
+<ul>
+<li>CSV for data analysis</li>
+<li>Excel with charts</li>
+<li>PDF for reports</li>
+<li>JSON for integration</li>
+<li>Power BI dataset</li>
+</ul>
+<h2 id="analytics-tools">Analytics Tools</h2>
+<h3 id="performance-analytics">Performance Analytics</h3>
+<p>Analyze performance data:</p>
+<p><strong>Analysis Types:</strong></p>
+<ul>
+<li>Descriptive: What happened</li>
+<li>Diagnostic: Why it happened</li>
+<li>Predictive: What will happen</li>
+<li>Prescriptive: What should we do</li>
+</ul>
+<p><strong>Statistical analysis.</strong> The analytics panel reports distribution figures for the selected metric - mean, median, and standard deviation - together with a correlation matrix showing how the metrics move against one another. A strong positive correlation between efficiency and quality, or a negative one between quality and cost, points to where a trade-off is being made.</p>
+<h3 id="root-cause-analysis">Root Cause Analysis</h3>
+<p>Investigate performance issues:</p>
+<p><strong>Investigation Tools:</strong></p>
+<ol>
+<li>Drill down into metrics</li>
+<li>View timeline of events</li>
+<li>Analyze dependencies</li>
+<li>Check system logs</li>
+<li>Review agent decisions</li>
+</ol>
+<p><strong>Root cause analysis.</strong> The RCA view walks an issue through three stages. It records the investigation steps taken and what each returned - system resources, agent logs, workload, and dependencies. It then separates findings into a primary cause, secondary cause, and contributing factors. Finally it lists the corrective actions arising, each of which can be tracked through to implementation.</p>
+<h3 id="predictive-analytics">Predictive Analytics</h3>
+<p>Forecast future performance:</p>
+<p><strong>Prediction models.</strong> Forecasts are produced over three horizons. The next hour and next day give an expected load, a predicted performance figure, and a confidence level or bottleneck risk. The next week gives a trend direction and the risk factors behind it, such as scheduled maintenance or seasonal demand.</p>
+<h2 id="optimization-recommendations">Optimization Recommendations</h2>
+<h3 id="system-recommendations">System Recommendations</h3>
+<p>AI-generated optimization suggestions:</p>
+<p><strong>Optimization suggestions.</strong> Each recommendation carries a priority, a type (configuration, workload, or schedule), the suggested change, the improvement expected from it, and an assessment of the risk in applying it. Sorting by priority against risk shows which changes are worth making first.</p>
+<h3 id="implementation-tracking">Implementation Tracking</h3>
+<p>Track optimization implementation:</p>
+<p>Implemented changes are recorded with the date applied, what changed, the measured result, and whether the change succeeded. Changes in progress carry an expected improvement and their current testing status; planned changes carry a scheduled date. This turns the recommendations above into an auditable record of what was tried and what it achieved.</p>
+<h2 id="mobile-monitoring">Mobile Monitoring</h2>
+<h3 id="mobile-dashboard">Mobile Dashboard</h3>
+<p>Access performance on mobile devices:</p>
+<p><strong>Mobile Features:</strong></p>
+<ul>
+<li>Responsive dashboards</li>
+<li>Push notifications</li>
+<li>Quick actions</li>
+<li>Simplified views</li>
+<li>Offline capability</li>
+</ul>
+<p><strong>Mobile alerts.</strong> Mobile notification behavior is controlled by two settings - whether to receive critical alerts only, and whether push notifications are enabled. Alerts can be acknowledged, opened for detail, escalated, or snoozed directly from the notification.</p>
+<h2 id="integration">Integration</h2>
+<h3 id="external-monitoring">External Monitoring</h3>
+<p>Integrate with monitoring platforms:</p>
+<p><strong>Integrations.</strong> MAGS exposes performance data to external monitoring platforms in three ways:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Method</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grafana</td>
+<td>Direct datasource over Prometheus protocol</td>
+<td>All metrics</td>
+</tr>
+<tr>
+<td>Datadog</td>
+<td>Real-time API push</td>
+<td>Selected KPIs</td>
+</tr>
+<tr>
+<td>Power BI</td>
+<td>Scheduled dataset refresh</td>
+<td>Aggregated metrics</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-access">API Access</h3>
+<p>Programmatic access to metrics:</p>
+<p><strong>Performance API.</strong> Metrics are available over REST for request-response access:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/performance/teams</code></td>
+<td>Team-level performance scores</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/performance/agents</code></td>
+<td>Agent-level performance scores</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/metrics/realtime</code></td>
+<td>Current values for all tracked metrics</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/analytics/trends</code></td>
+<td>Historical trend data</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/reports/generate</code></td>
+<td>Generates a report and returns its location</td>
+</tr>
+</tbody>
+</table>
+<p>For continuous updates rather than polling, a WebSocket endpoint at <code>/metrics</code> streams real-time performance data, alert notifications, and status updates. Both the REST and WebSocket endpoints are served from your own MAGS host.</p>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="monitoring-strategy">Monitoring Strategy</h3>
+<ol>
+<li><strong>Define KPIs</strong>: Clear performance indicators</li>
+<li><strong>Set Baselines</strong>: Establish normal performance</li>
+<li><strong>Configure Alerts</strong>: Meaningful thresholds</li>
+<li><strong>Regular Reviews</strong>: Weekly performance reviews</li>
+<li><strong>Continuous Improvement</strong>: Act on insights</li>
+</ol>
+<h3 id="dashboard-design">Dashboard Design</h3>
+<ol>
+<li><strong>Clear Hierarchy</strong>: Most important metrics first</li>
+<li><strong>Visual Clarity</strong>: Appropriate chart types</li>
+<li><strong>Real-time Updates</strong>: Live data where needed</li>
+<li><strong>Historical Context</strong>: Trends and comparisons</li>
+<li><strong>Actionable Insights</strong>: Clear next steps</li>
+</ol>
+<h3 id="alert-management-1">Alert Management</h3>
+<ol>
+<li><strong>Avoid Alert Fatigue</strong>: Meaningful alerts only</li>
+<li><strong>Clear Escalation</strong>: Defined response paths</li>
+<li><strong>Root Cause Focus</strong>: Not just symptoms</li>
+<li><strong>Documentation</strong>: Record resolutions</li>
+<li><strong>Continuous Tuning</strong>: Adjust thresholds</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="missing-data">Missing Data</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Data collection services</li>
+<li>Agent connectivity</li>
+<li>Measure calculations</li>
+<li>Database connections</li>
+<li>Time synchronization</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Restart collectors</li>
+<li>Verify agent status</li>
+<li>Recalculate measures</li>
+<li>Check connections</li>
+<li>Sync time</li>
+</ul>
+<h3 id="incorrect-metrics">Incorrect Metrics</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Formula accuracy</li>
+<li>Data quality</li>
+<li>Aggregation methods</li>
+<li>Time zones</li>
+<li>Cache validity</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Validate formulas</li>
+<li>Clean data</li>
+<li>Review aggregation</li>
+<li>Adjust time zones</li>
+<li>Clear cache</li>
+</ul>
+<h3 id="performance-issues">Performance Issues</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Dashboard complexity</li>
+<li>Query efficiency</li>
+<li>Data volume</li>
+<li>Refresh rates</li>
+<li>Browser resources</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Simplify dashboards</li>
+<li>Optimize queries</li>
+<li>Implement sampling</li>
+<li>Adjust refresh rates</li>
+<li>Use pagination</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><a href="configure-objective-functions.html">Configure Objective Functions</a> - Define what to monitor</li>
+<li><a href="manage-measures.html">Manage Measures</a> - Set up metrics to track</li>
+<li><a href="manage-teams.html">Manage Teams</a> - Configure teams for monitoring</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Manage MAGS Agents | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Manage MAGS Agents | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/how-tos/ai-mags/manage-agents.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="manage-mags-agents">Manage MAGS Agents</h1>
+
+<p>This guide explains how to create, configure, and manage individual AI agents in MAGS.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Access to the MAGS application</li>
+<li>Understanding of <a href="../../concepts/ai-mags/agents.html">agent concepts</a></li>
+<li>At least one team created (agents must belong to teams)</li>
+</ul>
+<h2 id="accessing-agent-management">Accessing Agent Management</h2>
+<ol>
+<li>Open the <strong>MAGS</strong> application</li>
+<li>Navigate to <strong>Agents</strong> from the main menu</li>
+<li>The Agents page displays with:
+<ul>
+<li>Agent list (left panel)</li>
+<li>Agent configuration (center panel)</li>
+<li>Agent status (right panel)</li>
+</ul>
+</li>
+</ol>
+<h2 id="creating-a-new-agent">Creating a New Agent</h2>
+<h3 id="step-1-start-agent-creation">Step 1: Start Agent Creation</h3>
+<ol>
+<li>Click <strong>New Agent</strong> in the top-left corner</li>
+<li>Select creation method:
+<ul>
+<li><strong>From Profile</strong>: Use existing agent profile</li>
+<li><strong>Custom</strong>: Create from scratch</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-2-select-or-create-profile">Step 2: Select or Create Profile</h3>
+<p><strong>From Profile:</strong></p>
+<ol>
+<li>Choose from available profiles:
+<ul>
+<li>Data Analyst</li>
+<li>System Monitor</li>
+<li>Customer Service</li>
+<li>Process Coordinator</li>
+</ul>
+</li>
+<li>Profile settings auto-populate</li>
+</ol>
+<p><strong>Custom Creation:</strong></p>
+<ol>
+<li>Define agent type:
+<ul>
+<li><strong>Content</strong>: Content generation and curation agent</li>
+<li><strong>Decision</strong>: Core cognitive agent running the full ORPA cycle</li>
+<li><strong>Assistant</strong>: Conversational, user-facing agent</li>
+</ul>
+</li>
+<li>For a <strong>Decision</strong> agent, choose a cognitive role subtype:
+<ul>
+<li><strong>Expert</strong>: Observes and interprets its own domain</li>
+<li><strong>Orchestrator</strong>: Synthesizes Expert inputs, proposes and executes actions (requires Guardian approval)</li>
+<li><strong>Guardian</strong>: Independently enforces rules, constraints, and safety boundaries</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-3-configure-basic-information">Step 3: Configure Basic Information</h3>
+<p>Fill in required fields:</p>
+<ul>
+<li><p><strong>Agent ID</strong>: Auto-generated or custom</p>
+<pre><code>Example: &quot;AGENT-PROD-MONITOR-001&quot;
+</code></pre>
+</li>
+<li><p><strong>Name</strong>: Descriptive agent name</p>
+<pre><code>Example: &quot;Production Line Monitor&quot;
+</code></pre>
+</li>
+<li><p><strong>Description</strong>: Agent purpose and responsibilities</p>
+<pre><code>Example: &quot;Monitors production line metrics, detects anomalies, 
+and triggers alerts for operational issues&quot;
+</code></pre>
+</li>
+</ul>
+<h3 id="step-4-assign-to-team">Step 4: Assign to Team</h3>
+<ol>
+<li>Click <strong>Team Assignment</strong> dropdown</li>
+<li>Select target team</li>
+<li>Or create new team:
+<ul>
+<li>Click <strong>+</strong> next to dropdown</li>
+<li>Enter team details</li>
+<li>Save and select</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-5-configure-agent-type-settings">Step 5: Configure Agent Type Settings</h3>
+<p><strong>For Content Agents:</strong></p>
+<ul>
+<li>Content processor type:
+<ul>
+<li>Document Processor</li>
+<li>Report Generator</li>
+<li>Data Transformer</li>
+</ul>
+</li>
+<li>Input/output formats</li>
+<li>Processing rules</li>
+</ul>
+<p><strong>For Decision Agents:</strong></p>
+<ul>
+<li>Cognitive role subtype: Expert / Orchestrator / Guardian</li>
+<li>Decision authority level</li>
+<li>Approval requirements (Orchestrators require Guardian approval before executing)</li>
+<li>Decision logging</li>
+</ul>
+<p><strong>For Assistant Agents:</strong></p>
+<ul>
+<li>Interaction channels: Chat/Email/API</li>
+<li>Response time SLA</li>
+<li>Escalation rules</li>
+</ul>
+<h3 id="step-6-define-prompts">Step 6: Define Prompts</h3>
+<p><strong>Task Prompt</strong> (Required):</p>
+<pre><code>You are responsible for {specific_task}. Your objectives are:
+- {objective_1}
+- {objective_2}
+- {objective_3}
+
+Focus on {key_metrics} and maintain {quality_standards}.
+Use available tools to {expected_actions}.
+</code></pre>
+<p><strong>User Prompt</strong> (For Assistant agents):</p>
+<pre><code>I help with {service_area}. I can:
+- {capability_1}
+- {capability_2}
+- {capability_3}
+
+How can I assist you today?
+</code></pre>
+<h3 id="step-7-assign-tools">Step 7: Assign Tools</h3>
+<p>Select tools the agent can use:</p>
+<p><strong>Data Tools:</strong></p>
+<ul>
+<li>[ ] Database Query Tool</li>
+<li>[ ] File Reader</li>
+<li>[ ] API Connector</li>
+<li>[ ] Web Scraper</li>
+</ul>
+<p><strong>Analysis Tools:</strong></p>
+<ul>
+<li>[ ] Statistical Calculator</li>
+<li>[ ] ML Model Interface</li>
+<li>[ ] Pattern Detector</li>
+<li>[ ] Anomaly Detector</li>
+</ul>
+<p><strong>Communication Tools:</strong></p>
+<ul>
+<li>[ ] Email Sender</li>
+<li>[ ] Notification Service</li>
+<li>[ ] Report Generator</li>
+<li>[ ] Dashboard Publisher</li>
+</ul>
+<p><strong>Action Tools:</strong></p>
+<ul>
+<li>[ ] Workflow Trigger</li>
+<li>[ ] System Commander</li>
+<li>[ ] Process Executor</li>
+<li>[ ] Integration Bridge</li>
+</ul>
+<h3 id="step-8-assign-actions">Step 8: Assign Actions</h3>
+<p>Select actions the agent can perform:</p>
+<p><strong>Analysis Actions:</strong></p>
+<ul>
+<li>[ ] analyze_data</li>
+<li>[ ] detect_anomalies</li>
+<li>[ ] calculate_metrics</li>
+<li>[ ] predict_outcomes</li>
+</ul>
+<p><strong>Communication Actions:</strong></p>
+<ul>
+<li>[ ] send_notification</li>
+<li>[ ] generate_report</li>
+<li>[ ] create_ticket</li>
+<li>[ ] update_dashboard</li>
+</ul>
+<p><strong>System Actions:</strong></p>
+<ul>
+<li>[ ] trigger_workflow</li>
+<li>[ ] execute_process</li>
+<li>[ ] update_system</li>
+<li>[ ] modify_configuration</li>
+</ul>
+<h3 id="step-9-set-constraints">Step 9: Set Constraints</h3>
+<p>Define operational boundaries:</p>
+<p><strong>Resource Limits:</strong></p>
+<ul>
+<li>Max processing time: 5 minutes</li>
+<li>Max memory usage: 2GB</li>
+<li>Max concurrent tasks: 3</li>
+<li>API call limits: 1000/hour</li>
+</ul>
+<p><strong>Data Access:</strong></p>
+<ul>
+<li>Allowed databases</li>
+<li>Data classification levels</li>
+<li>Time range restrictions</li>
+<li>Geographic restrictions</li>
+</ul>
+<p><strong>Operational Constraints:</strong></p>
+<ul>
+<li>No production changes</li>
+<li>Require approval for critical actions</li>
+<li>Audit all activities</li>
+<li>Compliance requirements</li>
+</ul>
+<h3 id="step-10-configure-memory">Step 10: Configure Memory</h3>
+<p>Set memory and learning parameters:</p>
+<p><strong>Memory Settings:</strong></p>
+<ul>
+<li>Memory type: Short-term/Long-term/Both</li>
+<li>Retention period: 7 days/30 days/Permanent</li>
+<li>Memory capacity: 100MB/1GB/Unlimited</li>
+</ul>
+<p><strong>Learning Configuration:</strong></p>
+<ul>
+<li>Learning mode: Disabled/Supervised/Continuous</li>
+<li>Feedback incorporation</li>
+<li>Performance optimization</li>
+<li>Pattern recognition</li>
+</ul>
+<h3 id="step-11-save-agent">Step 11: Save Agent</h3>
+<ol>
+<li>Review all configurations</li>
+<li>Click <strong>Save Agent</strong></li>
+<li>Confirm successful creation</li>
+</ol>
+<h2 id="managing-existing-agents">Managing Existing Agents</h2>
+<h3 id="viewing-agent-details">Viewing Agent Details</h3>
+<ol>
+<li>Select agent from list</li>
+<li>View tabs:
+<ul>
+<li><strong>Overview</strong>: Basic information and status</li>
+<li><strong>Configuration</strong>: Settings and parameters</li>
+<li><strong>Tools &amp; Actions</strong>: Assigned capabilities</li>
+<li><strong>Performance</strong>: Metrics and KPIs</li>
+<li><strong>Activity Log</strong>: Recent operations</li>
+<li><strong>Memory</strong>: Stored knowledge</li>
+</ul>
+</li>
+</ol>
+<h3 id="editing-an-agent">Editing an Agent</h3>
+<ol>
+<li>Select agent</li>
+<li>Click <strong>Edit</strong> button</li>
+<li>Modify configurations</li>
+<li>Click <strong>Save Changes</strong></li>
+</ol>
+<h3 id="cloning-an-agent">Cloning an Agent</h3>
+<ol>
+<li>Select agent to clone</li>
+<li>Click <strong>Clone</strong> button</li>
+<li>Modify:
+<ul>
+<li>Agent ID (must be unique)</li>
+<li>Name</li>
+<li>Team assignment</li>
+<li>Specific settings</li>
+</ul>
+</li>
+<li>Save cloned agent</li>
+</ol>
+<h3 id="agent-status-management">Agent Status Management</h3>
+<p><strong>Activating an Agent:</strong></p>
+<ol>
+<li>Select inactive agent</li>
+<li>Click <strong>Activate</strong> button</li>
+<li>Confirm activation</li>
+<li>Agent begins operation</li>
+</ol>
+<p><strong>Deactivating an Agent:</strong></p>
+<ol>
+<li>Select active agent</li>
+<li>Click <strong>Deactivate</strong> button</li>
+<li>Choose deactivation type:
+<ul>
+<li>Immediate: Stops all operations</li>
+<li>Graceful: Completes current tasks</li>
+</ul>
+</li>
+<li>Confirm deactivation</li>
+</ol>
+<p><strong>Pausing an Agent:</strong></p>
+<ol>
+<li>Click <strong>Pause</strong> button</li>
+<li>Set pause duration or indefinite</li>
+<li>Agent suspends operations</li>
+<li>Click <strong>Resume</strong> to restart</li>
+</ol>
+<h2 id="agent-monitoring">Agent Monitoring</h2>
+<h3 id="real-time-monitoring">Real-time Monitoring</h3>
+<p>View current agent activity:</p>
+<ul>
+<li>Current task</li>
+<li>Processing status</li>
+<li>Resource usage</li>
+<li>Recent actions</li>
+<li>Communication logs</li>
+</ul>
+<h3 id="performance-metrics">Performance Metrics</h3>
+<p>Track agent effectiveness:</p>
+<ul>
+<li>Task completion rate</li>
+<li>Average processing time</li>
+<li>Error rate</li>
+<li>Resource efficiency</li>
+<li>User satisfaction (for Assistant agents)</li>
+</ul>
+<h3 id="health-checks">Health Checks</h3>
+<p>Monitor agent health:</p>
+<ul>
+<li>System connectivity</li>
+<li>Tool availability</li>
+<li>Memory status</li>
+<li>Error frequency</li>
+<li>Response times</li>
+</ul>
+<h2 id="agent-groups">Agent Groups</h2>
+<h3 id="creating-agent-groups">Creating Agent Groups</h3>
+<ol>
+<li>Click <strong>Groups</strong> tab</li>
+<li>Click <strong>New Group</strong></li>
+<li>Define group:
+<ul>
+<li>Name</li>
+<li>Purpose</li>
+<li>Coordination rules</li>
+</ul>
+</li>
+<li>Add agents to group</li>
+<li>Set group leader (optional)</li>
+</ol>
+<h3 id="group-coordination">Group Coordination</h3>
+<p>Configure how agents work together:</p>
+<ul>
+<li>Task distribution</li>
+<li>Load balancing</li>
+<li>Communication protocols</li>
+<li>Conflict resolution</li>
+<li>Result aggregation</li>
+</ul>
+<h2 id="testing-agents">Testing Agents</h2>
+<h3 id="test-execution">Test Execution</h3>
+<ol>
+<li>Select agent</li>
+<li>Click <strong>Test</strong> button</li>
+<li>Choose test type:
+<ul>
+<li>Unit test: Individual capabilities</li>
+<li>Integration test: Team coordination</li>
+<li>Load test: Performance limits</li>
+<li>Scenario test: Real-world situations</li>
+</ul>
+</li>
+</ol>
+<h3 id="test-configuration">Test Configuration</h3>
+<p>Set test parameters:</p>
+<ul>
+<li>Test data</li>
+<li>Expected outcomes</li>
+<li>Success criteria</li>
+<li>Time limits</li>
+<li>Resource constraints</li>
+</ul>
+<h3 id="reviewing-results">Reviewing Results</h3>
+<p>Analyze test outcomes:</p>
+<ul>
+<li>Success/failure status</li>
+<li>Performance metrics</li>
+<li>Error logs</li>
+<li>Resource usage</li>
+<li>Recommendations</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="agent-not-starting">Agent Not Starting</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Agent activation status</li>
+<li>Team assignment</li>
+<li>Required tools availability</li>
+<li>Profile compatibility</li>
+<li>System resources</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Verify all required configurations</li>
+<li>Check tool permissions</li>
+<li>Review team status</li>
+<li>Restart agent service</li>
+</ul>
+<h3 id="poor-performance">Poor Performance</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Resource allocation</li>
+<li>Tool response times</li>
+<li>Prompt clarity</li>
+<li>Action complexity</li>
+<li>Memory usage</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Increase resource limits</li>
+<li>Optimize tool configurations</li>
+<li>Simplify prompts</li>
+<li>Break complex actions</li>
+<li>Clear memory cache</li>
+</ul>
+<h3 id="communication-issues">Communication Issues</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Network connectivity</li>
+<li>API endpoints</li>
+<li>Authentication tokens</li>
+<li>Message formats</li>
+<li>Protocol settings</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Test connections</li>
+<li>Update credentials</li>
+<li>Validate formats</li>
+<li>Review protocols</li>
+<li>Check firewall rules</li>
+</ul>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="agent-design">Agent Design</h3>
+<ol>
+<li><strong>Single Responsibility</strong>: Each agent should have one clear purpose</li>
+<li><strong>Clear Prompts</strong>: Write specific, unambiguous instructions</li>
+<li><strong>Appropriate Tools</strong>: Only assign necessary tools</li>
+<li><strong>Resource Efficiency</strong>: Set realistic resource limits</li>
+<li><strong>Error Handling</strong>: Define clear error responses</li>
+</ol>
+<h3 id="configuration-management">Configuration Management</h3>
+<ol>
+<li><strong>Use Profiles</strong>: Leverage profiles for consistency</li>
+<li><strong>Version Control</strong>: Track configuration changes</li>
+<li><strong>Documentation</strong>: Document agent purposes and dependencies</li>
+<li><strong>Testing</strong>: Thoroughly test before deployment</li>
+<li><strong>Monitoring</strong>: Set up appropriate alerts</li>
+</ol>
+<h3 id="performance-optimization">Performance Optimization</h3>
+<ol>
+<li><strong>Regular Reviews</strong>: Assess agent performance weekly</li>
+<li><strong>Prompt Refinement</strong>: Iterate based on results</li>
+<li><strong>Tool Optimization</strong>: Remove unused tools</li>
+<li><strong>Memory Management</strong>: Clear unnecessary memory</li>
+<li><strong>Load Distribution</strong>: Balance work across agents</li>
+</ol>
+<h2 id="integration-with-teams">Integration with Teams</h2>
+<h3 id="team-assignment">Team Assignment</h3>
+<p>Agents must belong to a team:</p>
+<ol>
+<li>Shared objectives</li>
+<li>Coordinated actions</li>
+<li>Common resources</li>
+<li>Unified reporting</li>
+</ol>
+<h3 id="role-within-team">Role Within Team</h3>
+<p>Define agent's role:</p>
+<ul>
+<li>Leader: Coordinates other agents</li>
+<li>Specialist: Focused expertise</li>
+<li>Support: Assists other agents</li>
+<li>Monitor: Observes and reports</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><a href="manage-teams.html">Manage Teams</a> - Configure teams for agents</li>
+<li><a href="manage-agent-profiles.html">Manage Agent Profiles</a> - Create reusable templates</li>
+<li><a href="configure-objective-functions.html">Configure Objective Functions</a> - Set performance metrics</li>
+<li><a href="../../concepts/ai-mags/agents.html">Agent Concepts</a> - Understand agent architecture</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

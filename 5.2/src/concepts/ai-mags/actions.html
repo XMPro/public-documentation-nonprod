@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Actions | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Actions | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/concepts/ai-mags/actions.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="actions">Actions</h1>
+
+<p>Actions in MAGS are specific, executable operations that agents can perform to achieve their objectives. They represent the fundamental capabilities that enable agents to interact with systems, process data, and deliver outcomes.</p>
+<h2 id="action-structure">Action Structure</h2>
+<p>An action is a declaration of something an agent can do and of everything the platform needs to know before letting it happen. Its identity and description say what it is. Its parameters declare the inputs it accepts and their types, so a call can be checked before it runs. Its operation is the work itself, and its prerequisites are the conditions that must hold first. Its declared impact names the measures the action is expected to move, which is what allows an agent to choose between candidate actions on the basis of its objective function. Its return values define what the caller gets back, in success and in failure.</p>
+<h2 id="action-components">Action Components</h2>
+<h3 id="parameters">Parameters</h3>
+<p>Each parameter an action accepts is declared with a name, a type, whether it is required, and a description. Optional parameters carry a <strong>default value</strong>, and parameters with a fixed set of choices carry <strong>allowed values</strong>, which the editor presents as a picker rather than free text.</p>
+<h3 id="parameter-types">Parameter Types</h3>
+<p>Parameters are typed so values can be validated before the action runs rather than failing inside it. The structured types matter most: an object or array parameter carries a schema, which is what lets a chained action be checked before the chain executes.</p>
+<ul>
+<li><strong>String</strong>: Text values</li>
+<li><strong>Number</strong>: Numeric values (integer or decimal)</li>
+<li><strong>Boolean</strong>: True/false flags</li>
+<li><strong>DateTime</strong>: Date and time values</li>
+<li><strong>Object</strong>: Complex structured data</li>
+<li><strong>Array</strong>: Lists of values</li>
+</ul>
+<h3 id="operations">Operations</h3>
+<p>The operation is the sequence the action performs: connect to the data source, retrieve data for the requested range, apply the analysis, compare against thresholds, and return the result. Each action declares one operation, named in the <strong>Operation Name</strong> field.</p>
+<h3 id="prerequisites">Prerequisites</h3>
+<p>Prerequisites are conditions declared on the action definition and evaluated before the operation runs. They fall into three kinds: system prerequisites covering the services, database connections, and APIs the action depends on; data prerequisites covering whether the required fields are present and whether there is enough data of sufficient quality to work with; and permission prerequisites covering whether the invoking agent is authorized and whether the resources it needs are available.</p>
+<p>Prerequisites are checked at the validation stage of execution, before authorization and before any resource is prepared, so an action whose prerequisites are unmet fails without side effects. This is the distinction that matters in practice: a failed prerequisite means the action never started, where a failure during execution may have left work partly done.</p>
+<h2 id="action-categories">Action Categories</h2>
+<p>Categories group related actions for browsing and assignment. The operation names below are illustrative of each category rather than a fixed catalogue; the actions available in a deployment are those registered in it.</p>
+<h3 id="data-operations">Data Operations</h3>
+<p>Actions that read, reshape, and reduce data without changing the systems it came from. Typical operations retrieve records from a database, convert between formats, combine multiple data points into an aggregate, and apply selection criteria.</p>
+<h3 id="system-operations">System Operations</h3>
+<p>Actions that change the state of a system rather than reading from it. Typical operations modify configuration, restart components, apply updates, and create backups. These are the actions most likely to carry approval requirements and reversibility constraints, because their effects persist outside MAGS.</p>
+<h3 id="communication-operations">Communication Operations</h3>
+<p>Actions whose output is a message to a person or another system. Typical operations send email, post to a messaging platform, raise a support ticket, and trigger an alert. Their prerequisites are usually about recipients and channels rather than data volume.</p>
+<h3 id="analysis-operations">Analysis Operations</h3>
+<p>Actions that produce an interpretation rather than a fact. Typical operations identify patterns in a trend, forecast a future state, detect anomalies, and compute KPIs. Because their output is inferred, these actions usually declare an indirect impact rather than a direct one.</p>
+<h3 id="workflow-operations">Workflow Operations</h3>
+<p>Actions that coordinate other work. Typical operations initiate a process flow, process an approval, escalate an issue, and schedule a future task. These are the actions that make chaining possible, since their effect is to determine what runs next.</p>
+<h2 id="action-configuration">Action Configuration</h2>
+<h3 id="basic-properties">Basic Properties</h3>
+<p>A complete action definition combines identity, inputs, and effect:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Action Id</td>
+<td>Stable identifier referenced by agents and workflows</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>Display name in the action list</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>Groups related actions</td>
+</tr>
+<tr>
+<td>Area</td>
+<td>The operational area the action applies to</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>What the action does</td>
+</tr>
+<tr>
+<td>Condition</td>
+<td>When the action is eligible to run</td>
+</tr>
+<tr>
+<td>Operation</td>
+<td>The work it performs</td>
+</tr>
+<tr>
+<td>Impact</td>
+<td>The measures it is expected to move</td>
+</tr>
+<tr>
+<td>Active</td>
+<td>Whether agents may select it</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parameter-definition">Parameter Definition</h3>
+<p>Structured parameters declare a schema rather than a scalar type. The schema names the fields the object must contain and their types, so the value can be validated before the action runs rather than failing partway through.</p>
+<h3 id="validation-rules">Validation Rules</h3>
+<p>Validation rules run before the operation. Each pairs a condition with the message shown when it fails, such as an array that must not be empty or a timestamp that must not be in the future. Failing validation stops the action without side effects, which matters for actions that write.</p>
+<h2 id="impact-on-measures">Impact on Measures</h2>
+<h3 id="direct-impact">Direct Impact</h3>
+<p><strong>Impact</strong> declares which measure the action is expected to move, in which direction, and by roughly how much. Agents use this to choose between candidate actions: the declared impact is what connects an available action to the objective function it would improve.</p>
+<h3 id="indirect-impact">Indirect Impact</h3>
+<p>Actions affecting several measures declare a primary measure and any secondary ones. Where the effect propagates, such as improving utilization also shifting throughput and quality, the action is marked as cascading, so the agent accounts for downstream movement rather than the primary measure alone.</p>
+<h2 id="return-values">Return Values</h2>
+<h3 id="success-response">Success Response</h3>
+<pre><code class="lang-json">{
+  &quot;status&quot;: &quot;success&quot;,
+  &quot;action_id&quot;: &quot;ANALYZE-PROD-DATA-001&quot;,
+  &quot;execution_time&quot;: &quot;2.3s&quot;,
+  &quot;result&quot;: {
+    &quot;efficiency&quot;: 0.92,
+    &quot;quality&quot;: 0.98,
+    &quot;recommendations&quot;: [
+      &quot;Optimize line 3 scheduling&quot;,
+      &quot;Increase buffer capacity&quot;
+    ]
+  }
+}
+</code></pre>
+<h3 id="error-response">Error Response</h3>
+<pre><code class="lang-json">{
+  &quot;status&quot;: &quot;error&quot;,
+  &quot;action_id&quot;: &quot;ANALYZE-PROD-DATA-001&quot;,
+  &quot;error_code&quot;: &quot;DATA_INSUFFICIENT&quot;,
+  &quot;message&quot;: &quot;Insufficient data for analysis&quot;,
+  &quot;details&quot;: {
+    &quot;required&quot;: 100,
+    &quot;received&quot;: 47
+  }
+}
+</code></pre>
+<h2 id="action-execution">Action Execution</h2>
+<h3 id="execution-flow">Execution Flow</h3>
+<p>Every action passes through the same sequence, and the order is deliberate: everything that can reject the call cheaply happens before any side effect occurs.</p>
+<ol>
+<li><strong>Validation</strong>: Check prerequisites and parameters</li>
+<li><strong>Authorization</strong>: Verify permissions</li>
+<li><strong>Preparation</strong>: Set up resources</li>
+<li><strong>Execution</strong>: Perform operations</li>
+<li><strong>Verification</strong>: Validate results</li>
+<li><strong>Cleanup</strong>: Release resources</li>
+<li><strong>Return</strong>: Provide results</li>
+</ol>
+<h3 id="execution-context">Execution Context</h3>
+<p>Every execution is recorded with the context it ran in: the agent and team that invoked it, the timestamp, and the priority it ran at. This is what makes an action trace auditable after the fact, showing which agent chose this action, when, and under what priority.</p>
+<h2 id="action-chaining">Action Chaining</h2>
+<h3 id="sequential-execution">Sequential Execution</h3>
+<p><strong>Sequential.</strong> Actions run in order, each starting when the previous completes. Use this where each step depends on the output of the one before, such as retrieve, validate, analyze, report.</p>
+<h3 id="conditional-execution">Conditional Execution</h3>
+<p><strong>Conditional.</strong> Each step declares where control goes on success, on failure, and on a threshold being crossed. This lets a workflow branch to error handling or escalation without an agent having to re-plan mid-execution.</p>
+<h3 id="parallel-execution">Parallel Execution</h3>
+<p><strong>Parallel.</strong> Independent actions run concurrently and the workflow continues once all have returned. Use this where the actions share no data dependency, such as checking efficiency, quality, and resource use at the same time rather than in series.</p>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="agents.html">Agents</a> - Entities that perform actions</li>
+<li><a href="tools.html">Tools</a> - Utilities that support actions</li>
+<li><a href="measures.html">Measures</a> - KPIs affected by actions</li>
+<li><a href="../../how-tos/ai-mags/manage-actions.html">Managing Actions</a> - Practical action management guide</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -3418,6 +3418,116 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "src/concepts/ai-mags/actions.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/concepts/ai-mags/actions.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/concepts/ai-mags/agents.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/concepts/ai-mags/agents.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/concepts/ai-mags/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/concepts/ai-mags/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/concepts/ai-mags/llm-providers.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/concepts/ai-mags/llm-providers.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/concepts/ai-mags/measures.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/concepts/ai-mags/measures.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/concepts/ai-mags/objective-functions.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/concepts/ai-mags/objective-functions.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/concepts/ai-mags/policy-constraints.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/concepts/ai-mags/policy-constraints.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/concepts/ai-mags/profiles.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/concepts/ai-mags/profiles.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/concepts/ai-mags/rag.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/concepts/ai-mags/rag.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/concepts/ai-mags/teams.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/concepts/ai-mags/teams.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/concepts/ai-mags/tools.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/concepts/ai-mags/tools.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "src/concepts/application/app-files.md",
       "output": {
         ".html": {
@@ -4962,6 +5072,146 @@
       "output": {
         ".html": {
           "relative_path": "src/how-tos/agents/packaging-agents.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/how-tos/ai-mags/configure-objective-functions.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/how-tos/ai-mags/configure-objective-functions.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/how-tos/ai-mags/configure-rag.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/how-tos/ai-mags/configure-rag.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/how-tos/ai-mags/configure-system-options.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/how-tos/ai-mags/configure-system-options.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/how-tos/ai-mags/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/how-tos/ai-mags/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/how-tos/ai-mags/manage-actions.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/how-tos/ai-mags/manage-actions.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/how-tos/ai-mags/manage-agent-profiles.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/how-tos/ai-mags/manage-agent-profiles.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/how-tos/ai-mags/manage-agents.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/how-tos/ai-mags/manage-agents.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/how-tos/ai-mags/manage-measures.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/how-tos/ai-mags/manage-measures.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/how-tos/ai-mags/manage-policy-constraints.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/how-tos/ai-mags/manage-policy-constraints.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/how-tos/ai-mags/manage-teams.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/how-tos/ai-mags/manage-teams.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/how-tos/ai-mags/manage-tools.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/how-tos/ai-mags/manage-tools.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/how-tos/ai-mags/monitor-team-performance.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/how-tos/ai-mags/monitor-team-performance.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/how-tos/ai-mags/use-ai-assistant.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/how-tos/ai-mags/use-ai-assistant.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/how-tos/ai-mags/use-wizards.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/how-tos/ai-mags/use-wizards.html"
         }
       },
       "version": ""

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Configure Objective Functions | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Configure Objective Functions | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/how-tos/ai-mags/configure-objective-functions.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="configure-objective-functions">Configure Objective Functions</h1>
+
+<p>This guide explains how to create and configure objective functions - mathematical formulas that measure and optimize team and agent performance in MAGS.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Access to the MAGS application</li>
+<li>Understanding of <a href="../../concepts/ai-mags/objective-functions.html">objective function concepts</a></li>
+<li>Existing measures configured</li>
+<li>At least one team created</li>
+</ul>
+<h2 id="understanding-objective-functions">Understanding Objective Functions</h2>
+<p>Objective functions combine multiple measures into a single performance score, enabling:</p>
+<ul>
+<li>Performance optimization</li>
+<li>Multi-criteria decision making</li>
+<li>Balanced scorecards</li>
+<li>Trade-off analysis</li>
+</ul>
+<h2 id="accessing-objective-function-configuration">Accessing Objective Function Configuration</h2>
+<ol>
+<li>Open the <strong>MAGS</strong> application</li>
+<li>Navigate to a team or agent</li>
+<li>Click <strong>Objective Functions</strong> tab</li>
+<li>The configuration panel displays:
+<ul>
+<li>Function list (left)</li>
+<li>Formula editor (center)</li>
+<li>Preview and testing (right)</li>
+</ul>
+</li>
+</ol>
+<h2 id="creating-an-objective-function">Creating an Objective Function</h2>
+<h3 id="step-1-start-creation">Step 1: Start Creation</h3>
+<ol>
+<li>Click <strong>Add Objective Function</strong></li>
+<li>Select function type:
+<ul>
+<li><strong>Team Objective</strong>: Applies to entire team</li>
+<li><strong>Agent Objective</strong>: Applies to specific agent</li>
+<li><strong>Business Objective</strong>: Business-focused metrics</li>
+<li><strong>Technical Objective</strong>: Technical performance metrics</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-2-define-basic-information">Step 2: Define Basic Information</h3>
+<p>Enter function details:</p>
+<ul>
+<li><p><strong>Name</strong>: Descriptive function name</p>
+<pre><code>Example: &quot;Production Optimization Score&quot;
+</code></pre>
+</li>
+<li><p><strong>Description</strong>: What the function measures</p>
+<pre><code>Example: &quot;Balances efficiency, quality, and cost to optimize 
+overall production performance&quot;
+</code></pre>
+</li>
+<li><p><strong>Objective Type</strong>:</p>
+<ul>
+<li><strong>Minimize</strong>: Lower values are better (e.g., cost, waste)</li>
+<li><strong>Maximize</strong>: Higher values are better (e.g., efficiency, revenue)</li>
+<li><strong>Target</strong>: Aim for specific value (e.g., maintain 95%)</li>
+</ul>
+</li>
+</ul>
+<h3 id="step-3-build-the-formula">Step 3: Build the Formula</h3>
+<p>Create the mathematical formula:</p>
+<p><strong>Simple Formula Example:</strong></p>
+<pre><code>Score = 0.4 × Efficiency + 0.3 × Quality + 0.3 × Availability
+</code></pre>
+<p><strong>Complex Formula Example:</strong></p>
+<pre><code>Score = (0.3 × Efficiency + 0.3 × Quality) × (1 - 0.2 × Cost_Index)
+        ────────────────────────────────────────────────────────
+                    (1 + 0.1 × Downtime_Hours)
+</code></pre>
+<h3 id="step-4-add-components">Step 4: Add Components</h3>
+<p>Define each component in the formula:</p>
+<p><strong>Component Configuration:</strong>
+<strong>Add a component.</strong> Each component names the measure supplying its value, the symbol used for it in the formula, the normalization applied so measures in different units become comparable, and its weight. Positive weights maximize; negative weights minimize.</p>
+<p><strong>Adding Components:</strong></p>
+<ol>
+<li>Click <strong>Add Component</strong></li>
+<li>Enter component name (used in formula)</li>
+<li>Select data source:
+<ul>
+<li>Existing measure</li>
+<li>Calculated value</li>
+<li>Constant</li>
+</ul>
+</li>
+<li>Set normalization method</li>
+<li>Define weight/coefficient</li>
+</ol>
+<h3 id="step-5-configure-normalization">Step 5: Configure Normalization</h3>
+<p>Ensure components are on comparable scales:</p>
+<p><strong>Normalization Methods:</strong></p>
+<p><strong>Min-Max Scaling (0-1):</strong></p>
+<pre><code>Normalized = (Value - Min) / (Max - Min)
+</code></pre>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p><strong>Zero-range case.</strong> When <code>Max == Min</code> - a constant data window, such as a sensor reporting
+one value for the whole period - the denominator is zero. Do not evaluate the formula in that
+case; return <code>0.5</code> (the midpoint of the range), which keeps the component neutral rather than
+scoring it best or worst. Configure the window or the measure so constant ranges are rare, and
+treat a persistently constant component as a data-quality signal.</p>
+</div>
+<p><strong>Z-Score Standardization:</strong></p>
+<pre><code>Normalized = (Value - Mean) / Standard_Deviation
+</code></pre>
+<p><strong>Percentage of Target:</strong></p>
+<pre><code>Normalized = Value / Target × 100
+</code></pre>
+<p><strong>Custom Scaling:</strong>
+<strong>Custom scale.</strong> Where a measure's operational meaning is not linear, map input ranges onto output scores explicitly. A measure that is equally acceptable anywhere above a point should score flat above it rather than continuing to rise.</p>
+<h3 id="step-6-set-component-thresholds">Step 6: Set Component Thresholds</h3>
+<p>Define performance levels for each component:</p>
+<p><strong>Threshold Configuration:</strong>
+<strong>Component thresholds.</strong> Define the bands a component is judged in - excellent, good, acceptable, poor - and the score each band contributes. Banding suits components where the difference between &quot;fine&quot; and &quot;excellent&quot; does not matter operationally.</p>
+<p><strong>Direction Settings:</strong></p>
+<ul>
+<li><strong>Higher is Better</strong>: Efficiency, quality, revenue</li>
+<li><strong>Lower is Better</strong>: Cost, waste, downtime</li>
+<li><strong>Target Range</strong>: Temperature, pressure, inventory</li>
+</ul>
+<h3 id="step-7-add-constraints">Step 7: Add Constraints</h3>
+<p>Define boundaries and conditions:</p>
+<p><strong>Hard Constraints:</strong>
+<strong>Hard constraints.</strong> Set the minimum or maximum a component must satisfy. A result violating a hard constraint is rejected outright regardless of its overall score, which is what stops a high total masking an unacceptable component.</p>
+<p><strong>Soft Constraints:</strong>
+<strong>Soft constraints.</strong> Apply a penalty rather than a rejection. The result remains valid but scores lower, which expresses a preference the agent should weigh rather than a rule it must obey.</p>
+<h3 id="step-8-configure-weights">Step 8: Configure Weights</h3>
+<p>Set component importance:</p>
+<p><strong>Static Weights:</strong>
+<strong>Set weights.</strong> Weights determine each component's share of the score and should sum to one. Check the sum after editing - weights that do not sum to one still produce a score, just not one comparable with any other function.</p>
+<p><strong>Dynamic Weights:</strong>
+<strong>Dynamic weights.</strong> Define a base weight set and the contextual rules that override it. Each rule names the condition that activates it and the weights it applies, so one function expresses different priorities at different times.</p>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p><strong>Keep adjustment conditions mutually exclusive.</strong> In the example above, &quot;Peak hours&quot; and
+&quot;Quality alert active&quot; can both be true at once, and the two sets specify different weights
+for the same components. Write conditions so that at most one can match at any time - for
+instance <code>&quot;Peak hours AND NOT quality alert&quot;</code> alongside <code>&quot;Quality alert active&quot;</code> - so the
+resulting weights never depend on which adjustment is evaluated first.</p>
+<p>Each adjustment set must also sum to <code>1.0</code> on its own, because a matching set replaces the
+<code>Base</code> weights rather than adjusting them. Both sets in the example do (0.5+0.3+0.2 and
+0.2+0.6+0.2). Verify the total after every weight change.</p>
+</div>
+<h3 id="step-9-test-the-function">Step 9: Test the Function</h3>
+<p>Validate the objective function:</p>
+<p><strong>Test with Sample Data:</strong></p>
+<ol>
+<li>Click <strong>Test Function</strong></li>
+<li>Enter test values:
+<strong>Test with sample values.</strong> Enter representative component values and confirm the resulting score is what you expect. Test the extremes as well as the midpoint - a weighting error is usually invisible at typical values and obvious at the boundaries.</li>
+<li>View calculated score</li>
+<li>Check component contributions</li>
+<li>Verify threshold classifications</li>
+</ol>
+<p><strong>Sensitivity Analysis:</strong></p>
+<ol>
+<li>Click <strong>Sensitivity Analysis</strong></li>
+<li>View impact of each component</li>
+<li>Identify critical factors</li>
+<li>Adjust weights if needed</li>
+</ol>
+<h3 id="step-10-set-update-configuration">Step 10: Set Update Configuration</h3>
+<p>Configure how the function updates:</p>
+<p><strong>Update Frequency:</strong>
+<strong>Update frequency.</strong> Set how often the score is recalculated and whether it uses the instantaneous value or a rolling average. A rolling average suppresses noise but delays the agent's reaction to a genuine change.</p>
+<p><strong>Calculation Triggers:</strong>
+<strong>Evaluation triggers.</strong> The score can recalculate on a schedule, when a source measure changes, or on demand. Event-driven evaluation keeps the score current without the cost of polling.</p>
+<h3 id="step-11-configure-visualization">Step 11: Configure Visualization</h3>
+<p>Set up how the function is displayed:</p>
+<p><strong>Dashboard Widget:</strong>
+<strong>Dashboard widget.</strong> Choose how the score presents - a gauge against its range, with band colors marking acceptable and unacceptable regions, and the target shown alongside the current value.</p>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p><strong>Zones must follow the objective direction.</strong> The zones above assume a <strong>Maximize</strong>
+objective, where a higher score is better. They are wrong as written for the other two
+objective types:</p>
+<ul>
+<li><strong>Maximize</strong> - use the zones as shown: <code>Green: [80, 100]</code>, <code>Red: [0, 60]</code>.</li>
+<li><strong>Minimize</strong> - invert them, so a low value reads as good: <code>Green: [0, 20]</code>,
+<code>Yellow: [20, 40]</code>, <code>Red: [40, 100]</code>. Leaving the maximize zones in place would display
+a cost or waste objective as green at its worst value.</li>
+<li><strong>Target</strong> - band the zones on <strong>distance from the target</strong>, not on the raw value:
+green within tolerance of the target, yellow further out, red beyond the acceptable
+deviation. A target of 95% is not better at 100%.</li>
+</ul>
+</div>
+<p><strong>Detailed View:</strong>
+<strong>Detail view.</strong> The expanded view shows the component contributions as a stacked bar, the score history as a line, and how the function compares against others - which is how you identify the component holding a score back.</p>
+<h3 id="step-12-save-and-apply">Step 12: Save and Apply</h3>
+<ol>
+<li>Click <strong>Validate Formula</strong></li>
+<li>Review validation results</li>
+<li>Fix any errors</li>
+<li>Click <strong>Save Function</strong></li>
+<li>Apply to:
+<ul>
+<li>Current team only</li>
+<li>All teams in category</li>
+<li>Selected agents</li>
+</ul>
+</li>
+</ol>
+<h2 id="advanced-formula-techniques">Advanced Formula Techniques</h2>
+<h3 id="conditional-logic">Conditional Logic</h3>
+<p>Use IF-THEN-ELSE in formulas:</p>
+<pre><code>Score = IF(Quality &gt; 95,
+          Efficiency × 1.2,
+          IF(Quality &gt; 90,
+             Efficiency × 1.0,
+             Efficiency × 0.8))
+</code></pre>
+<h3 id="mathematical-functions">Mathematical Functions</h3>
+<p>Available functions:</p>
+<ul>
+<li><strong>Basic</strong>: +, -, ×, ÷, ^</li>
+<li><strong>Aggregation</strong>: SUM, AVG, MIN, MAX</li>
+<li><strong>Statistical</strong>: STDEV, VARIANCE, MEDIAN</li>
+<li><strong>Trigonometric</strong>: SIN, COS, TAN</li>
+<li><strong>Logarithmic</strong>: LOG, LN, EXP</li>
+<li><strong>Logical</strong>: AND, OR, NOT</li>
+</ul>
+<h3 id="time-based-calculations">Time-Based Calculations</h3>
+<p>Include temporal elements:</p>
+<pre><code>Score = 0.7 × Current_Efficiency + 
+        0.2 × AVG(Efficiency, Last_7_Days) +
+        0.1 × Trend(Efficiency, Last_30_Days)
+</code></pre>
+<h3 id="multi-level-functions">Multi-Level Functions</h3>
+<p>Create hierarchical objectives:</p>
+<p><strong>Hierarchical functions.</strong> A top-level function combines sub-functions rather than raw measures, each with its own weight. This keeps a headline score readable while preserving the detail beneath it.</p>
+<h2 id="managing-existing-functions">Managing Existing Functions</h2>
+<h3 id="editing-functions">Editing Functions</h3>
+<ol>
+<li>Select function from list</li>
+<li>Click <strong>Edit</strong></li>
+<li>Modify formula or settings</li>
+<li>Test changes</li>
+<li>Save with version note</li>
+</ol>
+<h3 id="cloning-functions">Cloning Functions</h3>
+<ol>
+<li>Select function to copy</li>
+<li>Click <strong>Clone</strong></li>
+<li>Modify for new context</li>
+<li>Update name and description</li>
+<li>Save as new function</li>
+</ol>
+<h3 id="comparing-functions">Comparing Functions</h3>
+<ol>
+<li>Select multiple functions</li>
+<li>Click <strong>Compare</strong></li>
+<li>View side-by-side:
+<ul>
+<li>Formulas</li>
+<li>Components</li>
+<li>Weights</li>
+<li>Performance</li>
+</ul>
+</li>
+</ol>
+<h2 id="performance-optimization-strategies">Performance Optimization Strategies</h2>
+<h3 id="balancing-competing-objectives">Balancing Competing Objectives</h3>
+<p><strong>Trade-off Analysis:</strong>
+<strong>Scenario comparison.</strong> Define alternative weight sets and compare the scores they produce against the same data. This is the practical way to choose weights: pick the set whose ranking matches the decisions you would make yourself.</p>
+<h3 id="pareto-optimization">Pareto Optimization</h3>
+<p>Find optimal balance:</p>
+<ol>
+<li>Generate Pareto frontier</li>
+<li>Identify non-dominated solutions</li>
+<li>Select based on preferences</li>
+<li>Implement chosen balance</li>
+</ol>
+<h3 id="dynamic-optimization">Dynamic Optimization</h3>
+<p>Adjust based on conditions:
+<strong>Shift-based optimization.</strong> Different operating periods can carry different priorities - throughput during one shift, quality during another - by switching weight sets with the period rather than maintaining separate functions.</p>
+<h2 id="integration-with-teams">Integration with Teams</h2>
+<h3 id="team-level-functions">Team-Level Functions</h3>
+<p>Apply to entire team:
+<strong>Team objective.</strong> Scoped across every agent on the team and aggregated as a weighted average. The team score is what the team as a whole is accountable for.</p>
+<h3 id="agent-level-functions">Agent-Level Functions</h3>
+<p>Customize per agent:
+<strong>Agent objective.</strong> Derived from the team objective but scoped to what the individual agent controls, with its own weights. Keeping the agent function narrow is what makes its score actionable for that agent.</p>
+<h2 id="monitoring-and-alerts">Monitoring and Alerts</h2>
+<h3 id="performance-tracking">Performance Tracking</h3>
+<p>Monitor objective scores:
+<strong>Monitoring.</strong> Objective function scores are tracked in real time with history retained, so trends are visible rather than just the current value.</p>
+<h3 id="alert-configuration">Alert Configuration</h3>
+<p>Set up notifications:
+<strong>Alerts.</strong> Attach alerts to the score itself - a score falling below a floor, or a sustained downward trend. These catch gradual degradation that individual measure alarms miss, because each measure can stay in band while the combination worsens.</p>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="formula-design">Formula Design</h3>
+<ol>
+<li><strong>Keep It Simple</strong>: Start with basic formulas</li>
+<li><strong>Balance Components</strong>: Avoid single-metric dominance</li>
+<li><strong>Use Meaningful Weights</strong>: Based on business priorities</li>
+<li><strong>Normalize Properly</strong>: Ensure fair comparison</li>
+<li><strong>Test Thoroughly</strong>: Validate with real data</li>
+</ol>
+<h3 id="weight-selection">Weight Selection</h3>
+<ol>
+<li><strong>Start Equal</strong>: Begin with equal weights</li>
+<li><strong>Adjust Gradually</strong>: Make small changes</li>
+<li><strong>Document Rationale</strong>: Explain weight choices</li>
+<li><strong>Review Regularly</strong>: Adjust as priorities change</li>
+<li><strong>Involve Stakeholders</strong>: Get input on importance</li>
+</ol>
+<h3 id="rollout">Rollout</h3>
+<ol>
+<li><strong>Pilot first</strong>: apply the function to one team before rolling it out broadly</li>
+<li><strong>Monitor closely</strong>: watch the first weeks of scores for unintended incentives</li>
+<li><strong>Gather feedback</strong>: the people who own the process can tell you when a score disagrees with reality</li>
+<li><strong>Iterate quickly</strong>: adjust weights early rather than defending a formula that is not working</li>
+</ol>
+<h3 id="common-pitfalls">Common Pitfalls</h3>
+<ul>
+<li>Over-optimizing a single metric at the expense of the others</li>
+<li>Ignoring interactions between components that move together</li>
+<li>Leaving weights static in an environment whose priorities shift</li>
+<li>Omitting constraint validation, so an unacceptable result can still score well</li>
+<li>Insufficient normalization, letting a large-scale measure dominate the total</li>
+</ul>
+<h3 id="validation">Validation</h3>
+<ol>
+<li><strong>Historical Testing</strong>: Apply to past data</li>
+<li><strong>Scenario Testing</strong>: Try edge cases</li>
+<li><strong>Sensitivity Analysis</strong>: Understand impact</li>
+<li><strong>Peer Review</strong>: Get second opinions</li>
+<li><strong>A/B Testing</strong>: Compare alternatives</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="score-not-calculating">Score Not Calculating</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>All components have data</li>
+<li>Formula syntax is correct</li>
+<li>Measures are active</li>
+<li>Permissions are granted</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Verify data sources</li>
+<li>Fix formula errors</li>
+<li>Activate measures</li>
+<li>Grant access</li>
+</ul>
+<h3 id="unexpected-results">Unexpected Results</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Normalization methods</li>
+<li>Weight calculations</li>
+<li>Constraint impacts</li>
+<li>Data quality</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Review scaling</li>
+<li>Verify weights sum to 1</li>
+<li>Check constraint logic</li>
+<li>Clean data</li>
+</ul>
+<h3 id="performance-issues">Performance Issues</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Formula complexity</li>
+<li>Component count</li>
+<li>Update frequency</li>
+<li>Cache settings</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Simplify formula</li>
+<li>Reduce components</li>
+<li>Decrease frequency</li>
+<li>Enable caching</li>
+</ul>
+<h2 id="examples">Examples</h2>
+<h3 id="production-optimization">Production Optimization</h3>
+<pre><code>Score = (0.35 × OEE + 0.25 × Quality_Rate + 0.20 × On_Time_Delivery) × 
+        (1 - 0.20 × Cost_Per_Unit_Normalized)
+
+Where:
+- OEE = Availability × Performance × Quality
+- Quality_Rate = Good_Units / Total_Units
+- On_Time_Delivery = On_Time_Orders / Total_Orders
+- Cost_Per_Unit_Normalized = (Cost - Min) / (Max - Min)
+</code></pre>
+<h3 id="customer-service-excellence">Customer Service Excellence</h3>
+<pre><code>Score = 0.40 × Customer_Satisfaction +
+        0.30 × First_Contact_Resolution +
+        0.20 × Average_Handle_Time_Inverse +
+        0.10 × Agent_Utilization
+
+Where:
+- Customer_Satisfaction: 1-5 scale normalized to 0-100
+- First_Contact_Resolution: Percentage
+- Average_Handle_Time_Inverse: 100 - (AHT / Target_AHT × 100)
+- Agent_Utilization: Productive_Time / Available_Time
+</code></pre>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><a href="manage-measures.html">Manage Measures</a> - Create measures for functions</li>
+<li><a href="manage-teams.html">Manage Teams</a> - Apply functions to teams</li>
+<li><a href="../../concepts/ai-mags/objective-functions.html">Objective Function Concepts</a> - Understand the theory</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

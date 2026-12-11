@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Manage Teams | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Manage Teams | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/how-tos/ai-mags/manage-teams.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="manage-teams">Manage Teams</h1>
+
+<p>This guide explains how to create, configure, and manage AI agent teams in MAGS.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Access to the MAGS application</li>
+<li>Appropriate permissions for team management</li>
+<li>Understanding of <a href="../../concepts/ai-mags/teams.html">team concepts</a></li>
+</ul>
+<h2 id="accessing-team-management">Accessing Team Management</h2>
+<ol>
+<li>Open the <strong>MAGS</strong> application</li>
+<li>Navigate to <strong>Teams</strong> from the main menu</li>
+<li>The Teams page displays with:
+<ul>
+<li>Team list (left panel)</li>
+<li>Team details (center panel)</li>
+<li>Team metadata (right panel)</li>
+</ul>
+</li>
+</ol>
+<h2 id="creating-a-new-team">Creating a New Team</h2>
+<h3 id="step-1-initialize-team-creation">Step 1: Initialize Team Creation</h3>
+<ol>
+<li>Click the <strong>New Team</strong> button in the top-left corner</li>
+<li>The team editor opens in create mode</li>
+</ol>
+<h3 id="step-2-generate-team-id">Step 2: Generate Team ID</h3>
+<ol>
+<li>Enter the following codes:
+<ul>
+<li><strong>Site</strong>: Location code (e.g., DALLAS, GLOBAL)</li>
+<li><strong>Area</strong>: Operational area (e.g., PROD, QA, DEV)</li>
+<li><strong>Function</strong>: Functional area (e.g., QUAL, OPT, MAINT)</li>
+<li><strong>Version</strong>: Version number (defaults to 1)</li>
+</ul>
+</li>
+<li>Click <strong>Generate</strong> to create the Team ID</li>
+<li>The system generates a unique ID like <code>DALLAS-PROD-QUAL-TEAM-001</code></li>
+</ol>
+<h3 id="step-3-configure-basic-information">Step 3: Configure Basic Information</h3>
+<p>Fill in the required fields:</p>
+<ul>
+<li><p><strong>Name</strong>: Descriptive team name</p>
+<pre><code>Example: &quot;Production Quality Optimization Team&quot;
+</code></pre>
+</li>
+<li><p><strong>Description</strong>: Detailed purpose and scope</p>
+<pre><code>Example: &quot;AI team focused on optimizing production quality through
+real-time monitoring, predictive analysis, and proactive interventions&quot;
+</code></pre>
+</li>
+<li><p><strong>Category</strong>: Select from dropdown or create new</p>
+<ul>
+<li>Production</li>
+<li>Operations</li>
+<li>Analytics</li>
+<li>Customer Service</li>
+</ul>
+</li>
+</ul>
+<h3 id="step-4-set-objectives">Step 4: Set Objectives</h3>
+<ol>
+<li>Click in the <strong>Objectives</strong> field</li>
+<li>Enter each objective and press Enter or comma to add</li>
+<li>Examples:
+<ul>
+<li>&quot;Minimize production downtime&quot;</li>
+<li>&quot;Optimize resource utilization&quot;</li>
+<li>&quot;Maintain 99.5% quality standards&quot;</li>
+<li>&quot;Reduce operational costs by 15%&quot;</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-5-define-compliance-requirements">Step 5: Define Compliance Requirements</h3>
+<ol>
+<li>Click in the <strong>Compliance Requirements</strong> field</li>
+<li>Add relevant standards and regulations:
+<ul>
+<li>&quot;ISO-9001 Quality Standards&quot;</li>
+<li>&quot;Safety Protocol A&quot;</li>
+<li>&quot;Environmental Regulation XYZ&quot;</li>
+<li>&quot;Data Privacy Compliance&quot;</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-6-assign-location">Step 6: Assign Location</h3>
+<ol>
+<li>Click the <strong>Location</strong> dropdown</li>
+<li>Select existing location or click <strong>+</strong> to add new</li>
+<li>If creating new location:
+<ul>
+<li>Enter Site, Area, Function, Type, Version</li>
+<li>Click Generate for Location ID</li>
+<li>Add Name and Description</li>
+<li>Click Save</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-7-add-tags-optional">Step 7: Add Tags (Optional)</h3>
+<ol>
+<li>Click in the <strong>Tags</strong> field</li>
+<li>Add relevant tags for categorization:
+<ul>
+<li>&quot;production&quot;</li>
+<li>&quot;optimization&quot;</li>
+<li>&quot;quality&quot;</li>
+<li>&quot;critical&quot;</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-8-save-team">Step 8: Save Team</h3>
+<ol>
+<li>Review all entered information</li>
+<li>Click <strong>Save Team</strong></li>
+<li>Confirm successful creation</li>
+</ol>
+<h2 id="adding-agents-to-a-team">Adding Agents to a Team</h2>
+<h3 id="step-1-access-agent-configuration">Step 1: Access Agent Configuration</h3>
+<ol>
+<li>Open the team you want to configure</li>
+<li>Click the <strong>Agent Instances</strong> tab</li>
+</ol>
+<h3 id="step-2-add-new-agent">Step 2: Add New Agent</h3>
+<ol>
+<li><p>Click <strong>Add Agent</strong></p>
+</li>
+<li><p>In the Add Agent modal:</p>
+<p><strong>Basic Information:</strong></p>
+<ul>
+<li><strong>Name</strong>: Descriptive agent name
+<pre><code>Example: &quot;Quality Analysis Agent&quot;
+</code></pre>
+</li>
+<li><strong>Profile</strong>: Select from available profiles
+<ul>
+<li>Data Analysis Profile</li>
+<li>Decision Making Profile</li>
+<li>Communication Profile</li>
+</ul>
+</li>
+</ul>
+<p><strong>Agent Type:</strong></p>
+<ul>
+<li><strong>Standard</strong>: General-purpose agents</li>
+<li><strong>Assistant</strong>: User-interaction agents</li>
+<li><strong>Content</strong>: Content processing agents</li>
+<li><strong>Decision</strong>: Decision-making agents</li>
+</ul>
+<p><strong>For Content Agents:</strong></p>
+<ul>
+<li>Select <strong>Content Processor Type</strong>:
+<ul>
+<li>Document Processor</li>
+<li>Report Generator</li>
+<li>Data Transformer</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-3-configure-agent-capabilities">Step 3: Configure Agent Capabilities</h3>
+<ol>
+<li><p><strong>Select Tools</strong> (check applicable):</p>
+<ul>
+<li>Database Query Tool</li>
+<li>Statistical Calculator</li>
+<li>ML Model Interface</li>
+<li>API Connector</li>
+<li>File Processor</li>
+</ul>
+</li>
+<li><p><strong>Select Actions</strong> (check applicable):</p>
+<ul>
+<li>analyze_data</li>
+<li>generate_report</li>
+<li>send_notification</li>
+<li>update_metrics</li>
+<li>trigger_workflow</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-4-set-agent-prompts">Step 4: Set Agent Prompts</h3>
+<p><strong>Task Prompt</strong> (Required):</p>
+<pre><code>Analyze production quality metrics in real-time. Identify deviations 
+from standards, predict potential issues, and recommend corrective 
+actions. Focus on {key_metrics} and alert on {threshold_violations}.
+</code></pre>
+<p><strong>User Prompt</strong> (Required for Assistant agents):</p>
+<pre><code>I help monitor and improve production quality. I can analyze metrics,
+identify issues, and suggest improvements. What would you like to know
+about current production quality?
+</code></pre>
+<h3 id="step-5-save-agent">Step 5: Save Agent</h3>
+<ol>
+<li>Review configuration</li>
+<li>Click <strong>Add Agent</strong></li>
+<li>Agent appears in team's agent list</li>
+</ol>
+<h2 id="configuring-objective-functions">Configuring Objective Functions</h2>
+<p>Objective functions are mathematical formulas that measure team performance by combining multiple metrics. Teams can have multiple objective functions for different optimization goals.</p>
+<h3 id="quick-setup">Quick Setup</h3>
+<ol>
+<li>Open team configuration</li>
+<li>Navigate to <strong>Objective Functions</strong> section</li>
+<li>Click <strong>Add Objective Function</strong></li>
+<li>Define the function with:
+<ul>
+<li><strong>Name and Description</strong>: Clear identification</li>
+<li><strong>Objective Type</strong>:
+<ul>
+<li><strong>Minimize</strong>: Lower scores are better (e.g., costs, errors)</li>
+<li><strong>Maximize</strong>: Higher scores are better (e.g., efficiency, quality)</li>
+<li><strong>Target</strong>: Aim for specific value (e.g., maintain 95% uptime)</li>
+</ul>
+</li>
+<li><strong>Formula</strong>: Mathematical expression combining measures</li>
+<li><strong>Components</strong>: Individual metrics with weights and thresholds</li>
+</ul>
+</li>
+<li>Save and activate</li>
+</ol>
+<p><strong>Example Formula:</strong></p>
+<pre><code>0.4(efficiency) + 0.3(quality) - 0.3(cost)
+</code></pre>
+<p>For detailed configuration including complex formulas, normalization methods, and advanced threshold settings, see <a href="configure-objective-functions.html">Configure Objective Functions</a>.</p>
+<h2 id="managing-existing-teams">Managing Existing Teams</h2>
+<h3 id="viewing-team-details">Viewing Team Details</h3>
+<ol>
+<li>Click on a team in the list</li>
+<li>View mode displays:
+<ul>
+<li>Team information</li>
+<li>Assigned agents</li>
+<li>Objective functions</li>
+<li>Performance metrics</li>
+<li>Audit history</li>
+</ul>
+</li>
+</ol>
+<h3 id="editing-a-team">Editing a Team</h3>
+<ol>
+<li>Select team from list</li>
+<li>Click <strong>Edit</strong> button</li>
+<li>Modify required fields</li>
+<li>Click <strong>Save Team</strong></li>
+</ol>
+<h3 id="cloning-a-team">Cloning a Team</h3>
+<ol>
+<li>Select team to clone</li>
+<li>Click <strong>Clone</strong> button (copy icon)</li>
+<li>System creates copy with &quot;Clone of&quot; prefix</li>
+<li>Modify as needed</li>
+<li>Generate new Team ID if required</li>
+<li>Save cloned team</li>
+</ol>
+<h3 id="deactivating-a-team">Deactivating a Team</h3>
+<ol>
+<li>Select team</li>
+<li>Click Edit</li>
+<li>Toggle <strong>Active</strong> status to OFF</li>
+<li>Save changes</li>
+<li>Team remains in system but stops operating</li>
+</ol>
+<h3 id="deleting-a-team">Deleting a Team</h3>
+<ol>
+<li>Select team</li>
+<li>Click <strong>Delete</strong> button</li>
+<li>Confirm deletion</li>
+<li><strong>Note</strong>: This permanently removes the team and its configuration</li>
+</ol>
+<h2 id="team-importexport">Team Import/Export</h2>
+<h3 id="exporting-a-team">Exporting a Team</h3>
+<ol>
+<li>Select team to export</li>
+<li>Click <strong>Export</strong> button (download icon)</li>
+<li>Choose export format (JSON)</li>
+<li>Save file locally</li>
+<li>File contains complete team configuration</li>
+</ol>
+<h3 id="importing-a-team">Importing a Team</h3>
+<ol>
+<li>Click <strong>Import</strong> button (upload icon)</li>
+<li>Select JSON file containing team data</li>
+<li>Review imported configuration</li>
+<li>Modify Team ID if duplicate exists</li>
+<li>Update location and category as needed</li>
+<li>Click <strong>Save Team</strong></li>
+</ol>
+<h2 id="monitoring-team-status">Monitoring Team Status</h2>
+<h3 id="real-time-monitoring">Real-time Monitoring</h3>
+<p>Access Control Room view to see:</p>
+<ul>
+<li>Active agents</li>
+<li>Current activities</li>
+<li>Memory formation</li>
+<li>Communication logs</li>
+<li>Performance metrics</li>
+</ul>
+<h3 id="performance-review">Performance Review</h3>
+<ol>
+<li>Open team details</li>
+<li>View <strong>Performance</strong> tab</li>
+<li>Review:
+<ul>
+<li>Objective function scores</li>
+<li>Individual agent metrics</li>
+<li>Historical trends</li>
+<li>Achievement rates</li>
+</ul>
+</li>
+</ol>
+<h2 id="search-and-filter">Search and Filter</h2>
+<h3 id="using-search">Using Search</h3>
+<ol>
+<li>Enter search terms in search bar:
+<ul>
+<li>Team name</li>
+<li>Team ID</li>
+<li>Keywords</li>
+<li>Tags</li>
+</ul>
+</li>
+</ol>
+<h3 id="applying-filters">Applying Filters</h3>
+<ol>
+<li><p><strong>Status Filter</strong>:</p>
+<ul>
+<li>Active Teams</li>
+<li>Inactive Teams</li>
+<li>All Teams</li>
+</ul>
+</li>
+<li><p><strong>Category Filter</strong>:</p>
+<ul>
+<li>Select specific categories</li>
+<li>Include &quot;Unspecified&quot;</li>
+</ul>
+</li>
+<li><p><strong>Date Range</strong>:</p>
+<ul>
+<li>Created date</li>
+<li>Modified date</li>
+<li>Custom range</li>
+</ul>
+</li>
+</ol>
+<h3 id="clearing-filters">Clearing Filters</h3>
+<ol>
+<li>Click <strong>Clear</strong> button (X) in search bar</li>
+<li>Or deselect individual filters</li>
+<li>View returns to all teams</li>
+</ol>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="team-creation">Team Creation</h3>
+<ol>
+<li>Use descriptive, consistent naming</li>
+<li>Define clear, measurable objectives</li>
+<li>Start with 3-5 agents per team</li>
+<li>Set realistic performance targets</li>
+</ol>
+<h3 id="team-maintenance">Team Maintenance</h3>
+<ol>
+<li>Regular performance reviews (weekly/monthly)</li>
+<li>Adjust objective functions based on outcomes</li>
+<li>Update agent configurations as needed</li>
+<li>Maintain audit trail for compliance</li>
+</ol>
+<h3 id="team-optimization">Team Optimization</h3>
+<ol>
+<li>Analyze underperforming teams</li>
+<li>Compare similar teams for insights</li>
+<li>Iterate on configurations</li>
+<li>Share successful patterns</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="team-not-saving">Team Not Saving</h3>
+<ul>
+<li>Check all required fields are filled</li>
+<li>Verify Team ID is unique</li>
+<li>Ensure at least one objective is defined</li>
+<li>Check user permissions</li>
+</ul>
+<h3 id="agents-not-appearing">Agents Not Appearing</h3>
+<ul>
+<li>Verify agent profile exists</li>
+<li>Check agent active status</li>
+<li>Ensure proper team assignment</li>
+<li>Review agent permissions</li>
+</ul>
+<h3 id="performance-issues">Performance Issues</h3>
+<ul>
+<li>Check objective function formula</li>
+<li>Verify measure calculations</li>
+<li>Review agent tool access</li>
+<li>Analyze system constraints</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><a href="manage-agents.html">Manage Agents</a> - Configure individual AI agents</li>
+<li><a href="manage-measures.html">Manage Measures</a> - Set up KPIs and metrics</li>
+<li><a href="configure-objective-functions.html">Configure Objective Functions</a> - Define team performance metrics</li>
+<li><a href="monitor-team-performance.html">Monitor Team Performance</a> - Track and optimize outcomes</li>
+<li><a href="configure-rag.html">Configure Agent RAG</a> - Set up retrieval-augmented generation for your teams</li>
+<li><a href="../../concepts/ai-mags/index.html">MAGS Concepts</a> - Learn more about MAGS architecture</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

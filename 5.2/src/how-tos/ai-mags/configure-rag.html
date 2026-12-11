@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Configure Agent RAG | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Configure Agent RAG | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/how-tos/ai-mags/configure-rag.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="configure-agent-rag">Configure Agent RAG</h1>
+
+<p>This guide explains how to set up and configure Agent RAG (Retrieval-Augmented Generation) capabilities for your MAGS agents, enabling them to access and utilize organizational knowledge effectively. Configuring RAG means setting up a collection, pointing it at document sources, deciding how documents are chunked and embedded, connecting the vector database that stores the result, tuning how search retrieves from it, and finally assigning the collection to the agents and teams that should read it. The steps below follow that order, because each depends on the one before.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Access to MAGS administration</li>
+<li>Document collections to index</li>
+<li>Vector database deployed (Milvus, Qdrant, or Azure AI Search)</li>
+<li>Embedding model access (OpenAI, Azure, or local)</li>
+</ul>
+<h2 id="step-1-access-rag-configuration">Step 1: Access RAG Configuration</h2>
+<ol>
+<li>Open the <strong>MAGS</strong> application</li>
+<li>Navigate to <strong>RAG Configuration</strong> from the main menu</li>
+<li>You'll see:
+<ul>
+<li>Collections panel (left)</li>
+<li>Configuration panel (center)</li>
+<li>Analytics panel (right)</li>
+</ul>
+</li>
+</ol>
+<h2 id="step-2-create-a-collection">Step 2: Create a Collection</h2>
+<h3 id="initialize-collection">Initialize Collection</h3>
+<ol>
+<li>Click <strong>New Collection</strong></li>
+<li>Enter basic information:</li>
+</ol>
+<p><strong>Collection details.</strong> Give the collection a name, a description of what it holds, a category, and tags. Tags are what let agents and administrators filter a long collection list, so apply them consistently.</p>
+<h3 id="set-collection-parameters">Set Collection Parameters</h3>
+<ol start="3">
+<li>Configure collection settings:</li>
+</ol>
+<p><strong>Settings.</strong> Set the content language, how often the collection refreshes, the retention policy for superseded versions, and the access level that governs which agents may read it.</p>
+<ol start="4">
+<li>Click <strong>Create Collection</strong></li>
+</ol>
+<h2 id="step-3-configure-document-sources">Step 3: Configure Document Sources</h2>
+<h3 id="add-file-system-source">Add File System Source</h3>
+<ol>
+<li>In the collection, click <strong>Add Source</strong></li>
+<li>Select <strong>File System</strong>:</li>
+</ol>
+<p><strong>File system source.</strong> Give the path to ingest from, the file types to include, whether sub-directories are traversed, and whether the location is watched for changes. Exclusion patterns keep temporary and backup files out of the index.</p>
+<h3 id="add-database-source">Add Database Source</h3>
+<ol start="3">
+<li>Add <strong>Database</strong> source:</li>
+</ol>
+<p><strong>Database source.</strong> Give the connection, the query that selects the documents, and which returned column holds the content as against the metadata. The query runs on the refresh schedule, so it should be bounded rather than selecting the full table each time.</p>
+<h3 id="add-api-source">Add API Source</h3>
+<ol start="4">
+<li>Add <strong>API</strong> source:</li>
+</ol>
+<p><strong>API source.</strong> Give the endpoint, its authentication, and the pagination scheme. Content retrieved this way is re-fetched on the refresh schedule, so respect the source API's rate limits when setting frequency.</p>
+<h2 id="step-4-configure-chunking-strategy">Step 4: Configure Chunking Strategy</h2>
+<h3 id="select-chunking-method">Select Chunking Method</h3>
+<ol>
+<li>Navigate to <strong>Chunking Configuration</strong></li>
+<li>Choose strategy:</li>
+</ol>
+<p><strong>Chunking strategy.</strong> Choose the strategy and its parameters - the target chunk size, the overlap between chunks, and whether document structure is preserved. Changing these means re-processing the collection, since existing chunks were produced under the old settings.</p>
+<h3 id="configure-metadata-extraction">Configure Metadata Extraction</h3>
+<ol start="3">
+<li>Set metadata rules:</li>
+</ol>
+<p><strong>Metadata extraction.</strong> Choose the fields extracted from each document and carried alongside its chunks - title, author, date, section. Extracted metadata is what lets retrieval filter by source or recency rather than similarity alone.</p>
+<h2 id="step-5-configure-embedding-model">Step 5: Configure Embedding Model</h2>
+<h3 id="select-embedding-provider">Select Embedding Provider</h3>
+<ol>
+<li>Navigate to <strong>Embedding Configuration</strong></li>
+<li>Choose provider and model:</li>
+</ol>
+<p><strong>Embedding model.</strong> Choose the provider and model. The model's <strong>dimensions</strong> must match the vector collection it writes into, and its <strong>max tokens</strong> must exceed your chunk size, or chunks will be silently truncated before embedding.</p>
+<h3 id="configure-batch-processing">Configure Batch Processing</h3>
+<ol start="3">
+<li>Set processing parameters:</li>
+</ol>
+<p><strong>Processing.</strong> Set the batch size and how many batches run in parallel, along with the retry behavior for failed batches. Larger batches are faster but use more memory on the embedding service.</p>
+<h2 id="step-6-configure-vector-database">Step 6: Configure Vector Database</h2>
+<h3 id="connect-to-vector-store">Connect to Vector Store</h3>
+<ol>
+<li>Navigate to <strong>Vector Database</strong></li>
+<li>Configure connection:</li>
+</ol>
+<p><strong>Vector database.</strong> Give the connection to the vector store and the collection name within it. Several MAGS collections can share one store as long as their collection names differ.</p>
+<h3 id="configure-index-settings">Configure Index Settings</h3>
+<ol start="3">
+<li>Set indexing parameters:</li>
+</ol>
+<p><strong>Indexing.</strong> Choose whether the index builds automatically and the vector count at which it does. Building too early wastes work as the collection grows; building too late leaves queries running unindexed.</p>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p><strong>Use one index type per configuration.</strong> <code>IndexParameters.Type</code> must match the
+<code>Index.Type</code> you set on the collection in Step 6. The type and its parameters travel
+together, and each type takes different search parameters (<code>nprobe</code> for IVF_FLAT, <code>ef</code>
+for HNSW), so declaring more than one index type in a single configuration would index
+the collection twice.</p>
+</div>
+<p><strong>Choosing an index type.</strong> IVF_FLAT suits most collections. HNSW is the usual choice where query latency matters more than build time; to use it, set <code>Type: &quot;HNSW&quot;</code> in both the collection index and the index parameters, and supply its own parameters in place of the IVF_FLAT ones. Those parameters trade build time and memory against recall, so raising them improves result quality and costs more of both.</p>
+<h2 id="step-7-configure-search-parameters">Step 7: Configure Search Parameters</h2>
+<p>Search settings control how much is retrieved, what is discarded before it reaches the agent, and whether the retrieved set is reordered. <code>TopK</code> sets how many chunks come back, <code>MinScore</code> drops weak matches, <code>MaxAge</code> excludes documents older than the given window, and reranking reorders what survives using a second, more accurate model.</p>
+<pre><code class="lang-yaml">Search:
+  TopK: 5  # Return top 5 results
+  
+  Filtering:
+    MinScore: 0.7
+    MaxAge: &quot;90 days&quot;
+    
+  Reranking:
+    Enabled: true
+    Model: &quot;cross-encoder/ms-marco-MiniLM-L-6-v2&quot;
+    TopN: 3
+</code></pre>
+<h3 id="configure-query-processing">Configure Query Processing</h3>
+<p><strong>Query processing.</strong> Configure the preprocessing applied to a query before it is embedded - stop-word removal, normalization, and expansion - and whether results are reranked after retrieval.</p>
+<h2 id="step-8-start-document-ingestion">Step 8: Start Document Ingestion</h2>
+<h3 id="manual-ingestion">Manual Ingestion</h3>
+<ol>
+<li>Click <strong>Start Ingestion</strong></li>
+<li>Monitor progress:</li>
+</ol>
+<p><strong>Ingestion status.</strong> The collection page reports total documents, how many have been processed, how many are queued, and how many failed, along with the estimated time remaining. Failed documents are listed individually with their error so they can be corrected and re-queued.</p>
+<h3 id="schedule-automatic-ingestion">Schedule Automatic Ingestion</h3>
+<ol start="3">
+<li>Set up scheduling:</li>
+</ol>
+<p><strong>Refresh schedule.</strong> Set when the collection re-ingests from its source. Incremental refresh processes only changed documents; a full rebuild re-embeds everything and is needed after a chunking or embedding-model change.</p>
+<h2 id="step-9-assign-rag-to-agents">Step 9: Assign RAG to Agents</h2>
+<h3 id="agent-level-assignment">Agent-Level Assignment</h3>
+<ol>
+<li>Navigate to <strong>Agents</strong> → Select agent</li>
+<li>In <strong>RAG Configuration</strong> tab:</li>
+</ol>
+<p><strong>Agent access.</strong> An agent's RAG settings come from its profile: the collection it reads (<code>ragCollectionName</code>), how many chunks it retrieves (<code>ragTopK</code>), the vector size (<code>ragVectorSize</code>), and whether it also draws on the general collection (<code>useGeneralRag</code>).</p>
+<h3 id="team-level-assignment">Team-Level Assignment</h3>
+<ol start="3">
+<li>For team-wide access:</li>
+</ol>
+<p><strong>Team access.</strong> Collections assigned at team level are available to every agent on the team, so answers stay consistent between agents working the same problem.</p>
+<h2 id="step-10-test-rag-configuration">Step 10: Test RAG Configuration</h2>
+<h3 id="query-testing">Query Testing</h3>
+<ol>
+<li>Navigate to <strong>RAG Test Console</strong></li>
+<li>Run test queries:</li>
+</ol>
+<p><strong>Test query.</strong> Run a representative question against the collection and inspect what comes back - the chunks retrieved, their similarity scores, and the documents they came from. Low scores across the board usually indicate a chunking or embedding mismatch rather than missing content.</p>
+<h3 id="performance-testing">Performance Testing</h3>
+<ol start="3">
+<li>Run performance tests:</li>
+</ol>
+<p><strong>Performance test.</strong> Run a batch of queries at a realistic concurrency and record latency and throughput. Test at the concurrency you expect in production; single-query latency does not predict behavior under load.</p>
+<h2 id="step-11-monitor-and-optimize">Step 11: Monitor and Optimize</h2>
+<h3 id="analytics-dashboard">Analytics Dashboard</h3>
+<ol>
+<li>Access <strong>RAG Analytics</strong>:</li>
+</ol>
+<p><strong>Metrics.</strong> The collection reports query volume, average response time, cache hit rate, and retrieval accuracy where feedback is captured. Track which documents are actually retrieved - content never retrieved is either redundant or poorly chunked.</p>
+<h3 id="optimization-recommendations">Optimization Recommendations</h3>
+<ol start="2">
+<li>Review suggestions:</li>
+</ol>
+<p><strong>Optimization suggestions.</strong> The system surfaces recommendations from observed usage - switching index type for a large collection, adjusting chunk size where retrieved chunks are consistently truncated, or raising cache duration for repeated queries.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="common-issues">Common Issues</h3>
+<h4 id="documents-not-appearing">Documents Not Appearing</h4>
+<ul>
+<li>Check source configuration</li>
+<li>Verify file permissions</li>
+<li>Review ingestion logs</li>
+<li>Check file format compatibility</li>
+</ul>
+<h4 id="poor-search-results">Poor Search Results</h4>
+<ul>
+<li>Review chunking strategy</li>
+<li>Adjust similarity threshold</li>
+<li>Check embedding model</li>
+<li>Verify metadata extraction</li>
+</ul>
+<h4 id="slow-performance">Slow Performance</h4>
+<ul>
+<li>Optimize index type</li>
+<li>Enable caching</li>
+<li>Reduce result count</li>
+<li>Check vector database resources</li>
+</ul>
+<h4 id="incorrect-responses">Incorrect Responses</h4>
+<ul>
+<li>Verify document quality</li>
+<li>Review chunk overlap</li>
+<li>Adjust context size</li>
+<li>Check prompt configuration</li>
+</ul>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="collection-management">Collection Management</h3>
+<ol>
+<li>Organize by domain/purpose</li>
+<li>Regular quality audits</li>
+<li>Version important documents</li>
+<li>Remove outdated content</li>
+<li>Monitor usage patterns</li>
+</ol>
+<h3 id="performance-optimization">Performance Optimization</h3>
+<ol>
+<li>Choose appropriate chunk sizes</li>
+<li>Use efficient index types</li>
+<li>Implement caching layers</li>
+<li>Batch process updates</li>
+<li>Monitor resource usage</li>
+</ol>
+<h3 id="document-preparation">Document Preparation</h3>
+<ol>
+<li><strong>Structure content</strong>: use clear headings and sections so structural chunking has something to work with</li>
+<li><strong>Consistent formatting</strong>: uniform style produces more uniform chunks</li>
+<li><strong>Rich metadata</strong>: tag and categorize documents so retrieval can filter as well as rank</li>
+<li><strong>Version control</strong>: track document changes so a collection can be traced to a source revision</li>
+<li><strong>Quality review</strong>: check accuracy before ingestion - RAG will faithfully retrieve a wrong document</li>
+</ol>
+<h3 id="chunking-strategy">Chunking Strategy</h3>
+<ol>
+<li><strong>Preserve context</strong>: do not split related information across a boundary</li>
+<li><strong>Optimal size</strong>: balance chunks that are too small to carry meaning against ones too large to rank precisely</li>
+<li><strong>Overlap deliberately</strong>: enough to carry context across a boundary, not so much that results repeat</li>
+<li><strong>Test alternatives</strong>: chunking quality is corpus-specific; compare strategies on your own content</li>
+<li><strong>Use document structure</strong>: where documents have reliable headings, hierarchical chunking beats fixed size</li>
+</ol>
+<h3 id="search-optimization">Search Optimization</h3>
+<ol>
+<li><strong>Preprocess queries</strong>: normalization and expansion before embedding improve recall</li>
+<li><strong>Retrieve coarse, then fine</strong>: a broad first pass followed by reranking beats a single narrow pass</li>
+<li><strong>Tune the similarity threshold</strong>: too low admits noise, too high silently returns nothing</li>
+<li><strong>Avoid redundant results</strong>: near-duplicate chunks waste the context window</li>
+<li><strong>Close the feedback loop</strong>: capture which answers were useful and adjust</li>
+</ol>
+<h3 id="quality-assurance">Quality Assurance</h3>
+<ol>
+<li>Test with representative queries</li>
+<li>Regular accuracy assessments</li>
+<li>Collect user feedback</li>
+<li>Iterate on configurations</li>
+<li>Document changes</li>
+</ol>
+<h2 id="advanced-configuration">Advanced Configuration</h2>
+<h3 id="multi-modal-rag">Multi-Modal RAG</h3>
+<p>For images and documents:</p>
+<p><strong>Multi-modal content.</strong> Images can be processed with OCR to extract text, and tables extracted structurally rather than flattened into prose. Both produce chunks that embed alongside the document text.</p>
+<h3 id="hybrid-search">Hybrid Search</h3>
+<p>Combine vector and keyword search:</p>
+<p><strong>Hybrid search.</strong> Combine vector similarity with keyword matching, weighted toward the vector score. This recovers exact-term matches that pure vector search misses - part numbers, error codes, proper nouns - without losing semantic recall.</p>
+<h3 id="custom-embeddings">Custom Embeddings</h3>
+<p>Use custom models:</p>
+<p><strong>Custom embedding models.</strong> A locally hosted embedding model can be registered in place of a hosted one. Register its dimensions and maximum tokens accurately: a mismatch against the vector collection is only discovered when retrieval silently returns nothing useful.</p>
+<div class="CAUTION">
+<h5>Caution</h5>
+<p><strong>Pin the image, and reindex when the model changes.</strong> A mutable tag such as <code>:latest</code>
+lets an unreviewed image change the model or its output dimension underneath you, which
+leaves every vector already in the collection incompatible with the service. Pin a version
+or a <code>@sha256:</code> digest, and roll model changes forward deliberately:</p>
+<ol>
+<li>Stand up the new image alongside the current one.</li>
+<li>Create a new collection whose <code>Dimension</code> matches the new model.</li>
+<li>Re-embed and reload every source document into it - existing vectors cannot be
+converted, and a collection cannot be re-dimensioned in place.</li>
+<li>Cut retrieval over to the new collection, then retire the old one.</li>
+</ol>
+</div>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><a href="../../concepts/ai-mags/rag.html">Agent RAG Concepts</a> - Understand RAG architecture</li>
+<li><a href="../../concepts/ai-mags/teams.html">Teams</a> - Configure teams with RAG</li>
+<li><a href="../../concepts/ai-mags/index.html">MAGS Concepts</a> - Learn more about MAGS</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

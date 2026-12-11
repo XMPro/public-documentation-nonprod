@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Objective Functions | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Objective Functions | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/concepts/ai-mags/objective-functions.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="objective-functions">Objective Functions</h1>
+
+<p>Objective Functions in MAGS are mathematical formulas that define and measure success for AI agent teams and individual agents. They combine multiple performance metrics into a single score, enabling clear evaluation of whether agents are achieving their intended goals.</p>
+<h2 id="purpose">Purpose</h2>
+<p>An objective function exists so that a team optimizes for one number rather than juggling competing signals. Efficiency, quality, and cost all matter, but an agent given three separate targets has no basis for deciding which to sacrifice when they conflict; combining them into a weighted formula answers that question in advance. The weights are the substance of the answer, and writing them down forces the organization to state its priorities explicitly rather than leaving them to be inferred from whichever metric someone happens to be watching. Because every team and agent is then scored the same way, performance becomes comparable across them, and a decision can be justified by what it does to the score rather than by argument.</p>
+<h2 id="function-structure">Function Structure</h2>
+<h3 id="basic-formula">Basic Formula</h3>
+<pre><code>Objective = w₁×Component₁ + w₂×Component₂ - w₃×Component₃
+</code></pre>
+<p>Where:</p>
+<ul>
+<li><strong>Components</strong>: Individual metrics or measures</li>
+<li><strong>Weights (w)</strong>: Importance factors (typically sum to 1.0)</li>
+<li><strong>Operators</strong>: Addition (+) for positive correlation, subtraction (-) for negative</li>
+<li><strong>Direction</strong>: Every term must increase as the outcome improves. For a measure where lower is better, such as latency, error rate, false positives, or cost, either subtract it or add its inverse-normalized form <code>(1 - measure_norm)</code>. Adding such a measure directly rewards the worse outcome.</li>
+</ul>
+<h3 id="example-formula">Example Formula</h3>
+<pre><code>Team Performance = 0.4×Efficiency + 0.3×Quality - 0.3×Cost
+</code></pre>
+<p>This means:</p>
+<ul>
+<li>40% weight on maximizing efficiency</li>
+<li>30% weight on maximizing quality</li>
+<li>30% weight on minimizing cost</li>
+</ul>
+<h2 id="types-of-objective-functions">Types of Objective Functions</h2>
+<p>Every team carries two objective functions rather than one, and the split is deliberate: the two draw on different inputs and answer to different audiences.</p>
+<h3 id="business-objective-functions">Business Objective Functions</h3>
+<p>A business objective function is built from the measures the organization already cares about, surfaced from the operational data the team works on: revenue, customer satisfaction, market share, operational efficiency, and cost. It answers whether the team is worth running. Because its components come from outside MAGS, a business objective function is usually the more stable of the two, changing only when business priorities change.</p>
+<h3 id="technical-objective-functions">Technical Objective Functions</h3>
+<p>A technical objective function is built from the team's own telemetry: response time, accuracy, resource utilization, error rate, and throughput. It answers whether the team is running well. Keeping it separate is what makes the distinction useful, because a team can hit its business target while consuming far more resource than it should, or while degrading quietly toward a failure the business measures will not show until later. A single combined score would hide both.</p>
+<h2 id="components">Components</h2>
+<h3 id="component-definition">Component Definition</h3>
+<p>Each component of an objective function is defined by five attributes. Weight and direction are the two that determine behavior: weight sets how much the component matters, and direction sets whether the agent works to raise or lower it.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>The symbol used for the component in the formula</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>What the component represents</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>The measure ID supplying its value</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>Its share of the overall score, from 0.0 to 1.0</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>Whether the component is maximized or minimized</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>The value range used for normalization</td>
+</tr>
+</tbody>
+</table>
+<h2 id="optimization-types">Optimization Types</h2>
+<p>A function's direction follows from what its components are. Where every component is a cost, a minimizing function reads more naturally than negating each term of a maximizing one; where every component is a benefit, the reverse holds. Mixed functions are written in whichever direction keeps the most terms positive.</p>
+<h3 id="minimization">Minimization</h3>
+<p>Lower scores indicate better performance:</p>
+<pre><code>Minimize: Cost + Waste + Downtime
+</code></pre>
+<h3 id="maximization">Maximization</h3>
+<p>Higher scores indicate better performance:</p>
+<pre><code>Maximize: Revenue + Quality + Satisfaction
+</code></pre>
+<h2 id="thresholds-and-scales">Thresholds and Scales</h2>
+<h3 id="threshold-configuration">Threshold Configuration</h3>
+<p>Components can be scored in bands rather than continuously. A banded component defines an ordered set of ranges, such as excellent, good, acceptable, and poor, and each range maps to a score. This suits measures where the operational meaning is stepped rather than linear, such as a quality rate where anything above a certain point is equally acceptable.</p>
+<h3 id="scale-types">Scale Types</h3>
+<p>Where a component is judged in bands rather than continuously, the number of bands controls how much the agent can distinguish. Fewer bands make scoring decisive but coarse; more make it sensitive but noisier:</p>
+<ul>
+<li><strong>2-Level</strong>: Binary (Good/Bad, Pass/Fail)</li>
+<li><strong>3-Level</strong>: Basic (Good/Average/Poor)</li>
+<li><strong>4-Level</strong>: Standard (Excellent/Good/Fair/Poor)</li>
+<li><strong>5-Level</strong>: Detailed (Outstanding/Excellent/Good/Fair/Poor)</li>
+</ul>
+<h2 id="multi-objective-optimization">Multi-Objective Optimization</h2>
+<h3 id="balancing-competing-goals">Balancing Competing Goals</h3>
+<p>Where two goals pull against each other, the weights encode the trade-off you intend. Equal weights balance them; shifting weight toward one accepts a loss in the other. Making that explicit in the formula is what lets agents reason about the trade-off rather than optimizing one dimension blindly.</p>
+<h3 id="pareto-optimization">Pareto Optimization</h3>
+<p>Some trade-offs have no single best answer. A solution sits on the Pareto frontier when no metric can be improved without degrading another, and the frontier is the set of all such solutions. The objective function does not choose between them on technical grounds, because by definition none dominates the rest; the weights are what express the business priority that picks one.</p>
+<h2 id="formula-examples">Formula Examples</h2>
+<h3 id="manufacturing-optimization">Manufacturing Optimization</h3>
+<p><strong>Manufacturing Excellence</strong> is a minimizing function: downtime, defect rate, and cost are combined with positive weights and the agent works to drive the total down. Minimizing functions read more naturally than negating every term of a maximizing one when all components are costs.</p>
+<h3 id="customer-service-excellence">Customer Service Excellence</h3>
+<p><strong>Service Quality Score</strong> is a maximizing function combining customer satisfaction, resolution rate, and response time. Because response time is better when lower, it is either negated or inverted before weighting, so every term moves the score in the same direction.</p>
+<h2 id="dynamic-weighting">Dynamic Weighting</h2>
+<h3 id="adaptive-weights">Adaptive Weights</h3>
+<p>Weights need not be fixed. Contextual rules switch weighting by condition: during peak hours, speed may carry most of the weight, and outside them, quality. Each rule names the condition that activates it and the weight set it applies, letting one function express different priorities at different times without maintaining separate functions.</p>
+<h3 id="learning-based-adjustment">Learning-Based Adjustment</h3>
+<p>Weights can also be adjusted automatically from outcomes. Learning is bounded by an adjustment rate, which limits how far weights move in one step, and by constraints that the weight set must continue to satisfy, commonly that weights sum to one and that no single component can be driven to zero.</p>
+<h2 id="hierarchical-objectives">Hierarchical Objectives</h2>
+<h3 id="team-vs-agent-objectives">Team vs Agent Objectives</h3>
+<p>Objective functions nest. A team-level function combines team-wide measures, while each agent carries its own function scoped to what that agent controls. Agent scores roll up into the team score, so an agent optimizing locally still contributes to the team outcome rather than competing with it.</p>
+<h3 id="cascading-objectives">Cascading Objectives</h3>
+<pre><code>Organization Goal
+    ↓
+Department Objective
+    ↓
+Team Objective
+    ↓
+Agent Objective
+</code></pre>
+<h2 id="evaluation-process">Evaluation Process</h2>
+<h3 id="calculation-steps">Calculation Steps</h3>
+<p>A score is computed the same way every evaluation. Normalization before weighting is the step that matters most, because without it a component measured in thousands will dominate one measured as a percentage regardless of its weight.</p>
+<ol>
+<li><strong>Collect Metrics</strong>: Gather component measure values</li>
+<li><strong>Normalize Values</strong>: Scale to common range (0-1 or 0-100)</li>
+<li><strong>Apply Weights</strong>: Multiply by importance factors</li>
+<li><strong>Sum Components</strong>: Add or subtract based on formula</li>
+<li><strong>Apply Direction</strong>: Minimize or maximize as specified</li>
+</ol>
+<h3 id="example-calculation">Example Calculation</h3>
+<pre><code>Given:
+- Efficiency = 92% (normalized: 0.92)
+- Quality = 98% (normalized: 0.98)
+- Cost = $45 (normalized: 0.55)
+
+Formula: 0.4×Efficiency + 0.3×Quality - 0.3×Cost
+
+Calculation:
+= 0.4×0.92 + 0.3×0.98 - 0.3×0.55
+= 0.368 + 0.294 - 0.165
+= 0.497 (49.7% of optimal)
+</code></pre>
+<h2 id="optimization-strategies">Optimization Strategies</h2>
+<h3 id="gradient-based-optimization">Gradient-Based Optimization</h3>
+<p>Where components vary smoothly, the agent can follow the slope of the score toward improvement rather than searching blindly:</p>
+<ul>
+<li>Calculate gradients for each component</li>
+<li>Adjust inputs to improve objective score</li>
+<li>Iterate until convergence</li>
+</ul>
+<h3 id="constraint-based-optimization">Constraint-Based Optimization</h3>
+<p>Constraints bound the search rather than contributing to the score. <strong>Hard constraints</strong> must hold, such as a quality floor or a cost ceiling, and a solution violating one is rejected outright regardless of its score. <strong>Soft constraints</strong> are preferences: violating them costs score but does not invalidate the result. Policy constraints are the enforcement mechanism for the hard case; see <a href="policy-constraints.html">Policy Constraints</a>.</p>
+<h3 id="multi-stage-optimization">Multi-Stage Optimization</h3>
+<p>Where constraints are involved, optimization runs in order of precedence rather than all at once. Constraints are satisfied before anything is optimized, so a high-scoring but unacceptable result is never considered.</p>
+<ol>
+<li>Satisfy hard constraints</li>
+<li>Optimize primary objective</li>
+<li>Optimize secondary objectives</li>
+<li>Fine-tune for stability</li>
+</ol>
+<h2 id="monitoring-and-adjustment">Monitoring and Adjustment</h2>
+<h3 id="performance-tracking">Performance Tracking</h3>
+<p>Objective function scores are evaluated on a schedule and retained as history, so trends are visible rather than just the current value. Alerts attach to the score itself, such as a score falling below a floor or a sustained downward trend, which catches degradation that individual measure alarms would miss.</p>
+<h3 id="continuous-improvement">Continuous Improvement</h3>
+<p>An objective function is not set once. It is revised as the deployment learns what the score fails to capture:</p>
+<ol>
+<li><strong>Baseline Establishment</strong>: Set initial performance levels</li>
+<li><strong>Trend Analysis</strong>: Identify improvement patterns</li>
+<li><strong>Weight Adjustment</strong>: Refine based on outcomes</li>
+<li><strong>Formula Evolution</strong>: Update as priorities change</li>
+</ol>
+<h2 id="integration-examples">Integration Examples</h2>
+<h3 id="with-teams">With Teams</h3>
+<p>A production optimization team illustrates the pattern. Its <strong>business objective</strong> weights efficiency and quality positively and cost negatively, with a target score to clear. Its <strong>technical objective</strong> covers the team's own operation, including throughput, error rate, and resource use, so the team is accountable both for the process it manages and for how well it runs.</p>
+<h3 id="with-agents">With Agents</h3>
+<p>An individual quality-monitoring agent carries a narrower function: detection rate weighted against false positives, so the agent is rewarded for catching genuine defects and penalized for crying wolf. This is scoped to what that agent alone controls, which is what makes the score actionable for it.</p>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="measures.html">Measures</a> - Metrics used in objective functions</li>
+<li><a href="teams.html">Teams</a> - Team-level objectives</li>
+<li><a href="agents.html">Agents</a> - Agent-level objectives</li>
+<li><a href="../../how-tos/ai-mags/configure-objective-functions.html">Configuring Objective Functions</a> - Practical configuration guide</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

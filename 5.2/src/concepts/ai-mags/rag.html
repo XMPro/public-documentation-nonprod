@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Agent RAG | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Agent RAG | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/concepts/ai-mags/rag.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="agent-rag">Agent RAG</h1>
+
+<p>RAG (Retrieval-Augmented Generation) in MAGS enhances AI agent responses by combining large language models with a knowledge retrieval system. This enables agents to access and utilize specific organizational knowledge, documentation, and data to provide more accurate, relevant, and contextual responses.</p>
+<h2 id="how-rag-works">How RAG Works</h2>
+<h3 id="the-rag-pipeline">The RAG Pipeline</h3>
+<pre><code>1. User Query
+    ↓
+2. Query Processing &amp; Embedding
+    ↓
+3. Vector Similarity Search
+    ↓
+4. Retrieve Relevant Documents
+    ↓
+5. Context Enhancement
+    ↓
+6. LLM Generation with Context
+    ↓
+7. Response with Source Attribution
+</code></pre>
+<h2 id="core-components">Core Components</h2>
+<h3 id="1-document-collections">1. Document Collections</h3>
+<p>Organized repositories of knowledge:</p>
+<p>A collection is the unit of organization for RAG content:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Display name in the collection list</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>What the collection contains</td>
+</tr>
+<tr>
+<td>Source Path</td>
+<td>Where documents are ingested from</td>
+</tr>
+<tr>
+<td>Chunking Strategy</td>
+<td>How documents are split before embedding</td>
+</tr>
+<tr>
+<td>Embedding Model</td>
+<td>The model that vectorizes each chunk</td>
+</tr>
+<tr>
+<td>Vector Database</td>
+<td>The store holding the vectors</td>
+</tr>
+<tr>
+<td>Vector Collection Name</td>
+<td>The collection name inside that store</td>
+</tr>
+<tr>
+<td>Tags</td>
+<td>Labels used to filter and group collections</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Whether the collection is available to agents</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-document-processing">2. Document Processing</h3>
+<p>Converting documents into searchable chunks:</p>
+<p>Ingestion accepts PDF, Word, Markdown, plain text and HTML. Each document is validated on format and size, its text extracted, metadata captured, and the result queued for chunking. Documents that fail validation are rejected at upload rather than producing empty chunks.</p>
+<h3 id="3-chunking-strategies">3. Chunking Strategies</h3>
+<p>Breaking documents into optimal segments:</p>
+<h4 id="fixed-size-chunking">Fixed-Size Chunking</h4>
+<p><strong>Fixed size.</strong> Documents are split at a set chunk size with a configured overlap between adjacent chunks. Predictable and cheap, and the overlap prevents a sentence spanning a boundary from losing its context. The default choice where documents have no reliable structure.</p>
+<h4 id="semantic-chunking">Semantic Chunking</h4>
+<p><strong>Semantic.</strong> Splits fall on sentence or paragraph boundaries, bounded by a minimum and maximum size. Chunks read as coherent passages, which improves retrieval quality at the cost of variable chunk sizes.</p>
+<h4 id="hierarchical-chunking">Hierarchical Chunking</h4>
+<p><strong>Hierarchical.</strong> The document's own structure drives the split - document, section, subsection, paragraph - and the hierarchy is retained so a retrieved chunk can be traced back to its section. This is what the <strong>Preserve Structure</strong> option enables; <strong>Smart Splitting</strong> applies it where structure can be detected and falls back where it cannot.</p>
+<h3 id="4-embedding-models">4. Embedding Models</h3>
+<p>Converting text to vector representations:</p>
+<p>An embedding model is registered with the provider that serves it, the <strong>dimensions</strong> of the vectors it produces, and the <strong>maximum tokens</strong> it accepts per chunk. Dimensions must match the vector collection the model writes into - changing the model means re-embedding the collection, not just repointing it.</p>
+<h3 id="5-vector-databases">5. Vector Databases</h3>
+<p>Storing and searching embeddings:</p>
+<p>The vector database stores embeddings and serves similarity search. A collection names the database it uses and the collection name within it, so several MAGS collections can share one vector store without colliding.</p>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p><strong>The vector dimension must match the embedding model.</strong> Every embedding model produces
+vectors of a fixed length, and that length differs between models. Take the dimension from
+the model's own documentation and create both the schema field and the index with that
+value. A collection cannot be re-dimensioned after creation, so changing the embedding
+model means creating a new collection and reindexing the source documents.</p>
+</div>
+<h2 id="configuring-rag">Configuring RAG</h2>
+<p>Collections, chunking, embedding models and search parameters are all set up in the MAGS interface. See <a href="../../how-tos/ai-mags/configure-rag.html">Configure Agent RAG</a> for the step-by-step guide.</p>
+<h2 id="rag-workflows">RAG Workflows</h2>
+<h3 id="document-ingestion-workflow">Document Ingestion Workflow</h3>
+<p>Ingestion runs as a pipeline: upload and validate, extract text, chunk according to the collection's strategy, embed each chunk, then write vectors and metadata to the store. A failure at any stage leaves the collection unchanged rather than partially indexed.</p>
+<h3 id="query-processing-workflow">Query Processing Workflow</h3>
+<p>A query is analyzed for intent and keywords, embedded with the same model used for the collection, matched against the store, optionally reranked, and the surviving chunks are assembled into the context passed to the model. Using the same embedding model for query and content is what makes the comparison meaningful.</p>
+<h2 id="rag-patterns">RAG Patterns</h2>
+<h3 id="question-answering-pattern">Question-Answering Pattern</h3>
+<p><strong>Question and answer.</strong> A direct question retrieves the passages that answer it, and the model answers from those passages rather than from training. Best where the corpus contains explicit answers - procedures, schedules, specifications.</p>
+<h3 id="summarization-pattern">Summarization Pattern</h3>
+<p><strong>Summarization.</strong> A broader query retrieves many chunks across documents and the model condenses them. Useful for questions spanning a period or a document set, where no single passage holds the answer.</p>
+<h3 id="comparative-analysis-pattern">Comparative Analysis Pattern</h3>
+<p><strong>Comparison.</strong> The query retrieves passages about two or more subjects and the model contrasts them. This depends on the chunking keeping each subject's material coherent, which is where semantic or hierarchical chunking pays off.</p>
+<h2 id="performance-optimization">Performance Optimization</h2>
+<h3 id="indexing-strategies">Indexing Strategies</h3>
+<p>Index choice trades accuracy against speed:</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>Accuracy</th>
+<th>Suited to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flat</td>
+<td>Exact</td>
+<td>Small collections where every vector can be compared</td>
+</tr>
+<tr>
+<td>IVF</td>
+<td>Approximate</td>
+<td>Large collections; tune the number of probes to trade recall for latency</td>
+</tr>
+<tr>
+<td>HNSW</td>
+<td>High approximate</td>
+<td>Large collections needing low latency, at higher memory cost</td>
+</tr>
+</tbody>
+</table>
+<h3 id="caching-strategies">Caching Strategies</h3>
+<p>Caching operates at several levels - repeated queries served from a query cache, embeddings retained so unchanged content is not re-embedded, and frequently retrieved chunks held in memory. Each carries a time to live, since a cache outliving its source content returns confidently stale answers.</p>
+<h3 id="retrieval-optimization">Retrieval Optimization</h3>
+<p><strong>Hybrid search</strong> combines vector similarity with keyword matching, weighted toward the vector score. This recovers exact-term matches that pure vector search can miss - part numbers, error codes, proper nouns - without losing semantic recall.</p>
+<h2 id="quality-assurance">Quality Assurance</h2>
+<h3 id="relevance-metrics">Relevance Metrics</h3>
+<p>Retrieval is measured on precision (how many returned chunks were relevant), recall (how many relevant chunks were returned), and relevance of the final answer. Precision and recall pull against each other: raising <code>ragTopK</code> improves recall and degrades precision.</p>
+<h3 id="evaluation-methods">Evaluation Methods</h3>
+<p>Automated metrics are complemented by human review - experts sampling responses periodically, and user feedback captured on answers in use. Retrieval quality is domain-specific enough that scores alone do not establish it.</p>
+<h2 id="security-and-compliance">Security and Compliance</h2>
+<h3 id="access-control">Access Control</h3>
+<p>Access is controlled at document level: public content available to all agents, internal content to authenticated agents, and restricted content only to agents whose profile explicitly grants it. An agent cannot retrieve from a collection it has not been granted.</p>
+<h3 id="data-privacy">Data Privacy</h3>
+<p>Personal data is scanned for during ingestion and either redacted or excluded before embedding, so it never reaches the vector store. Handling it at ingestion rather than at query time means a later change to retrieval settings cannot expose it.</p>
+<h2 id="use-cases">Use Cases</h2>
+<h3 id="technical-support">Technical Support</h3>
+<p><strong>Technical support assistant.</strong> Collections cover product manuals, troubleshooting guides and known issues. Chunking is semantic so procedures stay intact, and <code>ragTopK</code> is kept low so answers cite a specific procedure rather than blending several.</p>
+<h3 id="compliance-checking">Compliance Checking</h3>
+<p><strong>Compliance validator.</strong> Collections cover regulatory documents and company policies. Retrieval favors precision over recall, and answers cite their source document, since an uncited compliance answer is not usable.</p>
+<h3 id="knowledge-management">Knowledge Management</h3>
+<p><strong>Organizational knowledge base.</strong> Collections cover internal wikis and process documentation. This is the broadest case, and the one that most benefits from hybrid search, since internal terminology is often exact-match rather than semantic.</p>
+<h2 id="integration-with-mags">Integration with MAGS</h2>
+<h3 id="agent-rag-access">Agent RAG Access</h3>
+<p>An agent's RAG access comes from its profile: the collection it reads (<strong><code>ragCollectionName</code></strong>), how many chunks to retrieve (<strong><code>ragTopK</code></strong>), and whether it also draws on the general collection (<strong><code>useGeneralRag</code></strong>).</p>
+<h3 id="team-rag-configuration">Team RAG Configuration</h3>
+<p>Collections can be shared across a team, so every agent on it retrieves from the same knowledge base and answers stay consistent between agents.</p>
+<h2 id="monitoring-and-analytics">Monitoring and Analytics</h2>
+<h3 id="usage-analytics">Usage Analytics</h3>
+<p>Collection analytics cover query volume, answer accuracy, retrieval latency, and which documents are actually retrieved. The last is the most useful for curation - content that is never retrieved is either redundant or badly chunked.</p>
+<h3 id="performance-monitoring">Performance Monitoring</h3>
+<p>Latency is tracked per stage - embedding the query, searching the store, and generating the answer - because a slow response has different causes at each stage and the remedies differ.</p>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="../../how-tos/ai-mags/configure-rag.html">Configure Agent RAG</a> - RAG setup guide</li>
+<li><a href="agents.html">Agents</a> - Agents using RAG capabilities</li>
+<li><a href="tools.html">Tools</a> - RAG as a tool for agents</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

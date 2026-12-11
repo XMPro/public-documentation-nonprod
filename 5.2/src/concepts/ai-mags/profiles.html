@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Profiles | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Profiles | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/concepts/ai-mags/profiles.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="profiles">Profiles</h1>
+
+<p>Profiles in MAGS are reusable templates that define the characteristics, capabilities, and default configurations for AI agents. They serve as blueprints for creating consistent agents with standardized behaviors and tools, similar to job descriptions in human organizations.</p>
+<h2 id="profile-purpose">Profile Purpose</h2>
+<p>A profile exists so that the decision about what an agent may do is made once, in one place, rather than repeated for every agent. Because agents reference their profile instead of copying it, that single decision propagates: new agents start from a configuration that is already proven, a correction made to the profile reaches every agent built from it, and the capabilities an agent can hold stay governed centrally rather than drifting as teams configure agents independently. The governance benefit is the one that matters most at scale, since an agent cannot acquire a tool or action its profile does not grant, and the profile is therefore where the boundary on agent behavior is actually set.</p>
+<h2 id="profile-structure">Profile Structure</h2>
+<h3 id="basic-properties">Basic Properties</h3>
+<p>A profile carries identity and the model configuration agents created from it will use:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Id</td>
+<td>Stable identifier agents reference</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>Display name in the profile list</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>What kind of agent the profile produces</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>Groups related profiles</td>
+</tr>
+<tr>
+<td>Experience</td>
+<td>The seniority the agent adopts in its reasoning</td>
+</tr>
+<tr>
+<td>Model provider / Model name</td>
+<td>Which LLM agents from this profile use</td>
+</tr>
+<tr>
+<td>Max tokens</td>
+<td>Ceiling on a single model call</td>
+</tr>
+<tr>
+<td>Active</td>
+<td>Whether new agents may be created from the profile</td>
+</tr>
+</tbody>
+</table>
+<h3 id="capability-definition">Capability Definition</h3>
+<p>Capabilities are the tools and actions a profile grants. Both are chosen from the configured libraries rather than declared free-form, so an agent can only use what its profile has selected. A profile granting a query tool, a statistical calculator, and a report generator produces agents that can do those three things and nothing else.</p>
+<h3 id="behavioral-configuration">Behavioral Configuration</h3>
+<p>Behavioral settings shape how the agent reasons rather than what it can do: its decision style, the form its responses take, the technical level it pitches communication at, and whether it adapts from outcomes. These are expressed through the profile's system prompt and experience level.</p>
+<h2 id="profile-types">Profile Types</h2>
+<p>Profiles are grouped by category, and the category a profile belongs to says more about the shape of its configuration than about any difference in how the platform runs it. The four groupings below are the common ones.</p>
+<h3 id="analytical-profiles">Analytical Profiles</h3>
+<p>Analytical profiles produce agents whose output is understanding rather than action. Their configuration is weighted toward read access and computation: query tools, statistical and modeling capability, and the actions needed to turn results into something a person or another agent can use. Their system prompts typically emphasize rigor and the stating of uncertainty, because an analytical agent that sounds confident about a weak result is worse than one that says so.</p>
+<h3 id="operational-profiles">Operational Profiles</h3>
+<p>Operational profiles produce agents that keep systems and processes running. Their configuration favors monitoring tools, scheduling and workflow capability, and actions that change system state. Because these agents act rather than report, their profiles are where execution guardrails belong: approval requirements on consequential actions, and constraints that bound what the agent may change without a person involved.</p>
+<h3 id="communication-profiles">Communication Profiles</h3>
+<p>Communication profiles produce agents whose work product is a message. Their configuration centers on the sources they draw content from and the channels they deliver through, and their behavioral settings carry unusual weight, since tone, technical level, and response format are the substance of the output rather than a presentation detail on top of it.</p>
+<h3 id="decision-profiles">Decision Profiles</h3>
+<p>Decision profiles produce agents that evaluate options and recommend or select among them. Their configuration combines the read access of an analytical profile with the scoring and evaluation capability needed to rank alternatives. The distinguishing setting is decision authority: how far the agent may commit on its own, and where it must escalate. In a team using the Orchestrator and Guardian roles, this is the profile-level expression of that separation of duties.</p>
+<div class="NOTE">
+<h5>Note</h5>
+<p>Profile categories are for organization. Which runtime path an agent follows is set by its <a href="agents.html#agent-types">agent type</a>, not by its profile category.</p>
+</div>
+<h2 id="profile-components">Profile Components</h2>
+<h3 id="default-prompts">Default Prompts</h3>
+<p>The <strong>system prompt</strong> establishes the agent's role, the steps it should follow, and the form its output should take. Placeholders such as a domain name are substituted when an agent is created from the profile, so one profile can produce agents specialized to different areas without duplicating the prompt.</p>
+<h3 id="tool-configuration">Tool Configuration</h3>
+<p>Tool grants can be qualified. A database query tool might be restricted to read-only access against named databases, with a row limit and a timeout, so the same tool behaves differently depending on which profile granted it.</p>
+<h3 id="action-permissions">Action Permissions</h3>
+<p>Action grants can be qualified the same way: the scope the action operates over, whether the data it sees is filtered, and whether execution requires approval before it proceeds.</p>
+<h3 id="constraints-and-boundaries">Constraints and Boundaries</h3>
+<p>Profiles are also where data-access boundaries belong conceptually. The classification level an agent may read up to, the regions its data may come from, and how far back in time it may look are all set here, and restricting at the profile means every agent created from it inherits the same boundary.</p>
+<h2 id="profile-inheritance">Profile Inheritance</h2>
+<h3 id="base-profiles">Base Profiles</h3>
+<p>Profiles can inherit. A base profile holds the capabilities common to a family, such as data access, report generation, and metric calculation, and specialized profiles extend it rather than repeating those grants.</p>
+<h3 id="extended-profiles">Extended Profiles</h3>
+<p>A financial analyst profile extending that base adds only what is specific to it: financial modeling and risk calculation tools, and a system prompt covering the domain. Changes to the base propagate to everything extending it.</p>
+<h3 id="profile-hierarchies">Profile Hierarchies</h3>
+<pre><code>Base Analyst Profile
+├── Data Analyst Profile
+│   ├── Financial Analyst Profile
+│   └── Operations Analyst Profile
+└── Business Analyst Profile
+    ├── Process Analyst Profile
+    └── Requirements Analyst Profile
+</code></pre>
+<h2 id="profile-versioning">Profile Versioning</h2>
+<h3 id="version-management">Version Management</h3>
+<p>Profiles are versioned, and the profile history records each change with its date and what changed. Because agents reference a profile rather than copying it, revising a profile changes the agents created from it, and the version history is how that is traced.</p>
+<h3 id="compatibility">Compatibility</h3>
+<p>A profile can declare compatibility requirements: the minimum agent version it supports, the tool and action versions it depends on, and any features it has deprecated. These are checked when the profile is applied, so an incompatible pairing fails at assignment rather than at run time.</p>
+<h2 id="profile-selection-criteria">Profile Selection Criteria</h2>
+<h3 id="when-to-use-profiles">When to Use Profiles</h3>
+<p>Profiles pay off wherever agents repeat. A single one-off agent can be configured directly; the moment there are several with the same shape, configuring each independently means they drift apart:</p>
+<ul>
+<li><strong>Multiple Similar Agents</strong>: When creating several agents with similar roles</li>
+<li><strong>Standardization Required</strong>: Ensuring consistent behavior across agents</li>
+<li><strong>Rapid Deployment</strong>: Quick agent creation with tested configurations</li>
+<li><strong>Governance Needs</strong>: Controlling agent capabilities centrally</li>
+</ul>
+<h3 id="choosing-the-right-profile">Choosing the Right Profile</h3>
+<p>Consider:</p>
+<ol>
+<li><strong>Primary Function</strong>: What is the agent's main purpose?</li>
+<li><strong>Required Tools</strong>: What capabilities are needed?</li>
+<li><strong>Interaction Level</strong>: Will it interact with users?</li>
+<li><strong>Decision Authority</strong>: What decisions can it make?</li>
+<li><strong>Data Access</strong>: What information does it need?</li>
+</ol>
+<h2 id="integration-with-agents">Integration with Agents</h2>
+<h3 id="creating-agents-from-profiles">Creating Agents from Profiles</h3>
+<p>An agent created from a profile can override individual settings without detaching from it. A line-specific monitor might take a production monitoring profile and override only the line it watches and its sensing interval, inheriting everything else, so profile changes still reach it.</p>
+<h3 id="profile-updates-cascade">Profile Updates Cascade</h3>
+<p>When a profile is updated:</p>
+<ol>
+<li>All agents using the profile are notified</li>
+<li>Non-customized settings are updated</li>
+<li>Customized settings are preserved</li>
+<li>Validation ensures compatibility</li>
+</ol>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="agents.html">Agents</a> - Agents created from profiles</li>
+<li><a href="tools.html">Tools</a> - Capabilities available to profiles</li>
+<li><a href="../../how-tos/ai-mags/manage-agent-profiles.html">Managing Agent Profiles</a> - Practical profile management guide</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

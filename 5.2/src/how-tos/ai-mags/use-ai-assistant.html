@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Use AI Assistant | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Use AI Assistant | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/how-tos/ai-mags/use-ai-assistant.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="use-ai-assistant">Use AI Assistant</h1>
+
+<p>This guide explains how to interact with MAGS AI agents through the chat-based AI Assistant interface for natural language queries, task execution, and insights.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Access to the MAGS application</li>
+<li>At least one configured team with assistant agents</li>
+<li>Understanding of available agent capabilities</li>
+</ul>
+<h2 id="accessing-ai-assistant">Accessing AI Assistant</h2>
+<ol>
+<li>Open the <strong>MAGS</strong> application</li>
+<li>Click the <strong>AI Assistant</strong> icon (chat bubble) or navigate to <strong>AI Assistant</strong></li>
+<li>The chat interface opens with:
+<ul>
+<li>Conversation panel (center)</li>
+<li>Available agents/teams (left)</li>
+<li>Context and history (right)</li>
+</ul>
+</li>
+</ol>
+<h2 id="getting-started">Getting Started</h2>
+<h3 id="first-interaction">First Interaction</h3>
+<p>When you first open AI Assistant:</p>
+<p>On opening, the assistant introduces itself and lists what it can do - answer questions about your data, analyze performance metrics, generate reports, execute workflows, and troubleshoot issues - then invites your first question.</p>
+<h3 id="selecting-context">Selecting Context</h3>
+<p>Choose the context for your conversation:</p>
+<p><strong>Team Selection:</strong></p>
+<ol>
+<li>Click <strong>Select Team</strong> dropdown</li>
+<li>Choose from available teams:
+<ul>
+<li>Production Operations</li>
+<li>Quality Assurance</li>
+<li>Customer Service</li>
+<li>Analytics</li>
+</ul>
+</li>
+<li>Assistant connects to team's agents</li>
+</ol>
+<p><strong>Agent Selection:</strong></p>
+<ol>
+<li>For specific agent interaction</li>
+<li>Click <strong>Direct Agent</strong> option</li>
+<li>Select individual agent:
+<ul>
+<li>Data Analyst Agent</li>
+<li>Report Generator Agent</li>
+<li>System Monitor Agent</li>
+</ul>
+</li>
+</ol>
+<h2 id="natural-language-interactions">Natural Language Interactions</h2>
+<h3 id="asking-questions">Asking Questions</h3>
+<p>Type questions naturally:</p>
+<p><strong>Data queries.</strong> Ask for a metric in plain language. The assistant answers with the current value, how it has moved, and a breakdown where the underlying data supports one:</p>
+<blockquote>
+<p><strong>You:</strong> What's our current production efficiency?</p>
+<p><strong>Assistant:</strong> Current production efficiency is 87.3%, a 2.1% improvement on yesterday - Line A at 92%, Line B at 85%, Line C at 85%.</p>
+</blockquote>
+<p>Ask for a time range and the reply covers the whole period, with a chart rendered alongside the figures:</p>
+<blockquote>
+<p><strong>You:</strong> Show me quality metrics for the past week</p>
+<p><strong>Assistant:</strong> Over the past 7 days: average quality rate 95.2%, defect rate 4.8%, first pass yield 93.7%, and 3 customer complaints - down from 7 the week before.</p>
+</blockquote>
+<p><strong>Analysis requests.</strong> Ask why something happened and the assistant returns the contributing causes with the time windows they occurred in, and quantifies the combined impact:</p>
+<blockquote>
+<p><strong>You:</strong> Analyze why production dropped yesterday afternoon</p>
+<p><strong>Assistant:</strong> Three causes: a raw material shortage on Line B between 14:30 and 15:45, unplanned maintenance on Line A from 16:00 to 16:30, and shift-change delays around 15:00. Combined impact was -12% production for the afternoon shift.</p>
+</blockquote>
+<p>Ask about patterns rather than a single event and the reply generalizes across the period, including correlations where the data supports them:</p>
+<blockquote>
+<p><strong>You:</strong> What patterns do you see in our defect rates?</p>
+<p><strong>Assistant:</strong> Defects run about 15% higher on night shifts and spike roughly 8% after maintenance windows, while experienced operators see 22% fewer. There is also a moderate correlation with humidity.</p>
+</blockquote>
+<h3 id="requesting-actions">Requesting Actions</h3>
+<p>Ask the assistant to perform tasks:</p>
+<p><strong>Report generation.</strong> Ask for a report and the assistant builds it, confirms what it produced, and offers actions to view, download, or send it:</p>
+<blockquote>
+<p><strong>You:</strong> Generate a daily production report for management</p>
+<p><strong>Assistant:</strong> Report generated - covering yesterday, as a PDF, with executive summary, KPIs, production detail, quality metrics, and issues. Ready to send to the management distribution list.</p>
+</blockquote>
+<p>Comparative reports work the same way, with the assistant summarizing the difference and what drove it:</p>
+<blockquote>
+<p><strong>You:</strong> Create a comparison report between this week and last week</p>
+<p><strong>Assistant:</strong> This week ran 87% efficiency and 95% quality against 84% and 93% last week - a 3-point efficiency gain and 2-point quality gain, driven mainly by better scheduling and reduced downtime.</p>
+</blockquote>
+<p><strong>Workflow execution.</strong> Named workflows run on request, with each step confirmed as it completes:</p>
+<blockquote>
+<p><strong>You:</strong> Run the end-of-day checklist</p>
+<p><strong>Assistant:</strong> Production lines secured, quality reports submitted, inventory updated, maintenance schedule confirmed, next shift briefed. All tasks completed.</p>
+</blockquote>
+<p>Workflows that produce a result report it alongside the steps:</p>
+<blockquote>
+<p><strong>You:</strong> Trigger data quality validation</p>
+<p><strong>Assistant:</strong> Completeness 98%, no accuracy anomalies detected, all consistency checks passed, quality scores updated. Overall quality score 96 out of 100.</p>
+</blockquote>
+<h2 id="advanced-features">Advanced Features</h2>
+<h3 id="multi-turn-conversations">Multi-Turn Conversations</h3>
+<p>Maintain context across interactions:</p>
+<p>The assistant keeps context across turns, so follow-up questions do not need to restate the subject:</p>
+<blockquote>
+<p><strong>You:</strong> What's our best performing product line?</p>
+<p><strong>Assistant:</strong> Product Line A, at 94% efficiency and a 97% quality rating.</p>
+<p><strong>You:</strong> Why is it performing so well?</p>
+<p><strong>Assistant:</strong> Newer equipment installed six months ago, dedicated senior operators, an optimized workflow from a recent study, and tighter raw-material quality control.</p>
+<p><strong>You:</strong> Should we apply the same approach to other lines?</p>
+<p><strong>Assistant:</strong> Yes - in priority order: upgrade Line C equipment, cross-train operators from Line A, then adopt Line A's quality control process. Estimated gain is around 7 points of efficiency across all lines.</p>
+</blockquote>
+<h3 id="rag-enhanced-responses">RAG-Enhanced Responses</h3>
+<p>Leverage knowledge base:</p>
+<p>When RAG is configured, answers are drawn from your documented procedures rather than generated, and the reply cites the source document:</p>
+<blockquote>
+<p><strong>You:</strong> What's the procedure for handling a quality alert?</p>
+<p><strong>Assistant:</strong> Within the first five minutes, stop the affected line, isolate suspect product, and notify the quality supervisor. Over the next half hour, collect samples for testing, review process parameters, and interview operators. Then implement the corrective action, document it in the quality system, and resume production once approved. <em>(Source: QA Manual, section 4.3)</em></p>
+</blockquote>
+<h3 id="collaborative-problem-solving">Collaborative Problem Solving</h3>
+<p>Work with multiple agents:</p>
+<p>Some requests are answered by several agents working together. The assistant shows which agent contributed what before presenting the combined result:</p>
+<blockquote>
+<p><strong>You:</strong> Help me optimize next week's production schedule</p>
+<p><strong>Assistant:</strong> The planning agent analyzed demand and returned volumes for the three products. The optimization agent sequenced them to minimize changeover, cutting it by about 23%. The resource agent confirmed materials are available and flagged the Wednesday maintenance window.</p>
+<p>The resulting schedule runs Product A early in the week, Product C around the maintenance window, and Product B to close - lifting expected efficiency from 87% to roughly 91%.</p>
+</blockquote>
+<h2 id="interface-features">Interface Features</h2>
+<h3 id="chat-controls">Chat Controls</h3>
+<p><strong>Message Actions:</strong></p>
+<ul>
+<li>Copy response</li>
+<li>Share conversation</li>
+<li>Export transcript</li>
+<li>Rate response</li>
+<li>Report issue</li>
+</ul>
+<p><strong>Formatting Options:</strong></p>
+<ul>
+<li>Tables for structured data</li>
+<li>Charts for visualizations</li>
+<li>Code blocks for formulas</li>
+<li>Bullet points for lists</li>
+<li>Links to detailed views</li>
+</ul>
+<h3 id="context-panel">Context Panel</h3>
+<p>View current context:</p>
+<p><strong>Active context.</strong> The context panel shows what the assistant is currently working against:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Team</td>
+<td>The team scoping the conversation</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>How many of that team's agents are active</td>
+</tr>
+<tr>
+<td>Time range</td>
+<td>The window queries are answered over</td>
+</tr>
+<tr>
+<td>Data sources</td>
+<td>Which systems the assistant may read</td>
+</tr>
+<tr>
+<td>Permissions</td>
+<td>What it may do - read, analyze, report</td>
+</tr>
+</tbody>
+</table>
+<h3 id="history-and-sessions">History and Sessions</h3>
+<p>Manage conversation history:</p>
+<p><strong>Session Management:</strong></p>
+<ul>
+<li>Save current session</li>
+<li>Load previous session</li>
+<li>Search conversation history</li>
+<li>Export conversations</li>
+<li>Clear history</li>
+</ul>
+<p><strong>Bookmarks:</strong></p>
+<ul>
+<li>Bookmark important responses</li>
+<li>Create knowledge snippets</li>
+<li>Share with team</li>
+<li>Build FAQ library</li>
+</ul>
+<h2 id="customization">Customization</h2>
+<h3 id="preferences">Preferences</h3>
+<p>Configure assistant behavior:</p>
+<p><strong>Response settings.</strong> Five preferences control how the assistant replies:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Response style</td>
+<td>Brief, detailed, or technical</td>
+</tr>
+<tr>
+<td>Auto-visualize</td>
+<td>Render charts automatically where the data suits one</td>
+</tr>
+<tr>
+<td>Confirm actions</td>
+<td>Ask before executing anything that changes state</td>
+</tr>
+<tr>
+<td>Show sources</td>
+<td>Cite the data source or document behind an answer</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>Interface language</td>
+</tr>
+</tbody>
+</table>
+<h3 id="custom-commands">Custom Commands</h3>
+<p>Create shortcuts:</p>
+<p><strong>Command Examples:</strong></p>
+<pre><code>/daily - Generate daily report
+/status - Show system status
+/efficiency - Current efficiency metrics
+/alert - Show active alerts
+/help - Display available commands
+</code></pre>
+<h3 id="saved-queries">Saved Queries</h3>
+<p>Save frequently used queries:</p>
+<p><strong>Query Library:</strong></p>
+<ul>
+<li>&quot;Daily production summary&quot;</li>
+<li>&quot;Quality trends analysis&quot;</li>
+<li>&quot;Shift comparison report&quot;</li>
+<li>&quot;Inventory status check&quot;</li>
+<li>&quot;Maintenance schedule review&quot;</li>
+</ul>
+<h2 id="integration-features">Integration Features</h2>
+<h3 id="external-tools">External Tools</h3>
+<p>Connect with other systems:</p>
+<p><strong>Email integration.</strong> The assistant can send a report directly, confirming the recipient, subject, and attachment:</p>
+<blockquote>
+<p><strong>You:</strong> Email the production report to John</p>
+<p><strong>Assistant:</strong> Sent - daily production report, attached as a PDF.</p>
+</blockquote>
+<p><strong>Calendar integration.</strong> Meeting requests are checked against attendee availability, and the assistant offers candidate times to confirm:</p>
+<blockquote>
+<p><strong>You:</strong> Schedule a review meeting for these results</p>
+<p><strong>Assistant:</strong> Based on availability, the options are tomorrow morning, tomorrow afternoon, or Thursday morning. Confirm one and I'll send the invitation.</p>
+</blockquote>
+<h3 id="api-access">API Access</h3>
+<p>Programmatic assistant access:</p>
+<p><strong>API Endpoints:</strong></p>
+<pre><code class="lang-yaml">API:
+  Chat:
+    Endpoint: POST /api/assistant/chat
+    Body:
+      message: &quot;Your question&quot;
+      context: &quot;team_id&quot;
+      session: &quot;session_id&quot;
+    Response:
+      answer: &quot;Assistant response&quot;
+      actions: [&quot;actions taken&quot;]
+      visualizations: [&quot;chart_urls&quot;]
+</code></pre>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="common-issues">Common Issues</h3>
+<p><strong>Assistant Not Responding:</strong></p>
+<ul>
+<li>Check internet connection</li>
+<li>Verify agent status</li>
+<li>Refresh browser</li>
+<li>Clear cache</li>
+</ul>
+<p><strong>Incorrect Answers:</strong></p>
+<ul>
+<li>Verify data sources are current</li>
+<li>Check agent permissions</li>
+<li>Review context settings</li>
+<li>Validate RAG configuration</li>
+</ul>
+<p><strong>Actions Not Executing:</strong></p>
+<ul>
+<li>Confirm permissions</li>
+<li>Check action availability</li>
+<li>Verify system status</li>
+<li>Review error logs</li>
+</ul>
+<h3 id="getting-help">Getting Help</h3>
+<p><strong>Help Commands:</strong></p>
+<pre><code>/help - Show available commands
+/capabilities - List what I can do
+/status - Check system status
+/feedback - Provide feedback
+/support - Contact support
+</code></pre>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="effective-queries">Effective Queries</h3>
+<ol>
+<li><strong>Be Specific</strong>: Include relevant details</li>
+<li><strong>Provide Context</strong>: Mention time frames, products</li>
+<li><strong>One Topic</strong>: Focus on single issue</li>
+<li><strong>Follow Up</strong>: Ask clarifying questions</li>
+<li><strong>Use Examples</strong>: Provide sample data if needed</li>
+</ol>
+<h3 id="session-management">Session Management</h3>
+<ol>
+<li><strong>Name Sessions</strong>: Use descriptive names</li>
+<li><strong>Regular Saves</strong>: Save important conversations</li>
+<li><strong>Clear Context</strong>: Start fresh for new topics</li>
+<li><strong>Export Results</strong>: Keep records of insights</li>
+<li><strong>Share Knowledge</strong>: Distribute useful findings</li>
+</ol>
+<h3 id="security">Security</h3>
+<ol>
+<li><strong>Sensitive Data</strong>: Avoid sharing confidential information</li>
+<li><strong>Verify Actions</strong>: Review before confirming</li>
+<li><strong>Access Control</strong>: Use appropriate permissions</li>
+<li><strong>Audit Trail</strong>: All actions are logged</li>
+<li><strong>Compliance</strong>: Follow data policies</li>
+</ol>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><a href="use-wizards.html">Use Wizards</a> - Guided AI-powered workflows</li>
+<li><a href="manage-agents.html">Manage Agents</a> - Configure assistant agents</li>
+<li><a href="configure-rag.html">Configure Agent RAG</a> - Enhance assistant knowledge</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Teams | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Teams | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/concepts/ai-mags/teams.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="teams">Teams</h1>
+
+<p>Teams in MAGS are organizational units that group AI agents together to achieve specific business objectives. Like human teams, AI teams have defined goals, responsibilities, and performance metrics that guide their collaborative efforts.</p>
+<h2 id="team-structure">Team Structure</h2>
+<p>A team is defined by its identity, the agents assigned to it, and the goals and boundaries those agents work within. The team ID follows the pattern <code>SITE-AREA-FUNCTION-TEAM-VERSION</code>, which keeps teams distinguishable at scale and encodes where the team sits and what it does. Name, description, category, and location are the metadata that monitoring and reporting group by. Objectives state what the team is expected to achieve and compliance requirements state the regulatory and operational limits it must respect, while the objective functions turn both into a number the team can be measured against.</p>
+<h2 id="team-properties">Team Properties</h2>
+<h3 id="basic-information">Basic Information</h3>
+<p>Identity and placement. The team ID encodes location and function so teams remain distinguishable at scale, and category and location are what monitoring and reporting group by.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Team ID</td>
+<td>Unique identifier, for example <code>DALLAS-PROD-QUAL-TEAM-001</code></td>
+</tr>
+<tr>
+<td>Name</td>
+<td>Descriptive team name</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Detailed purpose and scope</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>Classification for organizational grouping</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>Physical or logical deployment location</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>Team configuration version number</td>
+</tr>
+<tr>
+<td>Active Status</td>
+<td>Whether the team is currently operational</td>
+</tr>
+</tbody>
+</table>
+<h3 id="objectives-and-compliance">Objectives and Compliance</h3>
+<p>What the team is for and the boundaries it works inside. Objectives drive the objective function; compliance requirements and policy constraints bound it, so a team cannot pursue its goals in ways the organization has ruled out.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objectives</td>
+<td>Specific goals the team works toward</td>
+</tr>
+<tr>
+<td>Compliance Requirements</td>
+<td>Regulatory standards the team must follow</td>
+</tr>
+<tr>
+<td>Operating Principles</td>
+<td>Guidelines for team behavior</td>
+</tr>
+<tr>
+<td>Policy Constraints</td>
+<td>Rules and boundaries for operations</td>
+</tr>
+</tbody>
+</table>
+<h3 id="performance-measurement">Performance Measurement</h3>
+<p>Every team carries two objective functions rather than one, because business and technical performance can diverge. A team can hit its business targets while consuming far more resource than it should, and a single combined score would hide that.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business Objective Function</td>
+<td>Measures business outcomes such as revenue, efficiency, and satisfaction</td>
+</tr>
+<tr>
+<td>Technical Objective Function</td>
+<td>Measures technical performance such as accuracy, speed, and resource usage</td>
+</tr>
+</tbody>
+</table>
+<h2 id="team-types">Team Types</h2>
+<p>MAGS does not enforce a fixed set of team types. Category is a free-form classification, so teams are grouped by whatever scheme suits the organization. The four categories below are the ones most deployments settle on, described here as a starting point rather than as built-in options.</p>
+<h3 id="production-teams">Production Teams</h3>
+<p>A production team works against the manufacturing process itself. Its agents watch production metrics as they arrive, adjust schedules when throughput or demand shifts, hold output against quality standards, and coordinate maintenance so planned work does not collide with production runs. The defining characteristic is that the team acts on the process while it is running rather than reporting on it afterwards.</p>
+<h3 id="service-teams">Service Teams</h3>
+<p>A service team faces the customer rather than the plant. Its agents answer queries, work issues through to resolution, and read feedback for patterns worth acting on. What separates it from the others is the escalation path: a service team is expected to recognize the limit of what it can resolve and hand the case to a person, so the boundary between automated and human handling is part of the team's design rather than an exception to it.</p>
+<h3 id="analytics-teams">Analytics Teams</h3>
+<p>An analytics team produces understanding rather than action. Its agents analyze trends across collected data, generate the reports that other teams and people work from, predict outcomes, and identify anomalies. Because its output is information, an analytics team is usually measured on the accuracy and timeliness of what it produces rather than on any change it makes directly.</p>
+<h3 id="operations-teams">Operations Teams</h3>
+<p>An operations team keeps the surrounding systems running. Its agents monitor system health, respond to alerts, execute routine procedures, and maintain compliance. Where a production team optimizes a process, an operations team maintains a steady state, which makes reliability and response time its natural measures.</p>
+<h2 id="team-lifecycle">Team Lifecycle</h2>
+<h3 id="1-creation">1. Creation</h3>
+<p>A team is created by stating what it is for before any agent does any work. Objectives and scope, the initial agent assignments, the performance metrics the team will be judged on, and the compliance requirements it must meet are all established at this point. These choices determine what every later stage has to work with, so creation deserves more time than its brevity suggests.</p>
+<h3 id="2-configuration">2. Configuration</h3>
+<p>Configuration turns that intent into settings the platform can act on. The team is assigned a location, its business and technical objective functions are defined, policy constraints are applied, and each agent is given its role within the team. Nothing here changes what the team is for; it establishes how the platform will measure and bound it.</p>
+<h3 id="3-deployment">3. Deployment</h3>
+<p>Deployment places the configured team into a production environment, at a specific location and within a specific business unit. This is the boundary between cheap, reversible change and change that carries consequences: before deployment the team is a definition, and after it the team is acting in an operational context.</p>
+<h3 id="4-operation">4. Operation</h3>
+<p>In operation the team executes its assigned tasks, its agents collaborate toward the shared objectives, and the team produces the performance data that everything downstream depends on. Teams adapt to changing conditions during this stage, within the bounds their policy constraints allow.</p>
+<h3 id="5-optimization">5. Optimization</h3>
+<p>Optimization acts on what operation revealed. Performance analysis identifies where the team is falling short, and the response may be adjusting agent configuration, refining the weightings in the objective function, or updating policies. This feeds back into operation rather than ending the lifecycle, so a team is optimized continuously rather than once.</p>
+<h2 id="team-collaboration">Team Collaboration</h2>
+<h3 id="agent-coordination">Agent Coordination</h3>
+<p>Agents on a team do not work in isolation. They share what they observe, so an agent acting on one part of a process has the context the others have gathered. They coordinate their actions so two agents do not respond to the same condition in conflicting ways. They distribute work according to the roles set during configuration. What holds this together is that the team is measured as a unit: an agent optimizing its own outcome at the team's expense shows up in the team's score rather than being hidden by it.</p>
+<h3 id="communication-patterns">Communication Patterns</h3>
+<p>How agents coordinate depends on the team's shape. Hierarchical patterns suit teams with a clear orchestrator; peer-to-peer suits teams of equals. Most real teams mix them:</p>
+<ul>
+<li><strong>Hierarchical</strong>: Team leader agents coordinate others</li>
+<li><strong>Peer-to-peer</strong>: Agents communicate directly</li>
+<li><strong>Broadcast</strong>: Information shared with all team members</li>
+<li><strong>Targeted</strong>: Specific agent-to-agent communication</li>
+</ul>
+<h2 id="performance-management">Performance Management</h2>
+<h3 id="objective-functions">Objective Functions</h3>
+<p>Mathematical formulas that combine multiple metrics:</p>
+<pre><code>Team Performance = 0.4 × Efficiency + 0.3 × Quality - 0.3 × Cost
+</code></pre>
+<h3 id="key-metrics">Key Metrics</h3>
+<p>Four dimensions are tracked for every team, deliberately spanning outcome and cost. Reading efficiency without cost, or quality without compliance, gives a flattering and incomplete picture:</p>
+<ul>
+<li><strong>Efficiency</strong>: Task completion rate and speed</li>
+<li><strong>Quality</strong>: Accuracy and error rates</li>
+<li><strong>Cost</strong>: Resource consumption</li>
+<li><strong>Compliance</strong>: Adherence to policies</li>
+</ul>
+<h3 id="performance-tracking">Performance Tracking</h3>
+<p>The same metrics surface in different views depending on the question being asked: current state, movement over time, standing against comparable teams, and departure from the norm.</p>
+<ul>
+<li>Real-time monitoring dashboards</li>
+<li>Historical trend analysis</li>
+<li>Comparative team metrics</li>
+<li>Alert generation for anomalies</li>
+</ul>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="agents.html">Agents</a> - Individual AI entities within teams</li>
+<li><a href="objective-functions.html">Objective Functions</a> - Performance measurement formulas</li>
+<li><a href="../../how-tos/ai-mags/manage-teams.html">Managing Teams</a> - Practical team management guide</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

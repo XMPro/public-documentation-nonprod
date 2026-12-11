@@ -157,6 +157,118 @@
 <p><strong>3</strong> If the Stream Host needs more resources, consider increasing the RAM before adding additional CPU cores as Stream Hosts perform in-memory processing of events.</p>
 <p><strong>4</strong> High volumes of recommendations may require additional compute and storage.</p>
 </div>
+<h2 id="mags-sizing">MAGS Sizing</h2>
+<p>Deployments that run <a href="../../../concepts/ai-mags/index.html">MAGS</a> need resources beyond the table above. MAGS adds a graph database (Neo4j) for structural memory, a vector database (Milvus) for semantic memory and RAG, a time-series database (TimescaleDB) for episodic memory, and — where inference must stay on-premises — a local LLM runtime (Ollama) with a GPU.</p>
+<p>The following is a reference allocation for a MAGS-enabled proof-of-concept or pilot deployment on a single host, grouped into three tiers. The Database and Application tiers cover the same components as the table above; the Knowledge tier is MAGS-specific.</p>
+<h3 id="database-sql-server">Database (SQL Server)</h3>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Allocation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>7 cores (SQL Server 4 + OS 3)</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>24 GB (SQL Server 16 + OS 8)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="application-xmpro">Application (XMPro)</h3>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Allocation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>11 cores (XMPro 8 + OS 3)</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>42 GB (XMPro 32 + OS 10)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="knowledge-gpu--mags-specific-components">Knowledge (GPU) — MAGS-specific components</h3>
+<p>Neo4j · Milvus · Ollama · TimescaleDB</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Allocation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>23 cores (Neo4j 4 · Milvus 8 · Ollama 8 · TimescaleDB 3)</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>64 GB (Neo4j 8 · Milvus 16 · Ollama 32 · TimescaleDB 8)</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>24 GB VRAM — RTX 4090 initially, moved to an NVIDIA L4 eventually</td>
+</tr>
+</tbody>
+</table>
+<h3 id="totals-across-all-three-tiers">Totals across all three tiers</h3>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>41 cores</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>130 GB</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>1.12 TB NVMe SSD</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>24 GB VRAM (RTX 4090 → L4)</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>1–10 GbE</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mags-scaling-guidance">MAGS Scaling Guidance</h3>
+<p>Where to invest, and where to hold at baseline.</p>
+<p><strong>LLM / GPU (Ollama + GPU)</strong> — the primary cost lever.</p>
+<ul>
+<li><strong>Economise</strong> only if a hosted LLM (OpenAI / Azure OpenAI) is permitted: that removes the Ollama allocation (8 cores / 32 GB) and the GPU — the single largest saving on the box.</li>
+<li><strong>Invest</strong> if the LLM must remain on-premises or air-gapped: larger models or low-latency multi-agent concurrency warrant an L40S / A100-class GPU and 48–64 GB for Ollama rather than the 24 GB L4.</li>
+</ul>
+<p><strong>MAGS memory (TimescaleDB + Neo4j + Milvus)</strong> — prioritise; do not trim. MAGS reads and writes all three on every agent cycle: time-series state (TimescaleDB), agent memory graph (Neo4j), and vector / semantic memory + RAG (Milvus). These are the hot path, so size them for headroom.</p>
+<ul>
+<li><strong>TimescaleDB</strong> scales with tags × frequency × retention. Baseline 3–4 cores / 8 GB covers POC scale; invest to 4–8 cores / 16–32 GB plus fast NVMe for 1000+ tags at 1 s resolution with months of retention.</li>
+<li><strong>Milvus</strong> scales with agent-memory volume and RAG corpus. Invest to 8–16 cores / 32 GB+ as vector counts grow (500k → 5M+) or query concurrency rises.</li>
+<li><strong>Neo4j</strong> grows with agent-memory history and the HAZOP / knowledge graph. Hold 4 cores / 8 GB at POC, but give it room to grow — under sustained autonomous operation the memory graph is continuously written, so it is not a fixed overhead.</li>
+</ul>
+<p><strong>XMPro (application tier)</strong> — scales with data streams, use cases, and concurrency, roughly linearly. 8 cores / 32 GB comfortably covers ~10–15 use cases; add ~2 cores / 8 GB per additional heavy stream cluster.</p>
+<p><strong>SQL Server</strong> — moderate. 4 cores / 16 GB suffices unless heavy transactional recommendation or reporting load drives it to 8 cores / 32 GB.</p>
+<p><strong>Storage and network</strong> — 1.12 TB NVMe suits initial deployments; grow storage with TimescaleDB retention. 1 GbE handles the data rates; 10 GbE only matters when co-located with a high-throughput historian feed.</p>
 <h2 id="single-server-vs-multi-server-deployment">Single-Server vs Multi-Server Deployment</h2>
 <p>For smaller deployments, all XMPro components can run on a single server. For medium to large deployments, consider distributing components across multiple servers:</p>
 <table>
@@ -210,7 +322,7 @@
 
   <div class="last-modified">
     <hr />
-    <p><small><em>Last modified: December 09, 2026</em></small></p>
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
   </div>
 </article>
 

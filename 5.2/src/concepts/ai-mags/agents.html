@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>MAGS Agents | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="MAGS Agents | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/concepts/ai-mags/agents.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="mags-agents">MAGS Agents</h1>
+
+<p>Agents are individual AI entities within MAGS that perform specific tasks and make decisions. Each agent has defined capabilities, tools, and responsibilities, functioning as a specialist team member with expertise in particular domains.</p>
+<h2 id="agent-structure">Agent Structure</h2>
+<p>An agent is built from a profile, which supplies its base capabilities, and a set of configuration that specializes it. Its identity distinguishes it from every other agent; its type determines which runtime path it follows; its tools and actions define what it can reach and what it can do; and its prompts shape how it reasons and responds. The objective function then measures the result. Of these, the profile is the most consequential choice, because an agent cannot exceed what its profile grants.</p>
+<h2 id="agent-types">Agent Types</h2>
+<p>MAGS agents have a <strong>type</strong> (which runtime path they follow) and, for Decision agents, a <strong>cognitive role subtype</strong> (their role within a team).</p>
+<h3 id="runtime-types">Runtime Types</h3>
+<p><strong>Content Agents</strong>
+Generate and curate content such as reports, documentation, and summaries. They follow a content-processing path rather than the full cognitive cycle.</p>
+<p><strong>Decision Agents</strong>
+The core cognitive agent: runs the full ORPA cycle (Observe, Reflect, Plan, Act) with memory, planning, and objective-function-driven decisions.</p>
+<p><strong>Assistant Agents</strong>
+Conversational, user-facing agents that answer questions and respond to natural-language requests through chat.</p>
+<div class="NOTE">
+<h5>Note</h5>
+<p>A legacy <strong>Standard</strong> agent type is deprecated. Use Decision instead.</p>
+</div>
+<h3 id="cognitive-role-subtypes">Cognitive Role Subtypes</h3>
+<p>For Decision agents, a cognitive role subtype sets the agent's role within a multi-agent team:</p>
+<ul>
+<li><strong>Expert</strong>: Observes and interprets its own domain on an independent ORPA cycle, and communicates when a significance threshold is crossed.</li>
+<li><strong>Orchestrator</strong>: Synthesizes Expert inputs, then proposes and executes actions. It has a planning cycle and must obtain Guardian approval before executing.</li>
+<li><strong>Guardian</strong>: Independently enforces rules, constraints, and safety boundaries. It runs continuously and is never triggered by Orchestrators.</li>
+</ul>
+<p>This is the structural <strong>separation of duties</strong>: the agent that proposes an action (Orchestrator) is never the one that approves it (Guardian).</p>
+<h2 id="agent-properties">Agent Properties</h2>
+<h3 id="basic-information">Basic Information</h3>
+<p>Identity and lifecycle state. These fields are set once at creation and rarely change afterwards. The profile ID is the link back to the template the agent was made from, which is what lets a profile revision reach the agent later.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent ID</td>
+<td>Unique identifier</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>Descriptive agent name</td>
+</tr>
+<tr>
+<td>Profile ID</td>
+<td>Reference to the agent template</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Agent classification</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>Configuration version</td>
+</tr>
+<tr>
+<td>Active Status</td>
+<td>Operational state</td>
+</tr>
+</tbody>
+</table>
+<h3 id="capabilities">Capabilities</h3>
+<p>What the agent is permitted to do. Capabilities come from the profile rather than being set per agent, so an agent cannot acquire a tool or action its profile does not grant. This is the boundary that makes agent behavior predictable.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tools</td>
+<td>Available utilities such as databases, APIs, and calculators</td>
+</tr>
+<tr>
+<td>Actions</td>
+<td>Permitted operations</td>
+</tr>
+<tr>
+<td>Constraints</td>
+<td>Operational boundaries</td>
+</tr>
+<tr>
+<td>Responsibilities</td>
+<td>Assigned duties</td>
+</tr>
+</tbody>
+</table>
+<h3 id="behavioral-configuration">Behavioral Configuration</h3>
+<p>How the agent reasons and communicates, as opposed to what it can reach. The prompts carry most of the weight here: they establish the agent's role and the form its output takes, and they are the usual place to adjust behavior that is technically correct but unhelpful.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task Prompt</td>
+<td>Instructions for task execution</td>
+</tr>
+<tr>
+<td>User Prompt</td>
+<td>Guidelines for user interaction</td>
+</tr>
+<tr>
+<td>Content Processor Type</td>
+<td>Applies to content agents</td>
+</tr>
+<tr>
+<td>Sub-type</td>
+<td>Additional classification for decision agents</td>
+</tr>
+</tbody>
+</table>
+<h2 id="agent-profiles">Agent Profiles</h2>
+<p>A profile is the template an agent is created from. It carries the base capabilities and tools the agent will have, the default behavioral patterns it starts with, the standard objective functions it will be measured by, and the configuration common to agents of its kind. Agents reference their profile rather than copying it, which is what makes profiles worth using: a correction made once in the profile reaches every agent built from it, so configuration stays consistent across teams, new agents deploy quickly from a known-good starting point, and the capabilities an agent can hold remain governed in a single place.</p>
+<h2 id="agent-capabilities">Agent Capabilities</h2>
+<h3 id="tools">Tools</h3>
+<p>Tools are the external utilities an agent can call. They cover database query tools, calculation engines, API connectors, file processors, communication services, and machine learning models. An agent's tools are granted by its profile, and it cannot exceed the permissions the tool itself holds.</p>
+<h3 id="actions">Actions</h3>
+<p>Actions are the discrete operations an agent can perform. The operations below are representative examples rather than a complete catalogue:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analyze_data</code></td>
+<td>Process and interpret information</td>
+</tr>
+<tr>
+<td><code>generate_report</code></td>
+<td>Create summaries and documentation</td>
+</tr>
+<tr>
+<td><code>send_notification</code></td>
+<td>Alert relevant parties</td>
+</tr>
+<tr>
+<td><code>update_system</code></td>
+<td>Modify configurations or data</td>
+</tr>
+<tr>
+<td><code>execute_workflow</code></td>
+<td>Run defined procedures</td>
+</tr>
+</tbody>
+</table>
+<h2 id="agent-behavior">Agent Behavior</h2>
+<h3 id="task-execution">Task Execution</h3>
+<p>Agents follow structured approaches:</p>
+<ol>
+<li>Receive task assignment</li>
+<li>Evaluate requirements</li>
+<li>Select appropriate tools and actions</li>
+<li>Execute operations</li>
+<li>Return results</li>
+<li>Learn from outcomes</li>
+</ol>
+<h3 id="decision-making">Decision Making</h3>
+<p>When an agent decides, it evaluates the information available to it, applies the decision criteria set in its configuration, and checks the result against its constraints before selecting an action. The reasoning is documented as part of the decision, which is what makes an agent's choices auditable after the fact rather than only observable through their effects.</p>
+<h3 id="learning-and-adaptation">Learning and Adaptation</h3>
+<p>Agents improve within a cycle rather than being retrained. Each pass records which patterns succeeded and incorporates feedback on what did not, and that record shapes the next pass: tool selection is refined toward what has worked, and responses become more accurate as the agent accumulates context about its own domain.</p>
+<h2 id="agent-communication">Agent Communication</h2>
+<h3 id="inter-agent-communication">Inter-Agent Communication</h3>
+<p>Agents on the same team exchange information through direct messages for point-to-point exchanges, shared memory for context that several agents need to read, event broadcasts for information relevant to the whole team, and status updates that let other agents see what work is already in progress.</p>
+<h3 id="user-interaction">User Interaction</h3>
+<p>Assistant agents are the user-facing path into MAGS. They interpret natural-language requests, answer in the context of the conversation so far, ask for clarification when a request is ambiguous, and confirm before acting so the user retains the final say on anything consequential.</p>
+<h3 id="system-integration">System Integration</h3>
+<p>Beyond talking to each other and to people, agents act on the wider platform. These are the integration points where an agent's decision becomes an effect outside MAGS:</p>
+<ul>
+<li>Consume data stream events</li>
+<li>Trigger external systems</li>
+<li>Update databases</li>
+<li>Generate alerts</li>
+</ul>
+<h2 id="performance-management">Performance Management</h2>
+<h3 id="objective-functions">Objective Functions</h3>
+<p>Agent-specific performance formulas:</p>
+<pre><code>Agent Performance = 0.5 × Accuracy + 0.3 × Speed - 0.2 × Resource_Usage
+</code></pre>
+<h3 id="key-metrics">Key Metrics</h3>
+<p>Four metrics are tracked for every agent, chosen because they trade against one another. An agent can usually be made faster at the cost of accuracy, or more reliable at the cost of resource use, so reading them together is what makes them useful:</p>
+<ul>
+<li><strong>Accuracy</strong>: Correctness of outputs</li>
+<li><strong>Speed</strong>: Task completion time</li>
+<li><strong>Efficiency</strong>: Resource utilization</li>
+<li><strong>Reliability</strong>: Consistency of performance</li>
+</ul>
+<h3 id="performance-tracking">Performance Tracking</h3>
+<p>Metrics surface in several places, each answering a different question: how one agent is doing, whether it is completing what it is given, why it is failing, and what it costs to run.</p>
+<ul>
+<li>Individual agent dashboards</li>
+<li>Task completion rates</li>
+<li>Error analysis</li>
+<li>Resource consumption metrics</li>
+</ul>
+<h2 id="agent-lifecycle">Agent Lifecycle</h2>
+<p>An agent moves through five stages, and the boundary that matters is between deployment and operation. Before it, changes are cheap and reversible; after it, the agent is acting on live data and adjustments carry consequences. Most of the effort belongs in the first two stages.</p>
+<h3 id="1-creation">1. Creation</h3>
+<p>The agent is defined but does nothing yet. A profile is selected or created, capabilities are configured within what that profile allows, behavioral parameters are set, and the agent is assigned to a team. The profile choice made here determines what the agent will ever be able to do, so it is the decision worth the most scrutiny.</p>
+<h3 id="2-training">2. Training</h3>
+<p>Behavior is shaped without the agent acting on anything live. Prompts are written, decision criteria are set, and success metrics are defined, then responses are tested against representative cases until the agent behaves the way its role requires.</p>
+<h3 id="3-deployment">3. Deployment</h3>
+<p>The agent is activated and begins acting on real data, starting with its initial task assignments. Watch it closely through this stage, since the problems that testing missed are the ones that surface here. Performance is monitored and feedback collected from the outset.</p>
+<h3 id="4-operation">4. Operation</h3>
+<p>Steady state. The agent works its assigned tasks, collaborates with the rest of its team, and produces the outputs and metrics that the next stage acts on.</p>
+<h3 id="5-optimization">5. Optimization</h3>
+<p>Refinement based on what operation revealed. Performance analysis points to where the agent is underperforming, and the response is adjusting parameters, updating prompts, or refining capabilities. This loops back into operation rather than ending the lifecycle.</p>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="teams.html">Teams</a> - Agent organizational structure</li>
+<li><a href="actions.html">Actions</a> - Operations agents can perform</li>
+<li><a href="profiles.html">Profiles</a> - Agent templates</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

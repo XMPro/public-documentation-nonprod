@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Manage Measures | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Manage Measures | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/how-tos/ai-mags/manage-measures.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="manage-measures">Manage Measures</h1>
+
+<p>This guide explains how to create, configure, and manage measures - the key performance indicators (KPIs) and metrics that track agent and team performance in MAGS.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Access to the MAGS application</li>
+<li>Understanding of <a href="../../concepts/ai-mags/measures.html">measure concepts</a></li>
+<li>Appropriate permissions for measure management</li>
+</ul>
+<h2 id="accessing-measure-management">Accessing Measure Management</h2>
+<ol>
+<li>Open the <strong>MAGS</strong> application</li>
+<li>Navigate to <strong>Measures</strong> from the main menu</li>
+<li>The Measures page displays with:
+<ul>
+<li>Measure library (left panel)</li>
+<li>Measure editor (center panel)</li>
+<li>Measure dashboard (right panel)</li>
+</ul>
+</li>
+</ol>
+<h2 id="understanding-measure-types">Understanding Measure Types</h2>
+<h3 id="base-measures">Base Measures</h3>
+<p>Direct data collection from sources:</p>
+<ul>
+<li>System metrics</li>
+<li>Database queries</li>
+<li>API responses</li>
+<li>Sensor readings</li>
+</ul>
+<h3 id="calculated-measures">Calculated Measures</h3>
+<p>Derived from other measures:</p>
+<ul>
+<li>Mathematical formulas</li>
+<li>Statistical functions</li>
+<li>Aggregations</li>
+<li>Transformations</li>
+</ul>
+<h3 id="tool-measures">Tool Measures</h3>
+<p>Generated by AI tools:</p>
+<ul>
+<li>ML model outputs</li>
+<li>Analysis results</li>
+<li>Prediction scores</li>
+<li>Classification results</li>
+</ul>
+<h2 id="creating-a-new-measure">Creating a New Measure</h2>
+<h3 id="step-1-initialize-measure-creation">Step 1: Initialize Measure Creation</h3>
+<ol>
+<li>Click <strong>New Measure</strong> in the top-left corner</li>
+<li>Select measure type:
+<ul>
+<li><strong>Base Measure</strong>: Direct data collection</li>
+<li><strong>Calculated Measure</strong>: Derived from formulas</li>
+<li><strong>Tool Measure</strong>: AI-generated metrics</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-2-define-basic-information">Step 2: Define Basic Information</h3>
+<p>Enter measure details:</p>
+<ul>
+<li><p><strong>Measure ID</strong>: Unique identifier</p>
+<pre><code>Example: &quot;MEAS-PROD-EFFICIENCY-001&quot;
+</code></pre>
+</li>
+<li><p><strong>Name</strong>: Descriptive measure name</p>
+<pre><code>Example: &quot;Production Line Efficiency&quot;
+</code></pre>
+</li>
+<li><p><strong>Description</strong>: What the measure tracks</p>
+<pre><code>Example: &quot;Percentage of actual output vs theoretical maximum output
+for production line, calculated hourly&quot;
+</code></pre>
+</li>
+<li><p><strong>Category</strong>: Classification</p>
+<ul>
+<li>Performance</li>
+<li>Quality</li>
+<li>Financial</li>
+<li>Operational</li>
+<li>Customer</li>
+</ul>
+</li>
+<li><p><strong>Unit of Measure</strong>:</p>
+<ul>
+<li>Percentage (%)</li>
+<li>Count (#)</li>
+<li>Currency ($)</li>
+<li>Time (hrs, min, sec)</li>
+<li>Custom</li>
+</ul>
+</li>
+</ul>
+<h3 id="step-3-configure-base-measure">Step 3: Configure Base Measure</h3>
+<p>For Base Measures, specify data source:</p>
+<p><strong>Database Query:</strong></p>
+<pre><code class="lang-sql">SELECT 
+    AVG(efficiency_rate) as value,
+    production_line as dimension,
+    DATEPART(hour, timestamp) as time_bucket
+FROM production_metrics
+WHERE timestamp &gt; DATEADD(hour, -1, GETUTCDATE())
+GROUP BY production_line, DATEPART(hour, timestamp)
+</code></pre>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p><strong>Keep the query and the schedule on the same clock.</strong> The collection schedule below runs
+on <code>Timezone: UTC</code>, so the query must resolve &quot;now&quot; in UTC too. <code>GETDATE()</code> returns the
+database server's local time - on a host that is not set to UTC, the one-hour window and
+the hourly bucket sit on a different time base than the schedule, which silently shifts or
+double-counts buckets. Use <code>GETUTCDATE()</code>, store <code>timestamp</code> in UTC, and bucket on that
+same UTC column. If your timestamps are stored in local time, convert them in the query
+rather than changing the schedule.</p>
+</div>
+<p><strong>API endpoint.</strong> Give the endpoint URL, the HTTP method, any authorization header the API needs, and the query parameters that scope the request. The <strong>Data Source Id</strong> field ties the measure to the configured source.</p>
+<p><strong>File source.</strong> Give the path, the format, and for delimited files the delimiter and whether the first row is a header. A refresh rate controls how often the file is re-read.</p>
+<p><strong>Real-time stream.</strong> Give the protocol, the broker address, the topic to subscribe to, and the payload format. Streaming sources push values as they are produced rather than being polled.</p>
+<h3 id="step-4-configure-calculated-measure">Step 4: Configure Calculated Measure</h3>
+<p>For Calculated Measures, define formula:</p>
+<p><strong>Simple Formula:</strong></p>
+<pre><code>Efficiency = IF Theoretical_Output = 0
+             THEN unavailable
+             ELSE (Actual_Output / Theoretical_Output) * 100
+</code></pre>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p><strong>Handle a zero denominator explicitly.</strong> <code>Theoretical_Output</code> is zero whenever the line
+is stopped, idle, or not yet scheduled, and the division is then undefined. Report the
+measure as <strong>unavailable</strong> for that interval rather than <code>0</code> - a zero would average into
+rollups and trends as genuinely bad efficiency, dragging the aggregate down for periods
+when nothing was meant to be produced. An unavailable interval is excluded from
+aggregation instead.</p>
+</div>
+<p><strong>Complex Formula:</strong></p>
+<pre><code>OEE = Availability × Performance × Quality
+
+Where:
+- Availability = Run_Time / Planned_Production_Time
+- Performance = Actual_Output / Theoretical_Output  
+- Quality = Good_Units / Total_Units
+</code></pre>
+<p><strong>Component configuration.</strong> A calculated measure lists the measures its formula consumes. Each component names the source measure by ID and the aggregation applied to it before the formula runs - sum, average, minimum or maximum over the collection interval.</p>
+<h3 id="step-5-configure-tool-measure">Step 5: Configure Tool Measure</h3>
+<p>For Tool Measures, specify AI tool:</p>
+<p><strong>ML model configuration.</strong> A tool measure backed by a model names the model, the inputs it takes, and the output field that becomes the measure value. The model is invoked on the collection schedule like any other source.</p>
+<p><strong>Analysis tool.</strong> A tool measure backed by an analysis function names the function and its parameters - a trend detection function, for example, takes the window to analyze and the sensitivity at which it reports a trend.</p>
+<h3 id="step-6-set-collection-parameters">Step 6: Set Collection Parameters</h3>
+<p>Configure how data is collected:</p>
+<p><strong>Collection schedule.</strong> Set how often values are collected and, where collection should not run continuously, the window within the day and the days it applies to. Frequency should match how fast the underlying value actually changes; collecting faster adds storage without adding information.</p>
+<p><strong>Data retention.</strong> Raw values are kept for a short window, hourly aggregates for longer, and daily aggregates longest. This keeps recent data at full resolution for diagnosis while bounding long-term storage.</p>
+<p><strong>Aggregation rules.</strong> Choose the methods applied when rolling raw values up - average, sum, minimum, maximum, or count - and the intervals they are computed at. The method must suit the measure: averaging a counter or summing a percentage both produce meaningless results.</p>
+<h3 id="step-7-define-thresholds">Step 7: Define Thresholds</h3>
+<p>Set performance boundaries:</p>
+<p><strong>Static thresholds.</strong> Enter fixed values for each band. The measure editor exposes <strong>Critical Low</strong> and <strong>Critical High</strong>, with the normal range between them, so a measure can alarm at either end.</p>
+<p><strong>Dynamic thresholds.</strong> Rather than fixed values, bands are derived from the measure's own history - a baseline window, and a number of standard deviations from the baseline mean at which each band triggers. Suited to measures whose normal range shifts with conditions.</p>
+<p><strong>Threshold actions.</strong> Define what happens when a band is entered. Critical typically alerts the operations team, raises an incident, and notifies on-call; warning typically notifies the supervisor and logs the event. Actions attach to the band, not the measure, so escalation scales with severity.</p>
+<h3 id="step-8-configure-visualization">Step 8: Configure Visualization</h3>
+<p>Set up how the measure is displayed:</p>
+<p><strong>Display settings.</strong> Choose the default chart type for the measure, the time range it opens on, and whether the threshold bands are drawn on the chart. Showing bands is usually worth it - a value is easier to read against its limits than alone.</p>
+<p><strong>Dashboard widgets.</strong> A measure can surface as several widgets - a current-value tile, a trend chart, a gauge against target - each placed and sized independently on the dashboard.</p>
+<h3 id="step-9-set-permissions">Step 9: Set Permissions</h3>
+<p>Define access control:</p>
+<p><strong>View permissions.</strong> Choose which roles may see the measure and its history. View access does not imply the ability to change thresholds or the formula.</p>
+<p><strong>Edit permissions.</strong> Choose which roles may change the measure definition. Editing a formula or a threshold changes how every agent referencing it behaves, so this is normally held to administrators and data owners.</p>
+<h3 id="step-10-add-metadata">Step 10: Add Metadata</h3>
+<p>Include additional information:</p>
+<p><strong>Business context.</strong> Record the business and technical owners, the criticality of the measure, and any compliance obligation attached to it. The <strong>Safety Critical</strong> flag marks measures that policy constraints treat as non-negotiable.</p>
+<h3 id="step-11-save-measure">Step 11: Save Measure</h3>
+<ol>
+<li>Click <strong>Validate Measure</strong></li>
+<li>Review validation results</li>
+<li>Fix any issues</li>
+<li>Click <strong>Save Measure</strong></li>
+<li>Choose activation:
+<ul>
+<li>Immediate: Start collecting now</li>
+<li>Scheduled: Start at specific time</li>
+<li>Manual: Require manual start</li>
+</ul>
+</li>
+</ol>
+<h2 id="managing-existing-measures">Managing Existing Measures</h2>
+<h3 id="viewing-measure-details">Viewing Measure Details</h3>
+<ol>
+<li>Select measure from library</li>
+<li>View tabs:
+<ul>
+<li><strong>Overview</strong>: Current value and status</li>
+<li><strong>Configuration</strong>: All settings</li>
+<li><strong>History</strong>: Historical data</li>
+<li><strong>Analytics</strong>: Trends and patterns</li>
+<li><strong>Relationships</strong>: Dependencies</li>
+<li><strong>Audit</strong>: Change history</li>
+</ul>
+</li>
+</ol>
+<h3 id="editing-a-measure">Editing a Measure</h3>
+<ol>
+<li>Select measure</li>
+<li>Click <strong>Edit</strong> button</li>
+<li>Make changes</li>
+<li>Consider impact:
+<ul>
+<li>Dependent measures</li>
+<li>Objective functions using measure</li>
+<li>Historical data continuity</li>
+</ul>
+</li>
+<li>Save with version note</li>
+</ol>
+<h3 id="testing-measures">Testing Measures</h3>
+<p><strong>Data Validation:</strong></p>
+<ol>
+<li>Click <strong>Test</strong> button</li>
+<li>Run test queries</li>
+<li>Verify results</li>
+<li>Check calculations</li>
+<li>Validate thresholds</li>
+</ol>
+<p><strong>Test scenarios.</strong> Before activating a measure, run it against representative inputs - a normal value, a boundary value, an out-of-range value, and a missing value - and confirm the computed result and the band it falls into are what you expect.</p>
+<h2 id="measure-hierarchies">Measure Hierarchies</h2>
+<h3 id="creating-hierarchies">Creating Hierarchies</h3>
+<p>Build measure relationships:</p>
+<p>Measures compose into hierarchies. Overall Equipment Effectiveness sits above availability, performance and quality, each of which sits above the raw measures feeding it. Defining the hierarchy explicitly lets a dashboard drill from a headline figure down to the value that moved it.</p>
+<h3 id="rollup-configuration">Rollup Configuration</h3>
+<p>Aggregate child measures:</p>
+<p>When a measure aggregates across units - lines, sites, teams - choose the rollup method and the weights. A weighted average reflects differing capacity; an unweighted one treats a small line as equal to a large one, which is rarely intended.</p>
+<h2 id="measure-dependencies">Measure Dependencies</h2>
+<h3 id="dependency-mapping">Dependency Mapping</h3>
+<p>Track measure relationships:</p>
+<p>Each measure records its upstream dependencies and the downstream measures and objective functions that consume it. Check the downstream list before changing a formula - the change propagates to everything listed.</p>
+<h3 id="impact-analysis">Impact Analysis</h3>
+<p>Before making changes:</p>
+<ol>
+<li>View dependency graph</li>
+<li>Identify affected measures</li>
+<li>Assess impact</li>
+<li>Plan migration</li>
+<li>Communicate changes</li>
+</ol>
+<h2 id="data-quality-management">Data Quality Management</h2>
+<h3 id="quality-checks">Quality Checks</h3>
+<p>Ensure data accuracy:</p>
+<p>Quality checks run on each collected value: a range check against plausible bounds, a completeness check for missing fields, and a staleness check against the expected collection interval. Values failing a check are flagged rather than silently stored.</p>
+<h3 id="data-cleansing">Data Cleansing</h3>
+<p>Handle data issues:</p>
+<p>Cleansing rules decide what happens to imperfect data. Null values can carry forward the previous reading, interpolate, or fall back to a default. Outliers can be capped at the threshold, excluded, or kept and flagged. Choose deliberately - each option biases the measure differently.</p>
+<h2 id="performance-optimization">Performance Optimization</h2>
+<h3 id="caching-strategy">Caching Strategy</h3>
+<p>Improve query performance:</p>
+<p>Frequently read measures are cached in tiers, each with its own time to live - a short in-memory cache for current values, a longer one for aggregates. The time to live must be shorter than the collection interval, or dashboards show values that have already been superseded.</p>
+<h3 id="query-optimization">Query Optimization</h3>
+<p>Enhance data retrieval:</p>
+<p>Query performance comes from indexing on timestamp and dimension, partitioning history by time, and pre-computing the aggregates dashboards request most. Measures queried by agents on every reasoning cycle are the ones worth optimizing first.</p>
+<h2 id="alerting-and-notifications">Alerting and Notifications</h2>
+<h3 id="alert-configuration">Alert Configuration</h3>
+<p>Set up intelligent alerts:</p>
+<p>Alerts pair a condition with a duration and a severity. The duration requirement is what separates a genuine excursion from a momentary spike - a value below threshold for fifteen minutes is a problem, the same value for fifteen seconds usually is not.</p>
+<h3 id="notification-templates">Notification Templates</h3>
+<p>Customize alert messages:</p>
+<p>Notification templates use placeholders for the measure name, the threshold crossed, the current value and the time, so one template serves every measure rather than being duplicated per alert.</p>
+<h2 id="integration">Integration</h2>
+<h3 id="external-systems">External Systems</h3>
+<p>Connect to other platforms:</p>
+<p>Measures can be consumed externally - a direct query connection for BI tools, scheduled exports for reporting, or a push to a monitoring platform. Each integration names its refresh mode, since real-time and scheduled consumers have different cost profiles.</p>
+<h3 id="api-access">API Access</h3>
+<p>Programmatic measure access:</p>
+<pre><code class="lang-yaml">API:
+  Endpoints:
+    - GET /api/measures/{id}/current
+    - GET /api/measures/{id}/history
+    - POST /api/measures/{id}/calculate
+    
+  Authentication: OAuth2
+  RateLimit: 1000/hour
+  ResponseFormat: JSON
+</code></pre>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="measure-design">Measure Design</h3>
+<ol>
+<li><strong>Clear Definition</strong>: Unambiguous calculation</li>
+<li><strong>Single Source of Truth</strong>: One authoritative source</li>
+<li><strong>Appropriate Granularity</strong>: Right level of detail</li>
+<li><strong>Consistent Units</strong>: Standardized measurements</li>
+<li><strong>Business Alignment</strong>: Tied to objectives</li>
+</ol>
+<h3 id="naming-conventions">Naming Conventions</h3>
+<pre><code>MEAS-[CATEGORY]-[METRIC]-[VERSION]
+
+Examples:
+MEAS-PROD-EFFICIENCY-001
+MEAS-QUAL-DEFECTRATE-002
+MEAS-FIN-REVENUE-003
+</code></pre>
+<h3 id="documentation-standards">Documentation Standards</h3>
+<ol>
+<li><strong>Business Definition</strong>: What it means</li>
+<li><strong>Technical Specification</strong>: How it's calculated</li>
+<li><strong>Data Sources</strong>: Where data comes from</li>
+<li><strong>Update Frequency</strong>: How often refreshed</li>
+<li><strong>Owner Information</strong>: Who to contact</li>
+</ol>
+<h3 id="rollout">Rollout</h3>
+<ol>
+<li><strong>Start simple</strong>: begin with the core metrics and add derived ones once those are trusted</li>
+<li><strong>Validate the data</strong>: confirm the source is accurate before anything depends on the measure</li>
+<li><strong>Set baselines</strong>: establish the normal range before setting thresholds against it</li>
+<li><strong>Review thresholds</strong>: revisit them as the process changes; a stale threshold alarms constantly or never</li>
+</ol>
+<h3 id="performance">Performance</h3>
+<ol>
+<li><strong>Optimize queries</strong>: measures on the agent reasoning path are read on every cycle</li>
+<li><strong>Cache results</strong>: hold computed values for less than the collection interval</li>
+<li><strong>Batch calculations</strong>: group derived measures rather than computing each independently</li>
+<li><strong>Archive old data</strong>: retention bounds storage; raw values rarely need to be kept at full resolution</li>
+</ol>
+<h3 id="governance">Governance</h3>
+<ol>
+<li><strong>Approval Process</strong>: Review before activation</li>
+<li><strong>Change Control</strong>: Document modifications</li>
+<li><strong>Quality Assurance</strong>: Regular validation</li>
+<li><strong>Access Control</strong>: Appropriate permissions</li>
+<li><strong>Audit Trail</strong>: Track all changes</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="measure-not-updating">Measure Not Updating</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Data source connectivity</li>
+<li>Collection schedule</li>
+<li>Service status</li>
+<li>Permissions</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Verify connections</li>
+<li>Check schedule</li>
+<li>Restart service</li>
+<li>Grant access</li>
+</ul>
+<h3 id="incorrect-values">Incorrect Values</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Formula accuracy</li>
+<li>Data quality</li>
+<li>Aggregation method</li>
+<li>Time zones</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Validate formula</li>
+<li>Clean data</li>
+<li>Adjust aggregation</li>
+<li>Align time zones</li>
+</ul>
+<h3 id="performance-issues">Performance Issues</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Query complexity</li>
+<li>Data volume</li>
+<li>Cache status</li>
+<li>Index usage</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Optimize queries</li>
+<li>Implement partitioning</li>
+<li>Enable caching</li>
+<li>Add indexes</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><a href="configure-objective-functions.html">Configure Objective Functions</a> - Use measures in formulas</li>
+<li><a href="manage-teams.html">Manage Teams</a> - Apply measures to teams</li>
+<li><a href="../../concepts/ai-mags/measures.html">Measure Concepts</a> - Understand measure architecture</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -357,6 +357,15 @@
 <li><strong>Switch to standalone databases</strong> - set <code>db_use_elastic_pool = false</code> and set <code>db_sku_name</code> (default <code>S0</code>) to the per-database tier from the table above. Use this when you want a guaranteed, isolated allocation per database rather than a shared burst budget.</li>
 </ul>
 <p><code>db_max_size_gb</code> (default <code>2</code>) caps each database's storage and should be raised for production data volumes.</p>
+<h2 id="mags-sizing">MAGS Sizing</h2>
+<p>The figures above cover the core XMPro platform. Deployments that run <a href="../../../concepts/ai-mags/index.html">MAGS</a> need capacity beyond them: Neo4j for structural memory, Milvus for semantic memory and RAG, TimescaleDB for episodic memory, and - where inference must stay in-cluster rather than going to a hosted model - Ollama with a GPU.</p>
+<p>Per-component CPU, RAM, GPU and storage allocations are published in <a href="../windows-server-2022/windows-sizing.html#mags-sizing">MAGS Sizing</a> - <strong>as a reference only</strong>. Those figures describe a single-host Windows Server proof-of-concept: the core counts include operating-system overhead and the GPU is a workstation card. Translate them rather than provisioning from them directly.</p>
+<ul>
+<li><strong>The AI and RAG node pool covers three of the four components.</strong> Milvus, Neo4j and TimescaleDB already run on the dedicated pool described in <a href="#ai-and-rag-node-pool">AI and RAG node pool</a>, sized by <code>ai_node_vm_size</code> (default <code>Standard_E4as_v5</code> - 4 vCPU, 32 GiB) and <code>ai_node_count</code> (default <code>1</code>). That default is an evaluation figure: the reference allocation for those three components combined is roughly 15 cores and 32 GB before headroom. Raise both before running MAGS beyond a trial.</li>
+<li><strong>Ollama and the GPU need a pool of their own.</strong> No default node pool provides a GPU. Running inference in-cluster means adding a GPU-enabled pool - an NC- or NV-series SKU with the NVIDIA device plugin - carrying at least the VRAM the reference table lists. Using Azure OpenAI or another hosted model instead removes both the Ollama allocation and the GPU, which is the single largest saving available.</li>
+<li><strong>Size the memory stores for growth, not for the baseline.</strong> MAGS reads and writes all three on every agent cycle, so they sit on the hot path: TimescaleDB scales with tags x frequency x retention, Milvus with vector count and query concurrency, Neo4j with agent-memory history. <a href="../windows-server-2022/windows-sizing.html#mags-scaling-guidance">MAGS Scaling Guidance</a> sets out where to invest and where to hold.</li>
+<li><strong>Size the AI volumes to match.</strong> AI persistent volumes use the <code>storage_class_name</code> default; provision them against the embedding corpus and the TimescaleDB retention window rather than the evaluation default.</li>
+</ul>
 <h2 id="additional-resources">Additional Resources</h2>
 <p>For detailed Azure pricing information, see:</p>
 <ul>
@@ -368,7 +377,7 @@
 
   <div class="last-modified">
     <hr />
-    <p><small><em>Last modified: December 09, 2026</em></small></p>
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
   </div>
 </article>
 

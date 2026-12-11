@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>MAGS | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="MAGS | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/concepts/ai-mags/index.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="mags">MAGS</h1>
+
+<p>MAGS (Multi-Agent Generative System) is XMPro's comprehensive platform for orchestrating teams of AI agents that work collaboratively to solve complex operational challenges. It provides a structured approach to managing artificial intelligence capabilities within your organization, treating AI agents as team members with specific roles, responsibilities, and performance metrics.</p>
+<h2 id="core-concepts">Core Concepts</h2>
+<h3 id="the-team-based-approach">The Team-Based Approach</h3>
+<p>MAGS implements a team-oriented architecture where AI agents collaborate the way human teams do. A team is an organizational unit with shared objectives, and the agents assigned to it are individual AI entities with specialized capabilities. What an agent can do is defined by the actions available to it; what the team achieves is tracked by measures; and whether that amounts to success is settled by an objective function rather than by judgment after the fact. Structuring AI this way is what makes it accountable: performance is attributable to a named team and agent, and the standard it is held to was written down before the work started.</p>
+<h2 id="key-components">Key Components</h2>
+<h3 id="1-teams">1. <a href="teams.html">Teams</a></h3>
+<p>Groups of AI agents working toward common business objectives with defined locations, compliance requirements, and performance metrics.</p>
+<h3 id="2-agents">2. <a href="agents.html">Agents</a></h3>
+<p>Individual AI entities with specific capabilities, tools, and responsibilities within teams.</p>
+<h3 id="3-actions">3. <a href="actions.html">Actions</a></h3>
+<p>Specific tasks and operations that agents can perform, including parameters, prerequisites, and impact measures.</p>
+<h3 id="4-measures">4. <a href="measures.html">Measures</a></h3>
+<p>Key performance indicators (KPIs) that track agent and team effectiveness through base, calculated, and tool-based metrics.</p>
+<h3 id="5-profiles">5. <a href="profiles.html">Profiles</a></h3>
+<p>Templates for creating agents with predefined capabilities, tools, and behavioral characteristics.</p>
+<h3 id="6-objective-functions">6. <a href="objective-functions.html">Objective Functions</a></h3>
+<p>Mathematical formulas that define and measure success for teams and agents, combining multiple factors into performance scores.</p>
+<h3 id="7-policy-constraints">7. <a href="policy-constraints.html">Policy Constraints</a></h3>
+<p>Rules and boundaries that ensure agents operate within compliance and safety parameters.</p>
+<h3 id="8-tools">8. <a href="tools.html">Tools</a></h3>
+<p>External utilities and services that agents can leverage to accomplish their tasks.</p>
+<h3 id="9-agent-rag">9. <a href="rag.html">Agent RAG</a></h3>
+<p>Knowledge retrieval system that enhances agent responses with organizational data and documentation.</p>
+<h3 id="10-llm-providers">10. <a href="llm-providers.html">LLM Providers</a></h3>
+<p>The intelligence layer providing AI capabilities through various large language model providers including OpenAI, Anthropic, Google, Azure, Bedrock, Ollama, and custom solutions.</p>
+<h2 id="architecture">Architecture</h2>
+<p>MAGS combines a web-based management application with an event-driven agent runtime, built on modern technologies:</p>
+<pre><code>┌─────────────────────────────────────────────┐
+│             MAGS Web Application             │
+│          (Angular + ASP.NET Core)           │
+│        Admin · Monitoring · Analytics        │
+├─────────────────────────────────────────────┤
+│              MAGS Agent Runtime              │
+│    ORPA cognitive engine · MQTT event bus    │
+├──────────────┬───────────────┬──────────────┤
+│   Graph DB   │   Vector DB   │  Time-Series  │
+│   (Neo4j)    │ (Milvus etc.) │ (TimescaleDB) │
+│  structural  │   semantic    │   episodic    │
+│    memory    │    memory     │    memory     │
+├──────────────┴───────────────┴──────────────┤
+│              LLM Provider Layer              │
+│   (OpenAI, Anthropic, Google, Azure,         │
+│          Bedrock, Ollama, Custom)            │
+└─────────────────────────────────────────────┘
+
+Integration Points:
+- XMPro Data Streams
+- XMPro Recommendations
+- External Systems via APIs
+</code></pre>
+<p>MAGS uses a <em>polyglot persistence</em> model: a graph database for structural
+relationships, a vector database for semantic memory and retrieval, and a
+time-series database for episodic history. Agents run continuously in the
+agent runtime and coordinate over an MQTT event bus, while the web application
+provides administration, monitoring, and analytics.</p>
+<h3 id="deployment-options">Deployment Options</h3>
+<p>MAGS can be reached three ways, and they are not alternatives so much as layers - most deployments use the web application for administration while agents consume data streams and external systems call the API:</p>
+<ol>
+<li><strong>Web Application</strong>: Access MAGS directly through its web interface</li>
+<li><strong>API Integration</strong>: Connect via REST APIs from any system</li>
+<li><strong>Data Stream Integration</strong>: Process real-time data from XMPro Data Streams</li>
+</ol>
+<h3 id="infrastructure-requirements">Infrastructure Requirements</h3>
+<p>MAGS needs resources beyond the core XMPro platform: the graph, vector, and
+time-series databases, and a GPU where inference runs on-premises. Each deployment
+target documents its own reference CPU, RAM, GPU, storage, and network allocations,
+along with guidance on where to invest as the deployment grows.</p>
+<table>
+<thead>
+<tr>
+<th>Deployment target</th>
+<th>Sizing guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amazon EKS</td>
+<td><a href="../../installation/deployment/aws-kubernetes/eks-sizing.html#mags-sizing">EKS Sizing</a></td>
+</tr>
+<tr>
+<td>Azure Kubernetes Service</td>
+<td><a href="../../installation/deployment/azure-kubernetes/aks-sizing.html#mags-sizing">AKS Sizing</a></td>
+</tr>
+<tr>
+<td>Azure (Terraform)</td>
+<td><a href="../../installation/deployment/azure-terraform/azure-sizing.html#mags-sizing">Azure Sizing</a></td>
+</tr>
+<tr>
+<td>Windows Server 2022</td>
+<td><a href="../../installation/deployment/windows-server-2022/windows-sizing.html#mags-sizing">Windows Sizing</a> - single-host reference, suited to proof-of-concept deployments</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-works">How It Works</h2>
+<p>Setting up MAGS follows the same order every time, because each step depends on the one before it: agents need a team to belong to, actions need agents to perform them, and measures need actions to affect them before an objective function means anything.</p>
+<ol>
+<li><strong>Define Teams</strong>: Create teams with specific business objectives</li>
+<li><strong>Configure Agents</strong>: Assign specialized agents to teams</li>
+<li><strong>Set Actions</strong>: Define what agents can do</li>
+<li><strong>Establish Measures</strong>: Track performance metrics</li>
+<li><strong>Monitor &amp; Optimize</strong>: Use real-time monitoring to improve outcomes</li>
+</ol>
+<h2 id="benefits">Benefits</h2>
+<p>What the team-based model buys you, as against running individual AI integrations:</p>
+<ul>
+<li><strong>Scalable AI Management</strong>: Organize multiple AI agents efficiently</li>
+<li><strong>Clear Accountability</strong>: Track performance at agent and team levels</li>
+<li><strong>Compliance Ready</strong>: Built-in policy constraints and audit trails</li>
+<li><strong>Real-time Monitoring</strong>: Observe agent activities and decisions</li>
+<li><strong>Performance Optimization</strong>: Objective functions drive continuous improvement</li>
+</ul>
+<h2 id="integration-points">Integration Points</h2>
+<p>MAGS integrates with:</p>
+<ul>
+<li><strong>Data Streams</strong>: Agents can consume and act on real-time data</li>
+<li><strong>Applications</strong>: Embed AI capabilities into XMPro applications</li>
+<li><strong>Recommendations</strong>: Agents can generate and respond to recommendations</li>
+<li><strong>External Systems</strong>: Connect to various AI providers and services</li>
+</ul>
+<h2 id="getting-started">Getting Started</h2>
+<p>The concept pages are best read in dependency order - each builds on the one before, and teams are the structure everything else hangs from:</p>
+<ol>
+<li>Review the <a href="teams.html">Teams</a> concept to understand organizational structure</li>
+<li>Learn about <a href="agents.html">Agents</a> and their capabilities</li>
+<li>Explore <a href="actions.html">Actions</a> that agents can perform</li>
+<li>Understand <a href="measures.html">Measures</a> for tracking performance</li>
+<li>Discover <a href="rag.html">RAG</a> for knowledge-enhanced responses</li>
+</ol>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="../../installation/deployment/aws-kubernetes/eks-sizing.html#mags-sizing">EKS Sizing</a> - MAGS sizing for Amazon EKS deployments</li>
+<li><a href="../../installation/deployment/azure-kubernetes/aks-sizing.html#mags-sizing">AKS Sizing</a> - MAGS sizing for Azure Kubernetes Service deployments</li>
+<li><a href="../../installation/deployment/azure-terraform/azure-sizing.html#mags-sizing">Azure Sizing</a> - MAGS sizing for Azure Terraform deployments</li>
+<li><a href="../../installation/deployment/windows-server-2022/windows-sizing.html#mags-sizing">Windows Sizing</a> - MAGS sizing for a single-host Windows Server reference deployment</li>
+<li><a href="../xmpro-ai/index.html">XMPro AI</a></li>
+<li><a href="../../how-tos/ai-mags/index.html">Managing MAGS</a></li>
+<li><a href="../data-stream/index.html">Data Streams</a></li>
+<li><a href="../recommendation/index.html">Recommendations</a></li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

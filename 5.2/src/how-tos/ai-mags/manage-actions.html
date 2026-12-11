@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Manage Actions | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Manage Actions | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/how-tos/ai-mags/manage-actions.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="manage-actions">Manage Actions</h1>
+
+<p>This guide explains how to create, configure, and manage actions - the executable operations that AI agents can perform in MAGS.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Access to the MAGS application</li>
+<li>Understanding of <a href="../../concepts/ai-mags/actions.html">action concepts</a></li>
+<li>Appropriate permissions for action management</li>
+</ul>
+<h2 id="accessing-action-management">Accessing Action Management</h2>
+<ol>
+<li>Open the <strong>MAGS</strong> application</li>
+<li>Navigate to <strong>Actions</strong> from the main menu</li>
+<li>The Actions page displays with:
+<ul>
+<li>Action library (left panel)</li>
+<li>Action editor (center panel)</li>
+<li>Action usage analytics (right panel)</li>
+</ul>
+</li>
+</ol>
+<h2 id="creating-a-new-action">Creating a New Action</h2>
+<h3 id="step-1-initialize-action-creation">Step 1: Initialize Action Creation</h3>
+<ol>
+<li>Click <strong>New Action</strong> in the top-left corner</li>
+<li>Select action type:
+<ul>
+<li><strong>System Action</strong>: Interacts with internal systems</li>
+<li><strong>External Action</strong>: Calls external APIs/services</li>
+<li><strong>Data Action</strong>: Processes or transforms data</li>
+<li><strong>Communication Action</strong>: Sends notifications/reports</li>
+<li><strong>Workflow Action</strong>: Triggers other processes</li>
+</ul>
+</li>
+</ol>
+<h3 id="step-2-define-basic-information">Step 2: Define Basic Information</h3>
+<p>Enter action details:</p>
+<ul>
+<li><p><strong>Action ID</strong>: Unique identifier</p>
+<pre><code>Example: &quot;ACT-SEND-ALERT-001&quot;
+</code></pre>
+</li>
+<li><p><strong>Name</strong>: Descriptive action name</p>
+<pre><code>Example: &quot;Send Critical Alert&quot;
+</code></pre>
+</li>
+<li><p><strong>Description</strong>: What the action does</p>
+<pre><code>Example: &quot;Sends high-priority alerts to designated recipients
+via multiple channels based on severity level&quot;
+</code></pre>
+</li>
+<li><p><strong>Category</strong>: Classification for organization</p>
+<ul>
+<li>Analytics</li>
+<li>Communication</li>
+<li>System Management</li>
+<li>Data Processing</li>
+<li>Workflow</li>
+</ul>
+</li>
+</ul>
+<h3 id="step-3-configure-action-type">Step 3: Configure Action Type</h3>
+<p>Based on the selected type:</p>
+<p><strong>System action.</strong> Calls an internal MAGS or platform service. You give the target service and the endpoint; authentication is handled by the platform rather than configured on the action.</p>
+<p><strong>External action.</strong> Calls a third-party API over REST, SOAP or GraphQL. You give the endpoint and the authentication method; credentials come from the tool the action uses rather than being entered on the action.</p>
+<p><strong>Data action.</strong> Transforms, calculates or aggregates data without calling out. You give the input and output formats and the operation applied between them.</p>
+<p><strong>Communication action.</strong> Sends a message over email, SMS or a chat platform. You choose the channel, the template, and the priority, which determines routing when several channels are available.</p>
+<p><strong>Workflow action.</strong> Starts a process, pipeline or action chain. You give the target and how it is triggered - directly, on a condition, or on a schedule - plus any dependencies that must complete first.</p>
+<h3 id="step-4-define-parameters">Step 4: Define Parameters</h3>
+<p>Specify input parameters:</p>
+<p><strong>Required parameters.</strong> Each parameter takes a name, a type and a description. Mark a parameter required when the action cannot run without it. Parameters with a fixed set of choices use <strong>Allowed Values</strong>, which presents a picker instead of free text.</p>
+<p><strong>Optional parameters.</strong> Optional parameters carry a <strong>Default Value</strong> used when the caller omits them. Give every optional parameter a sensible default - one without a default behaves as required in practice.</p>
+<h3 id="step-5-configure-execution">Step 5: Configure Execution</h3>
+<p>Set execution parameters:</p>
+<p><strong>Execution settings.</strong> Choose synchronous or asynchronous execution, a timeout, a retry count and the backoff between retries. Synchronous execution blocks the agent's reasoning cycle until the action returns, so long-running actions should be asynchronous.</p>
+<div class="CAUTION">
+<h5>Caution</h5>
+<p><strong>Only retry idempotent actions.</strong> A timeout does not mean the action failed - the side
+effect may already have succeeded, with only the response lost. Retrying then repeats it:
+duplicate records, a second notification to the same person, a webhook delivered twice.
+Compare the retry count against the action's <a href="#step-8-configure-side-effects">side effects</a>
+before setting it.</p>
+<ul>
+<li><strong>Read-only or naturally idempotent</strong> (a lookup, or a write that sets a value rather than
+appending one): <code>Retries: 3</code> is safe.</li>
+<li><strong>Creates records, sends notifications, or calls webhooks</strong>: set <code>Retries: 0</code>, or make the
+action idempotent first - send a caller-supplied idempotency key with each attempt and
+have the receiving system discard a key it has already processed. Only then enable retries.</li>
+</ul>
+</div>
+<p><strong>Error handling.</strong> Choose what happens on failure - retry, skip, abort or escalate - whether a notification is raised, and whether a fallback action runs instead. Actions that write should abort rather than skip, so a partial change is not left in place.</p>
+<p><strong>Success criteria.</strong> Define what counts as success: acceptable response codes, a schema the response must satisfy, and any validation applied to the output. Without explicit criteria, an action returning an error body with a 200 status is recorded as successful.</p>
+<h3 id="step-6-define-output">Step 6: Define Output</h3>
+<p>Specify action output:</p>
+<p><strong>Output schema.</strong> Declare the shape the action returns - its fields and their types - so consuming actions and agents can rely on it. A declared schema is what lets a chained action be validated before the chain runs.</p>
+<h3 id="step-7-set-prerequisites">Step 7: Set Prerequisites</h3>
+<p>Define what must be true before execution:</p>
+<p><strong>Prerequisites.</strong> List the conditions that must hold before the action may run - a live connection, a required permission, a dependency having completed. These are checked first, so a failure costs nothing.</p>
+<h3 id="step-8-configure-side-effects">Step 8: Configure Side Effects</h3>
+<p>Document what the action changes:</p>
+<p><strong>Side effects.</strong> Record what the action changes beyond its return value - rows it creates, notifications it sends, audit entries it writes. Agents use this to tell safe-to-retry actions from those that must not run twice.</p>
+<h3 id="step-9-add-monitoring">Step 9: Add Monitoring</h3>
+<p>Set up observability:</p>
+<p><strong>Monitoring configuration.</strong> Choose which metrics are collected - execution count, success rate, duration, error breakdown - and the thresholds at which the action's health is reported as degraded.</p>
+<h3 id="step-10-set-permissions">Step 10: Set Permissions</h3>
+<p>Define who can use the action:</p>
+<p><strong>Permission model.</strong> Choose which roles may invoke the action and which agents may select it. Actions that write to production systems are normally restricted more narrowly than read-only ones.</p>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p><strong><code>DeniedContexts</code> also blocks the documented test flow.</strong> The example denies
+<code>Test environments</code> and <code>Development systems</code>, but <a href="#testing-actions">Testing Actions</a>
+asks you to select a test environment and execute. The same permission evaluation applies
+to that run, so the test cannot execute against a denied context - do not assume the
+<strong>Test</strong> button bypasses permissions. Choose one:</p>
+<ul>
+<li>Keep test and development contexts <strong>out</strong> of <code>DeniedContexts</code> for any action you intend
+to test in place, and restrict the action through <code>AllowedTeams</code> instead.</li>
+<li>Or scope the denial to production execution and grant a separate role for test runs, so
+the production path stays closed while testing remains possible.</li>
+</ul>
+</div>
+<h3 id="step-11-save-action">Step 11: Save Action</h3>
+<ol>
+<li>Click <strong>Validate Action</strong></li>
+<li>Review validation results</li>
+<li>Fix any issues</li>
+<li>Click <strong>Save Action</strong></li>
+<li>Choose activation:
+<ul>
+<li>Immediate: Active right away</li>
+<li>Scheduled: Active at specific time</li>
+<li>Manual: Requires manual activation</li>
+</ul>
+</li>
+</ol>
+<h2 id="managing-existing-actions">Managing Existing Actions</h2>
+<h3 id="viewing-action-details">Viewing Action Details</h3>
+<ol>
+<li>Select action from library</li>
+<li>View tabs:
+<ul>
+<li><strong>Overview</strong>: Basic information</li>
+<li><strong>Configuration</strong>: All settings</li>
+<li><strong>Usage</strong>: Which agents use it</li>
+<li><strong>Analytics</strong>: Performance metrics</li>
+<li><strong>History</strong>: Execution history</li>
+<li><strong>Versions</strong>: Version history</li>
+</ul>
+</li>
+</ol>
+<h3 id="editing-an-action">Editing an Action</h3>
+<ol>
+<li>Select action</li>
+<li>Click <strong>Edit</strong> button</li>
+<li>Make changes</li>
+<li>Consider impact:
+<ul>
+<li>Agents using action</li>
+<li>Active workflows</li>
+<li>Breaking changes</li>
+</ul>
+</li>
+<li>Save with version increment</li>
+</ol>
+<h3 id="testing-actions">Testing Actions</h3>
+<p><strong>Test Execution:</strong></p>
+<ol>
+<li>Click <strong>Test</strong> button</li>
+<li>Enter test parameters</li>
+<li>Select test environment</li>
+<li>Execute test</li>
+<li>Review results</li>
+</ol>
+<p><strong>Test scenarios.</strong> Before activating, test against valid parameters, missing required parameters, invalid values, and a simulated downstream failure. Confirm each produces the handling you configured rather than an unhandled error.</p>
+<h3 id="action-versioning">Action Versioning</h3>
+<p><strong>Creating New Version:</strong></p>
+<ol>
+<li>Open action</li>
+<li>Click <strong>New Version</strong></li>
+<li>Document changes</li>
+<li>Update version number</li>
+<li>Maintain compatibility</li>
+<li>Save version</li>
+</ol>
+<p><strong>Version Management:</strong></p>
+<ul>
+<li>Keep 3 active versions</li>
+<li>Deprecation warnings</li>
+<li>Migration guides</li>
+<li>Rollback capability</li>
+</ul>
+<h2 id="action-categories">Action Categories</h2>
+<h3 id="analytics-actions">Analytics Actions</h3>
+<p><strong>analyze_data</strong></p>
+<ul>
+<li>Performs statistical analysis</li>
+<li>Identifies patterns</li>
+<li>Generates insights</li>
+</ul>
+<p><strong>calculate_metrics</strong></p>
+<ul>
+<li>Computes KPIs</li>
+<li>Aggregates data</li>
+<li>Updates dashboards</li>
+</ul>
+<p><strong>detect_anomalies</strong></p>
+<ul>
+<li>Identifies outliers</li>
+<li>Triggers alerts</li>
+<li>Logs findings</li>
+</ul>
+<h3 id="communication-actions">Communication Actions</h3>
+<p><strong>send_notification</strong></p>
+<ul>
+<li>Multi-channel delivery</li>
+<li>Template-based</li>
+<li>Priority routing</li>
+</ul>
+<p><strong>generate_report</strong></p>
+<ul>
+<li>Creates documents</li>
+<li>Formats output</li>
+<li>Distributes results</li>
+</ul>
+<p><strong>create_ticket</strong></p>
+<ul>
+<li>Opens support tickets</li>
+<li>Assigns ownership</li>
+<li>Sets priority</li>
+</ul>
+<h3 id="system-actions">System Actions</h3>
+<p><strong>execute_command</strong></p>
+<ul>
+<li>Runs system commands</li>
+<li>Captures output</li>
+<li>Handles errors</li>
+</ul>
+<div class="WARNING">
+<h5>Warning</h5>
+<p><strong>Constrain <code>execute_command</code> before enabling it.</strong> This action gives an agent the ability
+to run commands on the host, and an agent acting on a bad inference or a poisoned document
+can run something well outside its intended task. Do not expose it as an open capability.
+Require all four of:</p>
+<ul>
+<li><strong>An explicit command allowlist</strong> - enumerate the permitted commands and their argument
+shapes. Never accept a free-form command string, and never build one from model output.</li>
+<li><strong>Sandboxed execution</strong> - run in a container or jail with no access to host paths,
+secrets, or the wider network.</li>
+<li><strong>A non-administrative identity</strong> - a dedicated service account with the narrowest rights
+the allowlisted commands need. Never root or Administrator.</li>
+<li><strong>Approval for anything privileged</strong> - gate privileged or state-changing commands behind
+<code>RequireApproval</code>, and log every invocation with its arguments and caller.</li>
+</ul>
+</div>
+<p><strong>restart_service</strong></p>
+<ul>
+<li>Stops service</li>
+<li>Cleans resources</li>
+<li>Starts service</li>
+</ul>
+<p><strong>update_configuration</strong></p>
+<ul>
+<li>Modifies settings</li>
+<li>Validates changes</li>
+<li>Applies updates</li>
+</ul>
+<h3 id="data-actions">Data Actions</h3>
+<p><strong>transform_data</strong></p>
+<ul>
+<li>Format conversion</li>
+<li>Schema mapping</li>
+<li>Data enrichment</li>
+</ul>
+<p><strong>validate_data</strong></p>
+<ul>
+<li>Schema validation</li>
+<li>Business rules</li>
+<li>Quality checks</li>
+</ul>
+<p><strong>archive_data</strong></p>
+<ul>
+<li>Compresses data</li>
+<li>Moves to storage</li>
+<li>Updates indexes</li>
+</ul>
+<h3 id="workflow-actions">Workflow Actions</h3>
+<p><strong>trigger_pipeline</strong></p>
+<ul>
+<li>Starts workflows</li>
+<li>Passes parameters</li>
+<li>Monitors execution</li>
+</ul>
+<p><strong>coordinate_tasks</strong></p>
+<ul>
+<li>Orchestrates actions</li>
+<li>Manages dependencies</li>
+<li>Handles failures</li>
+</ul>
+<p><strong>schedule_job</strong></p>
+<ul>
+<li>Creates schedules</li>
+<li>Sets recurrence</li>
+<li>Manages queue</li>
+</ul>
+<h2 id="action-chains">Action Chains</h2>
+<h3 id="creating-action-chains">Creating Action Chains</h3>
+<ol>
+<li>Click <strong>Create Chain</strong></li>
+<li>Add actions in sequence</li>
+<li>Define connections:
+Actions chain by passing output to input. Each step names the action and the output it contributes, and the next step consumes it. The declared output schema is what makes a chain verifiable before it runs.</li>
+<li>Set chain logic</li>
+<li>Save chain</li>
+</ol>
+<h3 id="chain-configuration">Chain Configuration</h3>
+<p><strong>Sequential Execution:</strong>
+Chain execution options control how the chain behaves as a whole: whether steps run in sequence or parallel, whether a failed step stops the chain or it continues, and whether each step's output is passed to the next.</p>
+<p><strong>Parallel execution.</strong> Independent actions run at once. Choose whether the workflow waits for all of them or proceeds on the first result, and whether their outputs are aggregated into one.</p>
+<p><strong>Conditional execution.</strong> Each branch pairs a condition with the action to run when it holds, with a default for when none match. Conditions are expressions over the preceding step's output.</p>
+<h2 id="performance-optimization">Performance Optimization</h2>
+<h3 id="caching">Caching</h3>
+<p>Configure action caching:
+Results of read-only actions can be cached, keyed on the action and its parameters, with a time to live. Never cache an action with side effects - the cached result suppresses the effect on later calls.</p>
+<h3 id="batching">Batching</h3>
+<p>Enable batch processing:
+Actions invoked frequently with small payloads can be batched, bounded by a maximum batch size and a timeout that flushes a partial batch. This trades a little latency for a large reduction in downstream calls.</p>
+<h3 id="resource-management">Resource Management</h3>
+<p>Optimize resource usage:
+Actions can declare the compute they need - processor share, memory and network bandwidth - so concurrent execution can be scheduled without exhausting the host.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="action-not-executing">Action Not Executing</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Action status (Active/Disabled)</li>
+<li>Prerequisites met</li>
+<li>Permissions granted</li>
+<li>Service availability</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Enable action</li>
+<li>Fulfill prerequisites</li>
+<li>Grant permissions</li>
+<li>Check service health</li>
+</ul>
+<h3 id="performance-issues">Performance Issues</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Execution time</li>
+<li>Resource usage</li>
+<li>Network latency</li>
+<li>Queue depth</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Optimize queries</li>
+<li>Increase resources</li>
+<li>Add caching</li>
+<li>Scale horizontally</li>
+</ul>
+<h3 id="errors-in-execution">Errors in Execution</h3>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Error logs</li>
+<li>Input validation</li>
+<li>Service responses</li>
+<li>Timeout settings</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li>Fix validation</li>
+<li>Handle errors</li>
+<li>Increase timeout</li>
+<li>Add retries</li>
+</ul>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="action-design">Action Design</h3>
+<ol>
+<li><strong>Single Responsibility</strong>: One clear purpose</li>
+<li><strong>Idempotent</strong>: Safe to retry</li>
+<li><strong>Validated Input</strong>: Check parameters</li>
+<li><strong>Clear Output</strong>: Well-defined schema</li>
+<li><strong>Error Handling</strong>: Graceful failures</li>
+</ol>
+<h3 id="naming-conventions">Naming Conventions</h3>
+<pre><code>ACT-[CATEGORY]-[FUNCTION]-[VERSION]
+
+Examples:
+ACT-COMM-SENDEMAIL-001
+ACT-DATA-TRANSFORM-002
+ACT-SYS-RESTART-003
+</code></pre>
+<h3 id="documentation">Documentation</h3>
+<ol>
+<li><strong>Clear Description</strong>: What it does</li>
+<li><strong>Parameter Details</strong>: Each parameter explained</li>
+<li><strong>Examples</strong>: Sample usage</li>
+<li><strong>Side Effects</strong>: What changes</li>
+<li><strong>Troubleshooting</strong>: Common issues</li>
+</ol>
+<h3 id="error-handling">Error Handling</h3>
+<ol>
+<li><strong>Fail gracefully</strong>: an action failure must not take the agent's reasoning cycle down with it</li>
+<li><strong>Informative messages</strong>: say what failed and why, not just that it failed</li>
+<li><strong>Recovery options</strong>: where a failure is recoverable, state the corrective step</li>
+<li><strong>Log everything</strong>: record failures with their parameters so they can be reproduced</li>
+</ol>
+<h3 id="performance">Performance</h3>
+<ol>
+<li><strong>Efficient operations</strong>: an action on the reasoning path is called on every cycle</li>
+<li><strong>Resource cleanup</strong>: release connections and handles after execution</li>
+<li><strong>Caching</strong>: cache read-only results; never cache one with side effects</li>
+<li><strong>Batch processing</strong>: group small repeated calls rather than issuing them individually</li>
+</ol>
+<h3 id="security">Security</h3>
+<ol>
+<li><strong>Input Validation</strong>: Prevent injection</li>
+<li><strong>Authentication</strong>: Verify identity</li>
+<li><strong>Authorization</strong>: Check permissions</li>
+<li><strong>Encryption</strong>: Protect sensitive data</li>
+<li><strong>Audit Logging</strong>: Track usage</li>
+</ol>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><a href="manage-agents.html">Manage Agents</a> - Configure agents to use actions</li>
+<li><a href="manage-measures.html">Manage Measures</a> - Track action performance</li>
+<li><a href="../../concepts/ai-mags/actions.html">Action Concepts</a> - Understand action architecture</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

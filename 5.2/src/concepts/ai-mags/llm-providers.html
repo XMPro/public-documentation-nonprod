@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>LLM Providers | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="LLM Providers | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/concepts/ai-mags/llm-providers.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="llm-providers">LLM Providers</h1>
+
+<p>LLM (Large Language Model) Providers supply the natural-language capability that MAGS agents use to communicate, explain their reasoning, and interpret human instructions. In MAGS the LLM is a <strong>utility layer</strong>, not the decision-maker: business logic, planning, memory, and optimization live in the agent's cognitive layer, while the LLM handles language. Because of this separation, MAGS is deliberately <strong>provider-independent</strong> - you can choose the provider (or mix of providers) that best fits each deployment, and switch without re-architecting your agents.</p>
+<h2 id="supported-providers">Supported Providers</h2>
+<p>MAGS integrates with the major LLM providers, covering cloud, enterprise, and on-premises options:</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Deployment</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenAI</strong></td>
+<td>Cloud</td>
+<td>General-purpose reasoning and embeddings</td>
+</tr>
+<tr>
+<td><strong>Anthropic</strong></td>
+<td>Cloud</td>
+<td>Long-context reasoning, document-heavy tasks</td>
+</tr>
+<tr>
+<td><strong>Google</strong></td>
+<td>Cloud (Vertex AI / Gemini)</td>
+<td>Multimodal and multilingual workloads</td>
+</tr>
+<tr>
+<td><strong>Azure OpenAI</strong></td>
+<td>Cloud (enterprise)</td>
+<td>Regulated / data-sovereign enterprise deployments</td>
+</tr>
+<tr>
+<td><strong>Amazon Bedrock</strong></td>
+<td>Cloud (multi-model)</td>
+<td>AWS-native, multi-model strategies</td>
+</tr>
+<tr>
+<td><strong>Ollama</strong></td>
+<td>On-premises / local</td>
+<td>Private, offline, cost-sensitive inference</td>
+</tr>
+<tr>
+<td><strong>Lemonade</strong></td>
+<td>On-premises / local</td>
+<td>AMD's OpenAI-compatible local inference server (AMD Ryzen AI / Radeon), an on-prem option alongside Ollama</td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE">
+<h5>Note</h5>
+<p>Model availability, context windows, and pricing change frequently and differ by provider. MAGS does not tie you to any specific model - consult each provider's own documentation for their current model list and limits.</p>
+</div>
+<h2 id="provider-roles">Provider Roles</h2>
+<p>MAGS uses providers for two distinct jobs, and supports multiple providers for each - you can use different providers for inference and for embeddings:</p>
+<ul>
+<li><strong>Inference (chat / completion) models</strong> - generate the agent's natural-language communication and explanations, and interpret human instructions.</li>
+<li><strong>Embedding models</strong> - convert text into vectors for RAG (retrieval-augmented generation) and memory similarity search.</li>
+</ul>
+<h2 id="choosing-a-provider">Choosing a Provider</h2>
+<p>Because MAGS is provider-agnostic, provider choice is a deployment decision driven by:</p>
+<ul>
+<li><strong>Capability</strong> - match model strength to the task (complex reasoning vs. routine summarization).</li>
+<li><strong>Data privacy &amp; residency</strong> - on-premises (Ollama, Lemonade) or region-bound enterprise deployments (Azure OpenAI) where data cannot leave the environment.</li>
+<li><strong>Compliance</strong> - regulatory requirements (e.g. data sovereignty, sector-specific controls) that favor particular deployment models.</li>
+<li><strong>Cost</strong> - balance capability against per-token or infrastructure cost.</li>
+<li><strong>Latency</strong> - local inference for the lowest latency; cloud for elasticity.</li>
+</ul>
+<h2 id="configuration">Configuration</h2>
+<p>LLM providers are configured in MAGS system options (credentials, endpoints, and default models), and agents reference the configured providers. For setup steps, see <a href="../../how-tos/ai-mags/configure-system-options.html">Configure System Options</a>.</p>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="../../how-tos/ai-mags/configure-system-options.html">Configure System Options</a> - configure providers and default models</li>
+<li><a href="../../installation/deployment/windows-server-2022/windows-sizing.html#mags-sizing">MAGS Sizing</a> - GPU and compute requirements for on-premises inference</li>
+<li><a href="agents.html">Agents</a> - agents that use LLM capabilities</li>
+<li><a href="rag.html">RAG</a> - retrieval-augmented generation and embeddings</li>
+</ul>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 11, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
