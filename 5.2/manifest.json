@@ -31448,6 +31448,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "src/resources/practice-notes/sql-server-database-maintenance.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/resources/practice-notes/sql-server-database-maintenance.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "src/resources/practice-notes/unified-recommendation-alert-management.md",
       "output": {
         ".html": {

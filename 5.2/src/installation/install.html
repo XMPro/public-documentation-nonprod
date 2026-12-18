@@ -145,7 +145,7 @@
 </ul>
 <pre><code>cd C:\Program Files\OpenSSL-Win64
 cd bin
-openssl genrsa -out sign.pem 2048
+openssl genrsa -out sign.pem 4096
 openssl req -x509 -newkey rsa:4096 -sha256 -nodes -keyout sign.key -out sign.crt -subj &quot;/CN={YourMachine}&quot; -days 3650
 openssl pkcs12 -export -out sign.pfx -inkey sign.key -in sign.crt -certfile sign.crt
 </code></pre>
@@ -259,7 +259,7 @@ Remove-Item -Path &quot;Cert:\LocalMachine\My\$($cert.Thumbprint)&quot;
 
   <div class="last-modified">
     <hr />
-    <p><small><em>Last modified: December 11, 2026</em></small></p>
+    <p><small><em>Last modified: December 18, 2026</em></small></p>
   </div>
 </article>
 

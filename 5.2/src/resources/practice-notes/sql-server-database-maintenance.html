@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>SQL Server Database Maintenance for XMPro | XMPro </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="SQL Server Database Maintenance for XMPro | XMPro ">
+      <meta name="description" content="XMPro official documentation - Learn how to use XMPro&#39;s intelligent digital twin suite for real-time operational intelligence and automated decision-making.">
+      <meta name="description" content="SQL Server database maintenance guidance for XMPro, Updated Dec 2026">
+      <link rel="icon" href="../../../images/favicon.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://xmpro.visualstudio.com/XMPro%20Development/_git/xmpro-development?path=docs/src/resources/practice-notes/sql-server-database-maintenance.md&amp;version=GBmain&amp;line=1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/logo-light.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="sql-server-database-maintenance-for-xmpro">SQL Server Database Maintenance for XMPro</h1>
+
+<p>This practice note provides guidance on maintaining the SQL Server databases used by XMPro, including index maintenance, Query Store usage, Azure SQL Auto-Tuning, and archiving and retention of Recommendation and Alert data. It draws on XMPro's experience with customer deployments and on platform-specific considerations, and is intended for database administrators and platform owners responsible for keeping XMPro performant over time.</p>
+<p>Review the recommendations with your DBA team and test them in a non-production environment before you apply them to production.</p>
+<h2 id="1-index-maintenance">1. Index Maintenance</h2>
+<p>Over time, inserts, updates and deletes cause SQL Server indexes to become fragmented, which increases the reads, CPU and IO needed for XMPro queries. An index maintenance script checks the fragmentation of each index and applies the appropriate action:</p>
+<ul>
+<li>Indexes under 5% fragmentation are left unchanged.</li>
+<li>Indexes between 5% and 30% are reorganised (an online, low-impact operation).</li>
+<li>Indexes above 30% are rebuilt.</li>
+</ul>
+<p>Statistics are then updated on the affected tables so the query optimizer can choose efficient plans. Run the script in dry-run mode first, run it outside peak hours, and compare fragmentation before and after to confirm its effect.</p>
+<h3 id="the-xmpro-index-maintenance-script">The XMPro Index Maintenance Script</h3>
+<p>XMPro provides an Index Maintenance Script for XMPro databases, together with a read-only verification script and an implementation guide. Contact <a href="mailto:support@xmpro.com?subject=Index%20Maintenance%20Script%20Request">XMPro Support</a> to request them.</p>
+<p>The script:</p>
+<ul>
+<li>Detects fragmented indexes.</li>
+<li>Reorganizes or rebuilds them according to the thresholds above.</li>
+<li>Updates statistics on the tables it maintained.</li>
+<li>Has a dry-run mode that reports the planned action for each index without changing anything.</li>
+<li>Logs each operation, with fragmentation before and after, to the <code>IndexMaintenanceLog</code> table.</li>
+</ul>
+<p>Fragmentation builds up naturally in XMPro environments through application configuration changes, stream design changes, recommendation processing and operational data growth, so there is no reason to avoid manual index maintenance. XMPro can't promise a specific performance improvement, because the outcome depends on workload, transaction volume, data growth, retention policies, infrastructure sizing and usage patterns.</p>
+<h3 id="choosing-a-schedule">Choosing a schedule</h3>
+<p>There is no single schedule that suits every deployment. To set one:</p>
+<ol>
+<li>Run the script in dry-run mode to see how much maintenance your databases need.</li>
+<li>Run it manually, outside peak hours, and check the results with the verification script and the <code>IndexMaintenanceLog</code> table.</li>
+<li>Repeat over a few weeks to see how quickly fragmentation returns, then schedule the script at a frequency that matches it.</li>
+</ol>
+<p>The script only acts on indexes above its thresholds, so running it more often than needed does little harm, but each run still uses database resources.</p>
+<p>To run it on a schedule, use SQL Server Agent on SQL Server or Azure SQL Managed Instance. Azure SQL Database has no SQL Server Agent, so use Elastic Jobs or Azure Automation instead. The implementation guide covers both.</p>
+<p><strong>XMPro recommendation</strong></p>
+<ul>
+<li>Use the XMPro Index Maintenance Script as the primary index maintenance mechanism.</li>
+<li>Run it in dry-run mode and then manually before you schedule it.</li>
+<li>Use the maintenance log and Query Store to confirm the benefit over time.</li>
+</ul>
+<h3 id="automatic-index-compaction-azure-sql-only">Automatic Index Compaction (Azure SQL only)</h3>
+<p>Automatic Index Compaction is available on Azure SQL Database, Azure SQL Managed Instance (configured with the Always-up-to-date update policy) and SQL database in Microsoft Fabric. It is not available on SQL Server. It is turned off by default, and you enable it for each database:</p>
+<pre><code class="lang-sql">ALTER DATABASE [YourDatabase] SET AUTOMATIC_INDEX_COMPACTION = ON;
+</code></pre>
+<p>On these platforms, Automatic Index Compaction is a useful supplement to the XMPro Index Maintenance Script, but not a replacement for it.</p>
+<h4 id="benefits">Benefits</h4>
+<p><strong>Suited to transactional workloads.</strong> Automatic Index Compaction runs incrementally and continuously with low overhead, so it keeps indexes compact without blocking users.</p>
+<p><strong>Suited to XMPro usage patterns.</strong> Several XMPro workloads create fragmentation over time:</p>
+<ul>
+<li>Design-time changes to applications, app pages and stream objects.</li>
+<li>Frequent permission and access validation queries.</li>
+<li>Real-time SignalR interactions that need consistent query performance.</li>
+</ul>
+<p><strong>Little administrative effort.</strong> It needs no scheduling and can stay enabled permanently.</p>
+<h4 id="what-it-does-not-cover">What it does not cover</h4>
+<p><strong>Statistics.</strong> Automatic Index Compaction does not update statistics. The XMPro script does, and current statistics remain important for the query optimizer to choose efficient execution plans.</p>
+<p><strong>TEXT and NTEXT columns.</strong> The Data Stream Designer and App Designer databases contain TEXT and NTEXT columns, which may need maintenance beyond what Automatic Index Compaction provides.</p>
+<p><strong>Heavily fragmented indexes.</strong> Automatic Index Compaction mainly compacts pages. Severely fragmented indexes can still benefit from the full rebuilds the XMPro script performs.</p>
+<p><strong>Visibility.</strong> The XMPro script records fragmentation before and after each operation, its duration and any errors in the <code>IndexMaintenanceLog</code> table.</p>
+<p><strong>XMPro recommendation on Azure SQL: a hybrid approach</strong></p>
+<ul>
+<li>Enable Automatic Index Compaction on each XMPro database.</li>
+<li>Keep running the XMPro Index Maintenance Script on a schedule.</li>
+<li>Use Query Store and the maintenance log to monitor how well they work together.</li>
+</ul>
+<p>This combines continuous low-impact housekeeping with thorough periodic maintenance. On SQL Server, rely on the XMPro script alone.</p>
+<h3 id="practices-from-customer-environments">Practices from customer environments</h3>
+<p>Well-performing XMPro environments share several practices:</p>
+<ul>
+<li>Use SQL Server or Azure SQL native maintenance features where appropriate.</li>
+<li>Keep periodic, scheduled index maintenance.</li>
+<li>Enable Query Store for performance visibility.</li>
+<li>Actively monitor database growth.</li>
+<li>Archive and retain Recommendation and Alert data according to a defined policy.</li>
+</ul>
+<p>Long-term performance problems are often driven more by data growth and retention than by indexing alone. Environments that manage historical Recommendation and Alert data proactively have generally kept better database performance over time.</p>
+<h2 id="2-sql-auto-tuning-and-query-optimization">2. SQL Auto Tuning and Query Optimization</h2>
+<h3 id="tables-and-workloads-to-watch">Tables and workloads to watch</h3>
+<p><strong>High-frequency read tables</strong></p>
+<p>These tables are queried frequently for security, tenancy, and access validation:</p>
+<ul>
+<li><code>AppAccess</code></li>
+<li><code>RecommendationAccess</code></li>
+<li><code>FormAccess</code></li>
+<li><code>DashboardAccess</code></li>
+<li><code>Company</code></li>
+<li><code>User</code></li>
+</ul>
+<p><strong>Complex query workloads</strong></p>
+<p>These tables are commonly associated with more complex filtering and retrieval operations:</p>
+<ul>
+<li><code>RecommendationAlert</code></li>
+<li><code>AlertEvent</code></li>
+</ul>
+<p><strong>High-write tables</strong></p>
+<p>These are naturally more prone to fragmentation due to continual inserts, updates, and cleanup operations:</p>
+<ul>
+<li><code>StreamMetrics</code></li>
+<li><code>Device</code></li>
+</ul>
+<p><strong>Design-time tables</strong></p>
+<p>Moderate write activity occurs in these tables.</p>
+<p>App Designer:</p>
+<ul>
+<li><code>Application</code></li>
+<li><code>AppPage</code></li>
+<li><code>AppVersion</code></li>
+<li><code>Connection</code></li>
+</ul>
+<p>Data Stream Designer:</p>
+<ul>
+<li><code>StreamObject</code></li>
+<li><code>Agent</code></li>
+<li><code>UseCase</code></li>
+<li><code>Parameter</code></li>
+<li><code>EdgeContainer</code></li>
+</ul>
+<p>These workloads generate regular database activity, but XMPro does not prescribe table-specific optimization beyond the index maintenance and monitoring described in this note.</p>
+<h3 id="query-store">Query Store</h3>
+<p>Query Store has proven useful in XMPro environments to:</p>
+<ul>
+<li>Identify expensive queries.</li>
+<li>Diagnose Recommendation-related workloads.</li>
+<li>Investigate App Designer performance.</li>
+<li>Detect long-running and resource-intensive queries.</li>
+<li>Validate optimization efforts.</li>
+</ul>
+<p><strong>XMPro position:</strong> Query Store is strongly recommended as the primary tool for ongoing performance analysis and troubleshooting.</p>
+<h3 id="tuning-focus-areas">Tuning focus areas</h3>
+<p>XMPro recommends focusing on the following areas.</p>
+<p><strong>Index maintenance and statistics</strong></p>
+<ul>
+<li>Scheduled execution of the XMPro Index Maintenance Script.</li>
+<li>Automatic Index Compaction on Azure SQL.</li>
+<li>Ongoing index fragmentation monitoring.</li>
+<li>Keep statistics current, and include statistics updates in regular maintenance activities.</li>
+</ul>
+<p><strong>Query Store monitoring</strong></p>
+<ul>
+<li>Review expensive queries periodically.</li>
+<li>Validate optimization efforts with Query Store evidence.</li>
+<li>Track workload evolution over time.</li>
+</ul>
+<p><strong>Archival and retention</strong></p>
+<ul>
+<li>Archive historical Recommendation and Alert data.</li>
+<li>Maintain manageable production table sizes.</li>
+<li>Retain data according to operational and compliance requirements.</li>
+</ul>
+<p><strong>Azure SQL monitoring</strong></p>
+<ul>
+<li>Monitor database growth.</li>
+<li>Review resource utilization trends.</li>
+<li>Review platform recommendations and performance metrics regularly.</li>
+</ul>
+<h3 id="azure-sql-auto-tuning">Azure SQL Auto-Tuning</h3>
+<p>Use it with caution. Azure SQL Auto-Tuning is not currently an XMPro best practice, for these reasons:</p>
+<ul>
+<li><strong>Limited visibility.</strong> Auto-Tuning makes automated changes, such as creating or dropping indexes, that are hard to track and review.</li>
+<li><strong>Limited XMPro validation.</strong> XMPro has limited experience validating Auto-Tuning changes against XMPro workloads.</li>
+<li><strong>Upgrades overwrite the changes.</strong> Indexes created by Auto-Tuning are not part of the shipped XMPro database schema, so they may be overwritten during an XMPro upgrade.</li>
+<li><strong>Benefits depend on production workload.</strong> Auto-Tuning recommendations reflect the workload it observes, so they are of little value in non-production environments.</li>
+</ul>
+<p><strong>XMPro position:</strong> Use Query Store to identify long-running and resource-intensive queries, and evaluate any Auto-Tuning recommendation before you apply it.</p>
+<h2 id="3-archival-and-retention-strategy">3. Archival and Retention Strategy</h2>
+<p>Recommendation and Alert data are the areas most commonly associated with long-term database growth, and archiving them has been one of the most successful optimization strategies in customer environments.</p>
+<p><strong>Recommended practice</strong></p>
+<ul>
+<li>Retain recent operational data in the production tables.</li>
+<li>Archive older records into dedicated archive tables.</li>
+<li>Allow archived records to be restored when required.</li>
+<li>Define and review retention periods based on business and compliance requirements.</li>
+</ul>
+<p><strong>Customer experience</strong></p>
+<p>One customer environment has successfully retained approximately three months of active Recommendation and Alert data while archiving older records. Treat this as a starting point only; set the actual retention period from your own operational reporting and compliance needs.</p>
+<p>XMPro has example archival scripts from previous customer engagements. Contact XMPro Support if you would like to review them.</p>
+<h2 id="summary-of-xmpro-recommendations">Summary of XMPro recommendations</h2>
+<ul>
+<li>Use the XMPro Index Maintenance Script, available from XMPro Support, as the primary index maintenance mechanism.</li>
+<li>On Azure SQL, enable Automatic Index Compaction as a complement to the script, not a replacement.</li>
+<li>Use Query Store as the primary performance diagnostic and optimization tool.</li>
+<li>Exercise caution with Azure SQL Auto-Tuning and evaluate its recommendations before implementation.</li>
+<li>Implement a formal archival and retention strategy for Recommendation and Alert data.</li>
+<li>Adopt a holistic database maintenance approach covering indexing, statistics, monitoring, capacity planning, and retention management.</li>
+</ul>
+<p>This approach reflects XMPro product behavior, SQL Server and Azure SQL capabilities, and the customer deployments XMPro has supported.</p>
+
+
+  <div class="last-modified">
+    <hr />
+    <p><small><em>Last modified: December 18, 2026</em></small></p>
+  </div>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © 2025 XMPro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
